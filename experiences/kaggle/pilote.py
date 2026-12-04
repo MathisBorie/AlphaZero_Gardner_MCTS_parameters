@@ -30,6 +30,8 @@ LIMITE_MIN = 660                       # au-delà, le noyau ne commence plus de 
 MIN_6M = {k: round(v * 1.42) for k, v in dict(
     A=55, B=70, B50=68, BPFSP=70, AZ=84, BAZ=95, C=95, CENT=95, HOF=100, HOF2=90, PFSP=100, STYLES=100,
     MIX=100, MIX2=90, SCHED=100, PRINC=95, PRINCN=95, LIGUE=100).items()}
+# variantes de stabilisation (estimées : C plus le coût des mini-lots de 512 et des moyennes de poids)
+MIN_6M.update(C_MB=150, C_PBT=135, C_ADAPT=135, C_MOY=140, C_EMA=140, C_STAB=160, HOF_STAB=170)
 MIN_X_2M = 20
 MIN_ANCRES = 10
 
