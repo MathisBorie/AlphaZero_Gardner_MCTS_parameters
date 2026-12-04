@@ -134,7 +134,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-006"
   },
   {
    "id": "B50_b6M_s0",
@@ -163,7 +164,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-006"
   },
   {
    "id": "PRINCN_b6M_s0",
@@ -362,7 +364,15 @@
    ],
    "statut": "pousse",
    "pousse": 1796367130.31206
+  },
+  "ligue-006": {
+   "taches": [
+    "BAZ_b6M_s0",
+    "BPFSP_b6M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796367132.7950554
   }
  },
- "compteur": 5
+ "compteur": 6
 }
