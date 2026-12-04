@@ -1,0 +1,52 @@
+{
+ "variante": "PFSP",
+ "graine": 0,
+ "budget": 6000000.0,
+ "minutes": 209.09017992105,
+ "roles": [
+  "membre",
+  "membre",
+  "membre",
+  "membre"
+ ],
+ "representant": 3,
+ "round_robin": {
+  "0|1": {
+   "defaites": 0.015625,
+   "nulles": 0.6484375,
+   "score": 0.66015625,
+   "victoires": 0.3359375
+  },
+  "0|2": {
+   "defaites": 0.4609375,
+   "nulles": 0.2421875,
+   "score": 0.41796875,
+   "victoires": 0.296875
+  },
+  "0|3": {
+   "defaites": 0.5546875,
+   "nulles": 0.359375,
+   "score": 0.265625,
+   "victoires": 0.0859375
+  },
+  "1|2": {
+   "defaites": 0.078125,
+   "nulles": 0.7265625,
+   "score": 0.55859375,
+   "victoires": 0.1953125
+  },
+  "1|3": {
+   "defaites": 0.53125,
+   "nulles": 0.421875,
+   "score": 0.2578125,
+   "victoires": 0.046875
+  },
+  "2|3": {
+   "defaites": 0.34375,
+   "nulles": 0.5546875,
+   "score": 0.37890625,
+   "victoires": 0.1015625
+  }
+ },
+ "debit": 622.3645990656689
+}
