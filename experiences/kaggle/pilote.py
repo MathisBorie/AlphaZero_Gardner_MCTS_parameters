@@ -1,0 +1,229 @@
+"""Pilote Kaggle : file de tâches -> noyaux Kaggle CPU (scripts privés) -> sorties rapatriées dans experiences/runs_kaggle/.
+
+Une tâche = un entraînement ligue.py (variante, graine, budget), suivi dans le même noyau de l'exploiteur du représentant
+(budget X) et des ancres (aléatoire, glouton, modèle Pgx). Plusieurs tâches par noyau, dans la limite de ~11 h.
+
+    python pilote.py ajouter --var HOF --graines 0 1 2 [--budget 6e6] [--prio 1]
+    python pilote.py etat
+    python pilote.py suivre [--max 5]          # boucle : pousse, surveille, rapatrie (à lancer en arrière-plan)
+"""
+import argparse
+import base64
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ICI = Path(__file__).resolve().parent
+RACINE = ICI.parent
+ETAT = ICI / "etat.json"
+SORTIES = RACINE / "runs_kaggle"
+TRAVAIL = Path(os.environ.get("TRAVAIL_PILOTE", "/tmp/pilote_kaggle"))
+UTILISATEUR = "mathisborie"
+DATASET = f"{UTILISATEUR}/gardner-pgx-baseline"
+LIMITE_MIN = 660                       # au-delà, le noyau ne commence plus de tâche
+
+# minutes estimées sur Kaggle CPU pour 6 M coups (entraînement) ; l'exploiteur et les ancres en plus
+MIN_6M = dict(A=55, B=70, B50=75, BPFSP=70, AZ=85, BAZ=95, C=95, CENT=95, HOF=100, HOF2=90, PFSP=100, STYLES=100,
+              MIX=100, MIX2=90, SCHED=100, PRINC=95, PRINCN=95, LIGUE=100)
+MIN_X_2M = 25
+MIN_ANCRES = 10
+
+
+def lire():
+    if ETAT.exists():
+        return json.loads(ETAT.read_text())
+    return dict(file=[], noyaux={}, compteur=0)
+
+
+def ecrire(e):
+    ETAT.write_text(json.dumps(e, indent=1, ensure_ascii=False))
+
+
+def estimer(t):
+    return MIN_6M.get(t["var"], 100) * t["budget"] / 6e6 + MIN_X_2M * t["budget_x"] / 2e6 + MIN_ANCRES
+
+
+def cmd_ajouter(a):
+    e = lire()
+    for g in a.graines:
+        tid = f"{a.var}_b{a.budget / 1e6:g}M_s{g}"
+        if any(t["id"] == tid for t in e["file"]):
+            print("déjà là :", tid)
+            continue
+        e["file"].append(dict(id=tid, var=a.var, graine=g, budget=a.budget, budget_x=a.budget_x, prio=a.prio,
+                              statut="attente"))
+        print("ajouté :", tid)
+    ecrire(e)
+
+
+SCRIPT = r'''
+import os, sys, subprocess, base64, time, json, pathlib, shutil, glob
+T0 = time.time()
+TACHES = json.loads(base64.b64decode("__TACHES__"))
+LIMITE = __LIMITE__ * 60
+W = pathlib.Path("/kaggle/working")
+code = pathlib.Path("/tmp/code"); code.mkdir(exist_ok=True)
+(code / "ligue.py").write_bytes(base64.b64decode("__CODE__"))
+(code / "baselines").mkdir(exist_ok=True)
+for f in glob.glob("/kaggle/input/**/gardner_chess_v0.ckpt", recursive=True):
+    shutil.copy(f, code / "baselines" / "gardner_chess_v0.ckpt"); break
+def ok():
+    try:
+        import pgx, flax, optax, haiku
+        return True
+    except Exception:
+        return False
+if not ok():
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pgx==2.6.0", "flax", "optax", "dm-haiku"], check=False)
+subprocess.run([sys.executable, "-c", "import jax, pgx, flax; print('jax', jax.__version__, 'pgx', pgx.__version__, jax.devices(), os.cpu_count())"])
+env = dict(os.environ, JAX_PLATFORMS="cpu", DOSSIER_PGX=str(code / "baselines"), PYTHONUNBUFFERED="1")
+bilan = []
+def lancer(args, journal):
+    with open(journal, "a") as j:
+        return subprocess.run([sys.executable, str(code / "ligue.py")] + args, stdout=j, stderr=subprocess.STDOUT, env=env).returncode
+for t in TACHES:
+    ecoule = time.time() - T0
+    if ecoule + t["estime"] * 60 * 0.8 > LIMITE:
+        bilan.append(dict(id=t["id"], statut="sautee", ecoule=ecoule / 60)); continue
+    d = W / t["id"]; d.mkdir(exist_ok=True)
+    t1 = time.time()
+    rc = lancer(["train", "--var", t["var"], "--budget", str(t["budget"]), "--graine", str(t["graine"]), "--out", str(d)], d / "log.txt")
+    st = "entrainee" if rc == 0 else f"erreur_train_{rc}"
+    if rc == 0 and t["budget_x"] > 0 and time.time() - T0 < LIMITE + 30 * 60:
+        rep = json.load(open(d / "resume.json"))["representant"]
+        rc = lancer(["exploit", "--cible", str(d / "final.pkl"), "--agent", str(rep), "--budget", str(t["budget_x"]), "--out", str(d / "X")], d / "log.txt")
+        st = "finie" if rc == 0 else f"erreur_x_{rc}"
+    if rc == 0 and time.time() - T0 < LIMITE + 45 * 60:
+        lancer(["eval", "--runs", str(d), "--out", str(d / "ancres.json")], d / "log.txt")
+    bilan.append(dict(id=t["id"], statut=st, minutes=(time.time() - t1) / 60))
+    json.dump(bilan, open(W / "bilan.json", "w"), indent=1)
+json.dump(bilan, open(W / "bilan.json", "w"), indent=1)
+print(json.dumps(bilan, indent=1))
+'''
+
+
+def pousser(e, taches):
+    e["compteur"] += 1
+    slug = f"ligue-{e['compteur']:03d}"
+    d = TRAVAIL / slug
+    d.mkdir(parents=True, exist_ok=True)
+    charge = [dict(t, estime=estimer(t)) for t in taches]
+    s = (SCRIPT.replace("__TACHES__", base64.b64encode(json.dumps(charge).encode()).decode())
+         .replace("__CODE__", base64.b64encode((RACINE / "ligue.py").read_bytes()).decode())
+         .replace("__LIMITE__", str(LIMITE_MIN)))
+    (d / f"{slug}.py").write_text(s)
+    (d / "kernel-metadata.json").write_text(json.dumps(dict(
+        id=f"{UTILISATEUR}/{slug}", title=slug, code_file=f"{slug}.py", language="python", kernel_type="script",
+        is_private=True, enable_gpu=False, enable_tpu=False, enable_internet=True, dataset_sources=[DATASET],
+        kernel_sources=[], competition_sources=[])))
+    r = subprocess.run(["kaggle", "kernels", "push", "-p", str(d)], capture_output=True, text=True)
+    print(r.stdout.strip()[-300:], r.stderr.strip()[-300:], flush=True)
+    if r.returncode != 0 or "error" in (r.stdout + r.stderr).lower():
+        e["compteur"] -= 1
+        return False
+    e["noyaux"][slug] = dict(taches=[t["id"] for t in taches], statut="pousse", pousse=time.time())
+    for t in taches:
+        t["statut"] = "lancee"
+        t["noyau"] = slug
+    print(time.strftime("%H:%M"), "poussé", slug, [t["id"] for t in taches], flush=True)
+    return True
+
+
+def statut(slug):
+    r = subprocess.run(["kaggle", "kernels", "status", f"{UTILISATEUR}/{slug}"], capture_output=True, text=True)
+    s = (r.stdout + r.stderr).lower()
+    for k in ("complete", "error", "cancel", "running", "queued"):
+        if k in s:
+            return k
+    return "inconnu:" + s.strip()[-120:]
+
+
+def rapatrier(slug):
+    d = SORTIES / slug
+    d.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run(["kaggle", "kernels", "output", f"{UTILISATEUR}/{slug}", "-p", str(d), "-o"],
+                       capture_output=True, text=True)
+    return r.returncode == 0
+
+
+def lots(file, budget_min=LIMITE_MIN - 30):
+    """Regroupe les tâches en attente (par priorité) en noyaux d'au plus budget_min minutes."""
+    att = sorted([t for t in file if t["statut"] == "attente"], key=lambda t: (t["prio"], t["id"]))
+    res = []
+    while att:
+        lot, tot = [], 0
+        for t in list(att):
+            if tot + estimer(t) <= budget_min or not lot:
+                lot.append(t)
+                tot += estimer(t)
+                att.remove(t)
+        res.append(lot)
+    return res
+
+
+def cmd_suivre(a):
+    while True:
+        e = lire()
+        actifs = 0
+        for slug, k in e["noyaux"].items():
+            if k["statut"] in ("fini", "rate"):
+                continue
+            s = statut(slug)
+            if s in ("complete", "error", "cancel"):
+                ok = rapatrier(slug)
+                bil = SORTIES / slug / "bilan.json"
+                faits = {b["id"]: b["statut"] for b in json.loads(bil.read_text())} if bil.exists() else {}
+                for t in e["file"]:
+                    if t.get("noyau") == slug and t["statut"] == "lancee":
+                        st = faits.get(t["id"], "absente")
+                        t["statut"] = "faite" if st in ("finie", "entrainee") else "attente"
+                        if t["statut"] == "attente":
+                            t["echecs"] = t.get("echecs", 0) + 1
+                            if t["echecs"] >= 2:
+                                t["statut"] = f"abandon_{st}"
+                k["statut"] = "fini" if s == "complete" else "rate"
+                k["fin"] = time.time()
+                print(time.strftime("%H:%M"), slug, s, "rapatrié" if ok else "RAPATRIEMENT RATÉ", faits, flush=True)
+            else:
+                actifs += 1
+                k["dernier"] = s
+        ecrire(e)
+        for lot in lots(e["file"]):
+            if actifs >= a.max:
+                break
+            if pousser(e, lot):
+                actifs += 1
+                ecrire(e)
+            else:
+                break
+        ecrire(e)
+        if actifs == 0 and not any(t["statut"] == "attente" for t in e["file"]):
+            print("plus rien à faire", flush=True)
+            return
+        time.sleep(a.pause)
+
+
+def cmd_etat(a):
+    e = lire()
+    for slug, k in e["noyaux"].items():
+        print(slug, k["statut"], k.get("dernier", ""), k["taches"])
+    from collections import Counter
+    print(Counter(t["statut"] for t in e["file"]))
+    for t in e["file"]:
+        if t["statut"] == "attente":
+            print("  attente", t["id"], f"{estimer(t):.0f} min")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    sp = ap.add_subparsers(dest="cmd", required=True)
+    x = sp.add_parser("ajouter"); x.add_argument("--var", required=True); x.add_argument("--graines", type=int, nargs="+")
+    x.add_argument("--budget", type=float, default=6e6); x.add_argument("--budget_x", type=float, default=2e6)
+    x.add_argument("--prio", type=int, default=1)
+    s = sp.add_parser("suivre"); s.add_argument("--max", type=int, default=5); s.add_argument("--pause", type=int, default=300)
+    sp.add_parser("etat")
+    a = ap.parse_args()
+    dict(ajouter=cmd_ajouter, suivre=cmd_suivre, etat=cmd_etat)[a.cmd](a)

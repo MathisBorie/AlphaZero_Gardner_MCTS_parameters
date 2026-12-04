@@ -1,0 +1,327 @@
+{
+ "file": [
+  {
+   "id": "sonde_A",
+   "var": "A",
+   "graine": 0,
+   "budget": 330000.0,
+   "budget_x": 160000.0,
+   "prio": 0,
+   "statut": "sonde",
+   "noyau": "ligue-001"
+  },
+  {
+   "id": "sonde_HOF",
+   "var": "HOF",
+   "graine": 0,
+   "budget": 330000.0,
+   "budget_x": 160000.0,
+   "prio": 0,
+   "statut": "sonde",
+   "noyau": "ligue-001"
+  },
+  {
+   "id": "sonde_PRINC",
+   "var": "PRINC",
+   "graine": 0,
+   "budget": 330000.0,
+   "budget_x": 160000.0,
+   "prio": 0,
+   "statut": "sonde",
+   "noyau": "ligue-001"
+  },
+  {
+   "id": "sonde_AZ",
+   "var": "AZ",
+   "graine": 0,
+   "budget": 330000.0,
+   "budget_x": 160000.0,
+   "prio": 0,
+   "statut": "sonde",
+   "noyau": "ligue-001"
+  },
+  {
+   "id": "A_b6M_s0",
+   "var": "A",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "attente"
+  },
+  {
+   "id": "B_b6M_s0",
+   "var": "B",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "attente"
+  },
+  {
+   "id": "HOF_b6M_s0",
+   "var": "HOF",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "attente"
+  },
+  {
+   "id": "PRINC_b6M_s0",
+   "var": "PRINC",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "attente"
+  },
+  {
+   "id": "LIGUE_b6M_s0",
+   "var": "LIGUE",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "attente"
+  },
+  {
+   "id": "MIX_b6M_s0",
+   "var": "MIX",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "attente"
+  },
+  {
+   "id": "PFSP_b6M_s0",
+   "var": "PFSP",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "attente"
+  },
+  {
+   "id": "STYLES_b6M_s0",
+   "var": "STYLES",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "attente"
+  },
+  {
+   "id": "SCHED_b6M_s0",
+   "var": "SCHED",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "attente"
+  },
+  {
+   "id": "BPFSP_b6M_s0",
+   "var": "BPFSP",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "attente"
+  },
+  {
+   "id": "B50_b6M_s0",
+   "var": "B50",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "attente"
+  },
+  {
+   "id": "AZ_b6M_s0",
+   "var": "AZ",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "attente"
+  },
+  {
+   "id": "BAZ_b6M_s0",
+   "var": "BAZ",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "attente"
+  },
+  {
+   "id": "PRINCN_b6M_s0",
+   "var": "PRINCN",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "attente"
+  },
+  {
+   "id": "HOF2_b6M_s0",
+   "var": "HOF2",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "attente"
+  },
+  {
+   "id": "MIX2_b6M_s0",
+   "var": "MIX2",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "attente"
+  },
+  {
+   "id": "C_b6M_s0",
+   "var": "C",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "attente"
+  },
+  {
+   "id": "CENT_b6M_s0",
+   "var": "CENT",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "attente"
+  },
+  {
+   "id": "A_b6M_s1",
+   "var": "A",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "attente"
+  },
+  {
+   "id": "A_b6M_s2",
+   "var": "A",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "attente"
+  },
+  {
+   "id": "B_b6M_s1",
+   "var": "B",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "attente"
+  },
+  {
+   "id": "B_b6M_s2",
+   "var": "B",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "attente"
+  },
+  {
+   "id": "HOF_b6M_s1",
+   "var": "HOF",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "attente"
+  },
+  {
+   "id": "HOF_b6M_s2",
+   "var": "HOF",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "attente"
+  },
+  {
+   "id": "PRINC_b6M_s1",
+   "var": "PRINC",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "attente"
+  },
+  {
+   "id": "PRINC_b6M_s2",
+   "var": "PRINC",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "attente"
+  },
+  {
+   "id": "LIGUE_b6M_s1",
+   "var": "LIGUE",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "attente"
+  },
+  {
+   "id": "LIGUE_b6M_s2",
+   "var": "LIGUE",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "attente"
+  },
+  {
+   "id": "MIX_b6M_s1",
+   "var": "MIX",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "attente"
+  },
+  {
+   "id": "MIX_b6M_s2",
+   "var": "MIX",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "attente"
+  }
+ ],
+ "noyaux": {
+  "ligue-001": {
+   "taches": [
+    "sonde_A",
+    "sonde_HOF",
+    "sonde_PRINC",
+    "sonde_AZ"
+   ],
+   "statut": "pousse",
+   "pousse": 1796358004.824967
+  }
+ },
+ "compteur": 1
+}
