@@ -26,10 +26,12 @@ DATASET = f"{UTILISATEUR}/gardner-pgx-baseline"
 LIMITE_MIN = 660                       # au-delà, le noyau ne commence plus de tâche
 
 # minutes estimées sur Kaggle CPU pour 6 M coups (entraînement) ; l'exploiteur et les ancres en plus
-MIN_6M = dict(A=55, B=70, B50=75, BPFSP=70, AZ=85, BAZ=95, C=95, CENT=95, HOF=100, HOF2=90, PFSP=100, STYLES=100,
-              MIX=100, MIX2=90, SCHED=100, PRINC=95, PRINCN=95, LIGUE=100)
-MIN_X_2M = 25
-MIN_ANCRES = 20                         # compilation + évaluations ; la sonde ligue-001 donnait 19-31 min de surcoût
+# recalé le 4 déc. sur ligue-002/005 : entraînement ≈ 1,42 × l'estimation initiale, exploiteur 2 M + ancres ≈ 29 min
+MIN_6M = {k: round(v * 1.42) for k, v in dict(
+    A=55, B=70, B50=68, BPFSP=70, AZ=84, BAZ=95, C=95, CENT=95, HOF=100, HOF2=90, PFSP=100, STYLES=100,
+    MIX=100, MIX2=90, SCHED=100, PRINC=95, PRINCN=95, LIGUE=100).items()}
+MIN_X_2M = 20
+MIN_ANCRES = 10
 
 
 def lire():
@@ -88,6 +90,8 @@ def emettre(tid, d):
         f = d / nom
         if f.exists():
             charge[nom] = f.read_text()
+    if (d / "X/journal.jsonl").exists():
+        charge["X/courbe.jsonl"] = "".join(l for l in open(d / "X/journal.jsonl") if '"exploit"' in l)
     if (d / "log.txt").exists():
         charge["log.txt"] = "\n".join((d / "log.txt").read_text().splitlines()[-80:])
     b = base64.b64encode(gzip.compress(json.dumps(charge).encode())).decode()

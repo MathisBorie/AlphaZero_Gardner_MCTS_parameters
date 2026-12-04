@@ -47,7 +47,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 1,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-002"
   },
   {
@@ -57,7 +57,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 1,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-002"
   },
   {
@@ -144,7 +144,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-005"
   },
   {
@@ -154,7 +154,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-005"
   },
   {
@@ -183,7 +183,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-008"
   },
   {
    "id": "MIX2_b6M_s0",
@@ -192,7 +193,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-008"
   },
   {
    "id": "C_b6M_s0",
@@ -201,7 +203,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-007"
   },
   {
    "id": "CENT_b6M_s0",
@@ -210,7 +213,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-007"
   },
   {
    "id": "A_b6M_s1",
@@ -319,6 +323,222 @@
    "budget_x": 2000000.0,
    "prio": 3,
    "statut": "attente"
+  },
+  {
+   "id": "PFSP_b6M_s1",
+   "var": "PFSP",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "PFSP_b6M_s2",
+   "var": "PFSP",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "STYLES_b6M_s1",
+   "var": "STYLES",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "STYLES_b6M_s2",
+   "var": "STYLES",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "SCHED_b6M_s1",
+   "var": "SCHED",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "SCHED_b6M_s2",
+   "var": "SCHED",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "BPFSP_b6M_s1",
+   "var": "BPFSP",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "BPFSP_b6M_s2",
+   "var": "BPFSP",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "B50_b6M_s1",
+   "var": "B50",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "B50_b6M_s2",
+   "var": "B50",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "AZ_b6M_s1",
+   "var": "AZ",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "AZ_b6M_s2",
+   "var": "AZ",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "BAZ_b6M_s1",
+   "var": "BAZ",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "BAZ_b6M_s2",
+   "var": "BAZ",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "PRINCN_b6M_s1",
+   "var": "PRINCN",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "PRINCN_b6M_s2",
+   "var": "PRINCN",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "HOF2_b6M_s1",
+   "var": "HOF2",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "HOF2_b6M_s2",
+   "var": "HOF2",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "MIX2_b6M_s1",
+   "var": "MIX2",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "MIX2_b6M_s2",
+   "var": "MIX2",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "C_b6M_s1",
+   "var": "C",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "C_b6M_s2",
+   "var": "C",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "CENT_b6M_s1",
+   "var": "CENT",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
+  },
+  {
+   "id": "CENT_b6M_s2",
+   "var": "CENT",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 4,
+   "statut": "attente"
   }
  ],
  "noyaux": {
@@ -338,9 +558,10 @@
     "A_b6M_s0",
     "B_b6M_s0"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796367122.9072788,
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796381546.1636097
   },
   "ligue-003": {
    "taches": [
@@ -365,9 +586,10 @@
     "AZ_b6M_s0",
     "B50_b6M_s0"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796367130.31206,
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796383697.6837513
   },
   "ligue-006": {
    "taches": [
@@ -377,7 +599,25 @@
    "statut": "pousse",
    "pousse": 1796367132.7950554,
    "dernier": "running"
+  },
+  "ligue-007": {
+   "taches": [
+    "CENT_b6M_s0",
+    "C_b6M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796381553.384764,
+   "dernier": "running"
+  },
+  "ligue-008": {
+   "taches": [
+    "HOF2_b6M_s0",
+    "MIX2_b6M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796383702.2968771,
+   "dernier": "running"
   }
  },
- "compteur": 6
+ "compteur": 8
 }

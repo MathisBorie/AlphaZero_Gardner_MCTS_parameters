@@ -649,6 +649,8 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
         coups += G * T
         infos = jax.device_get(infos)
         lg.noter(s_np, infos["res_somme"], infos["res_n"])
+        if cible is not None and it % 4 == 0:                # courbe d'apprentissage de l'exploiteur (EMA, a0 contre la cible)
+            ecrire(dict(type="exploit", coups=coups, score=lg.s(0, 1)))
         minutes = (time.perf_counter() - debut) / 60
         ecrire(dict(type="iter", it=it, coups=coups, minutes=minutes, finies=int(infos["finies"]),
                     decisives=int(infos["decisives"]), sieges=s_np.tolist(),

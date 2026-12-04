@@ -6,4 +6,4 @@ __pycache__/
 experiences/baselines/
 experiences/runs_nohup*.txt
 experiences/runs/FINI*
-experiences/runs_kaggle/
+experiences/runs_kaggle/**/*.pkl
