@@ -339,7 +339,8 @@
     "B_b6M_s0"
    ],
    "statut": "pousse",
-   "pousse": 1796367122.9072788
+   "pousse": 1796367122.9072788,
+   "dernier": "running"
   },
   "ligue-003": {
    "taches": [
@@ -347,7 +348,8 @@
     "LIGUE_b6M_s0"
    ],
    "statut": "pousse",
-   "pousse": 1796367125.4342306
+   "pousse": 1796367125.4342306,
+   "dernier": "running"
   },
   "ligue-004": {
    "taches": [
@@ -355,7 +357,8 @@
     "PRINC_b6M_s0"
    ],
    "statut": "pousse",
-   "pousse": 1796367127.9790657
+   "pousse": 1796367127.9790657,
+   "dernier": "running"
   },
   "ligue-005": {
    "taches": [
@@ -363,7 +366,8 @@
     "B50_b6M_s0"
    ],
    "statut": "pousse",
-   "pousse": 1796367130.31206
+   "pousse": 1796367130.31206,
+   "dernier": "running"
   },
   "ligue-006": {
    "taches": [
@@ -371,7 +375,8 @@
     "BPFSP_b6M_s0"
    ],
    "statut": "pousse",
-   "pousse": 1796367132.7950554
+   "pousse": 1796367132.7950554,
+   "dernier": "running"
   }
  },
  "compteur": 6
