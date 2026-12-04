@@ -1,0 +1,20 @@
+{
+ "variante": "MIX2",
+ "graine": 0,
+ "budget": 6000000.0,
+ "minutes": 176.07198317005,
+ "roles": [
+  "membre",
+  "membre"
+ ],
+ "representant": 0,
+ "round_robin": {
+  "0|1": {
+   "defaites": 0.1796875,
+   "nulles": 0.6015625,
+   "score": 0.51953125,
+   "victoires": 0.21875
+  }
+ },
+ "debit": 637.666701120503
+}

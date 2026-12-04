@@ -128,5 +128,31 @@
   "glouton": 0.75390625,
   "pgx": 0.26953125,
   "vs_exploiteur": 0.0
+ },
+ "HOF2_b6M_s0": {
+  "id": "HOF2_b6M_s0",
+  "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-008/HOF2_b6M_s0",
+  "var": "HOF2",
+  "graine": 0,
+  "budget": 6000000.0,
+  "minutes": 175.6077204478,
+  "debit": 638.0210043797136,
+  "aleatoire": 0.70703125,
+  "glouton": 0.46875,
+  "pgx": 0.046875,
+  "vs_exploiteur": 0.0
+ },
+ "MIX2_b6M_s0": {
+  "id": "MIX2_b6M_s0",
+  "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-008/MIX2_b6M_s0",
+  "var": "MIX2",
+  "graine": 0,
+  "budget": 6000000.0,
+  "minutes": 176.07198317005,
+  "debit": 637.666701120503,
+  "aleatoire": 0.7734375,
+  "glouton": 0.42578125,
+  "pgx": 0.0703125,
+  "vs_exploiteur": 0.0
  }
 }
