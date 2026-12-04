@@ -1,0 +1,27 @@
+[A   0.0 min |  0.00 M] agent 0 : aléatoire 49%  glouton 9%
+[A] compilation + 1re itération : 47.3 s
+   it 31 | entropie 1.02 | KL 0.0176 | débit 3,201 coups/s
+[A   2.6 min |  0.51 M] agent 0 : aléatoire 84%  glouton 46%
+   it 62 | entropie 0.69 | KL 0.0220 | débit 3,827 coups/s
+[A   4.8 min |  1.02 M] agent 0 : aléatoire 87%  glouton 66%
+   it 92 | entropie 0.65 | KL 0.0217 | débit 3,880 coups/s
+[A   7.2 min |  1.51 M] agent 0 : aléatoire 85%  glouton 72%
+   it 123 | entropie 0.55 | KL 0.0238 | débit 4,062 coups/s
+[A   9.3 min |  2.02 M] agent 0 : aléatoire 82%  glouton 58%
+   it 153 | entropie 0.51 | KL 0.0205 | débit 4,047 coups/s
+[A  11.7 min |  2.51 M] agent 0 : aléatoire 86%  glouton 70%
+   it 184 | entropie 0.42 | KL 0.0269 | débit 4,152 coups/s
+[A  13.8 min |  3.01 M] agent 0 : aléatoire 83%  glouton 76%
+   it 214 | entropie 0.50 | KL 0.0253 | débit 4,223 coups/s
+[A  15.8 min |  3.51 M] agent 0 : aléatoire 80%  glouton 80%
+   it 245 | entropie 0.44 | KL 0.0230 | débit 4,283 coups/s
+[A  17.7 min |  4.01 M] agent 0 : aléatoire 85%  glouton 80%
+   it 275 | entropie 0.48 | KL 0.0216 | débit 4,311 coups/s
+[A  19.8 min |  4.51 M] agent 0 : aléatoire 82%  glouton 82%
+   it 306 | entropie 0.46 | KL 0.0208 | débit 4,377 coups/s
+[A  21.7 min |  5.01 M] agent 0 : aléatoire 84%  glouton 85%
+   it 336 | entropie 0.48 | KL 0.0201 | débit 4,428 coups/s
+[A  23.5 min |  5.51 M] agent 0 : aléatoire 85%  glouton 84%
+   it 367 | entropie 0.44 | KL 0.0220 | débit 4,469 coups/s
+[A  25.6 min |  6.01 M] agent 0 : aléatoire 81%  glouton 89%
+[A  25.8 min |  6.01 M] agent 0 : aléatoire 86%  glouton 87%

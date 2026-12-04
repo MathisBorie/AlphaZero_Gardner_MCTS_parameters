@@ -1,0 +1,2 @@
+[X] compilation + 1re itération : 9.7 s
+exploiteur vs runs/C24/final_12M.pkl[3] : 100% (V99%/N1%/D0%)
