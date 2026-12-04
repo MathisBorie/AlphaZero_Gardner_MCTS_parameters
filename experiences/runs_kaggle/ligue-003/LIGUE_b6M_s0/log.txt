@@ -1,0 +1,48 @@
+[LIGUE] parts maximales ['0.406', '0.406', '0.062', '0.062']
+[LIGUE   0.0 min |  0.00 M] agent 0 : aléatoire 50%  glouton 7%
+[LIGUE   0.0 min |  0.00 M] agent 1 : aléatoire 47%  glouton 9%
+[LIGUE   0.0 min |  0.00 M] agent 2 : aléatoire 47%  glouton 9%
+[LIGUE   0.0 min |  0.00 M] agent 3 : aléatoire 51%  glouton 10%
+[LIGUE] compilation + 1re itération : 358.5 s
+   it 62 | entropie [0.75, 0.66, 0.49, 0.5] | KL 0.0072 | débit 720 coups/s
+[LIGUE  23.5 min |  1.02 M] agent 0 : aléatoire 81%  glouton 50%
+[LIGUE  23.5 min |  1.02 M] agent 1 : aléatoire 79%  glouton 32%
+[LIGUE  23.5 min |  1.02 M] agent 2 : aléatoire 82%  glouton 58%
+[LIGUE  23.5 min |  1.02 M] agent 3 : aléatoire 67%  glouton 27%
+   it 123 | entropie [0.43, 0.44, 0.55, 0.48] | KL 0.0074 | débit 804 coups/s
+[LIGUE  47.1 min |  2.02 M] agent 0 : aléatoire 85%  glouton 67%
+[LIGUE  47.1 min |  2.02 M] agent 1 : aléatoire 80%  glouton 38%
+[LIGUE  47.1 min |  2.02 M] agent 2 : aléatoire 84%  glouton 59%
+[LIGUE  47.1 min |  2.02 M] agent 3 : aléatoire 79%  glouton 30%
+   it 184 | entropie [0.36, 0.35, 0.32, 0.35] | KL 0.0078 | débit 842 coups/s
+[LIGUE  69.4 min |  3.01 M] agent 0 : aléatoire 88%  glouton 66%
+[LIGUE  69.4 min |  3.01 M] agent 1 : aléatoire 80%  glouton 48%
+[LIGUE  69.4 min |  3.01 M] agent 2 : aléatoire 86%  glouton 61%
+[LIGUE  69.4 min |  3.01 M] agent 3 : aléatoire 76%  glouton 41%
+   it 245 | entropie [0.39, 0.27, 0.26, 0.32] | KL 0.0116 | débit 859 coups/s
+[LIGUE  91.9 min |  4.01 M] agent 0 : aléatoire 85%  glouton 63%
+[LIGUE  91.9 min |  4.01 M] agent 1 : aléatoire 80%  glouton 48%
+[LIGUE  91.9 min |  4.01 M] agent 2 : aléatoire 85%  glouton 64%
+[LIGUE  91.9 min |  4.01 M] agent 3 : aléatoire 82%  glouton 49%
+   it 306 | entropie [0.32, 0.3, 0.28, 0.27] | KL 0.0076 | débit 870 coups/s
+[LIGUE 114.9 min |  5.01 M] agent 0 : aléatoire 87%  glouton 69%
+[LIGUE 114.9 min |  5.01 M] agent 1 : aléatoire 80%  glouton 50%
+[LIGUE 114.9 min |  5.01 M] agent 2 : aléatoire 84%  glouton 67%
+[LIGUE 114.9 min |  5.01 M] agent 3 : aléatoire 80%  glouton 48%
+   it 367 | entropie [0.39, 0.28, 0.16, 0.25] | KL 0.0103 | débit 878 coups/s
+[LIGUE 136.9 min |  6.01 M] agent 0 : aléatoire 82%  glouton 43%
+[LIGUE 136.9 min |  6.01 M] agent 1 : aléatoire 79%  glouton 53%
+[LIGUE 136.9 min |  6.01 M] agent 2 : aléatoire 85%  glouton 44%
+[LIGUE 136.9 min |  6.01 M] agent 3 : aléatoire 76%  glouton 53%
+[LIGUE 140.7 min |  6.01 M] agent 0 : aléatoire 84%  glouton 45%
+[LIGUE 140.7 min |  6.01 M] agent 1 : aléatoire 79%  glouton 52%
+[LIGUE 140.7 min |  6.01 M] agent 2 : aléatoire 84%  glouton 40%
+[LIGUE 140.7 min |  6.01 M] agent 3 : aléatoire 75%  glouton 51%
+[LIGUE] fini en 140.7 min, représentant : agent 0
+[X] parts maximales ['0.500']
+[X] compilation + 1re itération : 35.7 s
+[X] fini en 26.7 min, représentant : agent 0
+exploiteur vs /kaggle/working/LIGUE_b6M_s0/final.pkl[0] : 100% (V100%/N0%/D0%)
+modèle Pgx chargé
+1 agents
+LIGUE_b6M_s0 {'aleatoire': '84%', 'glouton': '48%', 'pgx': '23%'}

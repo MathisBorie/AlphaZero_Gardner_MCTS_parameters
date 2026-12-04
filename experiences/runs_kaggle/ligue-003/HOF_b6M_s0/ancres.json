@@ -1,0 +1,25 @@
+{
+ "ancres": {
+  "HOF_b6M_s0": {
+   "aleatoire": {
+    "defaites": 0.0234375,
+    "nulles": 0.34375,
+    "score": 0.8046875,
+    "victoires": 0.6328125
+   },
+   "glouton": {
+    "defaites": 0.390625,
+    "nulles": 0.34765625,
+    "score": 0.435546875,
+    "victoires": 0.26171875
+   },
+   "pgx": {
+    "defaites": 0.69140625,
+    "nulles": 0.2890625,
+    "score": 0.1640625,
+    "victoires": 0.01953125
+   }
+  }
+ },
+ "croise": {}
+}

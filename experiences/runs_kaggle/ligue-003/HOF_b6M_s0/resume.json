@@ -1,0 +1,52 @@
+{
+ "variante": "HOF",
+ "graine": 0,
+ "budget": 6000000.0,
+ "minutes": 136.56734352673337,
+ "roles": [
+  "membre",
+  "membre",
+  "membre",
+  "membre"
+ ],
+ "representant": 0,
+ "round_robin": {
+  "0|1": {
+   "defaites": 0.1484375,
+   "nulles": 0.7890625,
+   "score": 0.45703125,
+   "victoires": 0.0625
+  },
+  "0|2": {
+   "defaites": 0.0703125,
+   "nulles": 0.2421875,
+   "score": 0.80859375,
+   "victoires": 0.6875
+  },
+  "0|3": {
+   "defaites": 0.046875,
+   "nulles": 0.09375,
+   "score": 0.90625,
+   "victoires": 0.859375
+  },
+  "1|2": {
+   "defaites": 0.0390625,
+   "nulles": 0.8515625,
+   "score": 0.53515625,
+   "victoires": 0.109375
+  },
+  "1|3": {
+   "defaites": 0.125,
+   "nulles": 0.59375,
+   "score": 0.578125,
+   "victoires": 0.28125
+  },
+  "2|3": {
+   "defaites": 0.078125,
+   "nulles": 0.71875,
+   "score": 0.5625,
+   "victoires": 0.203125
+  }
+ },
+ "debit": 927.2663389189341
+}
