@@ -1,0 +1,12 @@
+{
+ "variante": "BAZ",
+ "graine": 0,
+ "budget": 6000000.0,
+ "minutes": 180.32187249490002,
+ "roles": [
+  "membre"
+ ],
+ "representant": 0,
+ "round_robin": {},
+ "debit": 586.0755086267392
+}

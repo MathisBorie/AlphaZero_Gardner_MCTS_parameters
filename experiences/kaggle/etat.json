@@ -135,7 +135,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-006"
   },
   {
@@ -165,7 +165,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-006"
   },
   {
@@ -175,7 +175,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-010"
   },
   {
    "id": "HOF2_b6M_s0",
@@ -234,7 +235,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 3,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-010"
   },
   {
    "id": "B_b6M_s1",
@@ -599,9 +601,10 @@
     "BAZ_b6M_s0",
     "BPFSP_b6M_s0"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796367132.7950554,
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796393971.3338223
   },
   "ligue-007": {
    "taches": [
@@ -629,7 +632,16 @@
    "statut": "pousse",
    "pousse": 1796388154.9864004,
    "dernier": "running"
+  },
+  "ligue-010": {
+   "taches": [
+    "PRINCN_b6M_s0",
+    "A_b6M_s2"
+   ],
+   "statut": "pousse",
+   "pousse": 1796393977.5026152,
+   "dernier": "running"
   }
  },
- "compteur": 9
+ "compteur": 10
 }
