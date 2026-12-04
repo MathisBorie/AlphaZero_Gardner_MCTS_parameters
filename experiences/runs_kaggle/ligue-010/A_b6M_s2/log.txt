@@ -1,0 +1,24 @@
+[A] parts maximales ['1.000']
+[A   0.0 min |  0.00 M] agent 0 : aléatoire 45%  glouton 7%
+[A] compilation + 1re itération : 216.8 s
+   it 62 | entropie [0.63] | KL 0.0211 | débit 725 coups/s
+[A  23.4 min |  1.02 M] agent 0 : aléatoire 89%  glouton 59%
+   it 123 | entropie [0.47] | KL 0.0216 | débit 776 coups/s
+[A  45.0 min |  2.02 M] agent 0 : aléatoire 84%  glouton 71%
+   it 184 | entropie [0.47] | KL 0.0231 | débit 798 coups/s
+[A  65.6 min |  3.01 M] agent 0 : aléatoire 88%  glouton 79%
+   it 245 | entropie [0.45] | KL 0.0187 | débit 810 coups/s
+[A  86.4 min |  4.01 M] agent 0 : aléatoire 82%  glouton 83%
+   it 306 | entropie [0.48] | KL 0.0226 | débit 815 coups/s
+[A 107.5 min |  5.01 M] agent 0 : aléatoire 87%  glouton 89%
+   it 367 | entropie [0.37] | KL 0.0225 | débit 820 coups/s
+[A 128.1 min |  6.01 M] agent 0 : aléatoire 88%  glouton 91%
+[A 129.3 min |  6.01 M] agent 0 : aléatoire 87%  glouton 88%
+[A] fini en 129.3 min, représentant : agent 0
+[X] parts maximales ['0.500']
+[X] compilation + 1re itération : 48.2 s
+[X] fini en 38.1 min, représentant : agent 0
+exploiteur vs /kaggle/working/A_b6M_s2/final.pkl[0] : 91% (V85%/N11%/D4%)
+modèle Pgx chargé
+1 agents
+A_b6M_s2 {'aleatoire': '89%', 'glouton': '89%', 'pgx': '43%'}
