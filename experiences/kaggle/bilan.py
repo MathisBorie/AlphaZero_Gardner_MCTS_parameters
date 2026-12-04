@@ -1,4 +1,4 @@
-"""Bilan des tâches rapatriées (experiences/runs_kaggle/<noyau>/<tâche>/) : ancres, exploiteur, tournoi croisé.
+"""Bilan (taux de victoire) des tâches rapatriées (experiences/runs_kaggle/<noyau>/<tâche>/) : ancres, exploiteur, tournoi croisé.
 
     python bilan.py                       # tableau par variante (moyenne ± écart-type sur les graines)
     python bilan.py --croise croise.json  # ajoute le score moyen au tournoi croisé (fichier de ligue.py eval --croise)
@@ -31,9 +31,9 @@ def taches():
             if an:
                 sc = list(an.values())[0]
                 for k, v in sc.items():
-                    ligne[k] = v["score"]
+                    ligne[k] = v["victoires"]                      # taux de victoire (pas le score avec ½ nulle)
         if os.path.exists(x):
-            ligne["robustesse"] = 1 - json.load(open(x))["score"]
+            ligne["vs_exploiteur"] = json.load(open(x))["defaites"]   # victoires de l'agent contre son exploiteur
         res[ligne["id"]] = ligne
     return res
 
@@ -53,7 +53,7 @@ def main():
         for i, l in t.items():
             if i in tot:
                 l["croise"] = float(np.mean(tot[i]))
-    cols = ["aleatoire", "glouton", "pgx", "robustesse", "croise", "minutes"]
+    cols = ["aleatoire", "glouton", "pgx", "vs_exploiteur", "croise", "minutes"]
     par = defaultdict(list)
     for l in t.values():
         par[(l["var"], l["budget"])].append(l)

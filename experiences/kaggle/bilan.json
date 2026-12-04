@@ -7,10 +7,10 @@
   "budget": 6000000.0,
   "minutes": 79.35860074915,
   "debit": 1334.2726510983125,
-  "aleatoire": 0.837890625,
-  "glouton": 0.828125,
-  "pgx": 0.419921875,
-  "robustesse": 0.017578125
+  "aleatoire": 0.67578125,
+  "glouton": 0.69921875,
+  "pgx": 0.19921875,
+  "vs_exploiteur": 0.00390625
  },
  "B_b6M_s0": {
   "id": "B_b6M_s0",
@@ -20,10 +20,10 @@
   "budget": 6000000.0,
   "minutes": 101.11100442768334,
   "debit": 1038.8577779409432,
-  "aleatoire": 0.83984375,
-  "glouton": 0.873046875,
-  "pgx": 0.541015625,
-  "robustesse": 0.037109375
+  "aleatoire": 0.6875,
+  "glouton": 0.78515625,
+  "pgx": 0.33984375,
+  "vs_exploiteur": 0.02734375
  },
  "HOF_b6M_s0": {
   "id": "HOF_b6M_s0",
@@ -33,10 +33,10 @@
   "budget": 6000000.0,
   "minutes": 136.56734352673337,
   "debit": 927.2663389189341,
-  "aleatoire": 0.8046875,
-  "glouton": 0.435546875,
-  "pgx": 0.1640625,
-  "robustesse": 0.0
+  "aleatoire": 0.6328125,
+  "glouton": 0.26171875,
+  "pgx": 0.01953125,
+  "vs_exploiteur": 0.0
  },
  "LIGUE_b6M_s0": {
   "id": "LIGUE_b6M_s0",
@@ -46,10 +46,10 @@
   "budget": 6000000.0,
   "minutes": 140.67585333709997,
   "debit": 878.1681827377166,
-  "aleatoire": 0.84375,
-  "glouton": 0.478515625,
-  "pgx": 0.232421875,
-  "robustesse": 0.0
+  "aleatoire": 0.71484375,
+  "glouton": 0.29296875,
+  "pgx": 0.07421875,
+  "vs_exploiteur": 0.0
  },
  "AZ_b6M_s0": {
   "id": "AZ_b6M_s0",
@@ -59,10 +59,10 @@
   "budget": 6000000.0,
   "minutes": 119.11342504371666,
   "debit": 878.4483117907375,
-  "aleatoire": 0.837890625,
-  "glouton": 0.822265625,
-  "pgx": 0.67578125,
-  "robustesse": 0.15234375
+  "aleatoire": 0.6796875,
+  "glouton": 0.6640625,
+  "pgx": 0.52734375,
+  "vs_exploiteur": 0.0078125
  },
  "B50_b6M_s0": {
   "id": "B50_b6M_s0",
@@ -72,9 +72,9 @@
   "budget": 6000000.0,
   "minutes": 96.26033828306666,
   "debit": 1099.319179666112,
-  "aleatoire": 0.9140625,
-  "glouton": 0.8828125,
-  "pgx": 0.33203125,
-  "robustesse": 0.017578125
+  "aleatoire": 0.828125,
+  "glouton": 0.80859375,
+  "pgx": 0.1640625,
+  "vs_exploiteur": 0.01171875
  }
 }
