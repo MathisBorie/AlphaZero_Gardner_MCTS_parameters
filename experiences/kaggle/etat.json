@@ -47,7 +47,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 1,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-002"
   },
   {
    "id": "B_b6M_s0",
@@ -56,7 +57,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 1,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-002"
   },
   {
    "id": "HOF_b6M_s0",
@@ -65,7 +67,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 1,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-003"
   },
   {
    "id": "PRINC_b6M_s0",
@@ -74,7 +77,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 1,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-004"
   },
   {
    "id": "LIGUE_b6M_s0",
@@ -83,7 +87,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 1,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-003"
   },
   {
    "id": "MIX_b6M_s0",
@@ -92,7 +97,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 1,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-004"
   },
   {
    "id": "PFSP_b6M_s0",
@@ -137,7 +143,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-005"
   },
   {
    "id": "AZ_b6M_s0",
@@ -146,7 +153,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-005"
   },
   {
    "id": "BAZ_b6M_s0",
@@ -319,9 +327,42 @@
     "sonde_PRINC",
     "sonde_AZ"
    ],
+   "statut": "fini",
+   "pousse": 1796358004.824967,
+   "fin": 1796367120.3850317
+  },
+  "ligue-002": {
+   "taches": [
+    "A_b6M_s0",
+    "B_b6M_s0"
+   ],
    "statut": "pousse",
-   "pousse": 1796358004.824967
+   "pousse": 1796367122.9072788
+  },
+  "ligue-003": {
+   "taches": [
+    "HOF_b6M_s0",
+    "LIGUE_b6M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796367125.4342306
+  },
+  "ligue-004": {
+   "taches": [
+    "MIX_b6M_s0",
+    "PRINC_b6M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796367127.9790657
+  },
+  "ligue-005": {
+   "taches": [
+    "AZ_b6M_s0",
+    "B50_b6M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796367130.31206
   }
  },
- "compteur": 1
+ "compteur": 5
 }
