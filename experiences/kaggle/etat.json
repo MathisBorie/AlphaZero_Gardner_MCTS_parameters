@@ -520,7 +520,7 @@
    "graine": 1,
    "budget": 6000000.0,
    "budget_x": 2000000.0,
-   "prio": 5,
+   "prio": 2,
    "statut": "attente"
   },
   {
@@ -529,7 +529,7 @@
    "graine": 2,
    "budget": 6000000.0,
    "budget_x": 2000000.0,
-   "prio": 5,
+   "prio": 2,
    "statut": "attente"
   },
   {
@@ -584,6 +584,69 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 3,
+   "statut": "attente"
+  },
+  {
+   "id": "C_STAB_b6M_s0",
+   "var": "C_STAB",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "attente"
+  },
+  {
+   "id": "C_MB_b6M_s0",
+   "var": "C_MB",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "attente"
+  },
+  {
+   "id": "C_PBT_b6M_s0",
+   "var": "C_PBT",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "attente"
+  },
+  {
+   "id": "C_ADAPT_b6M_s0",
+   "var": "C_ADAPT",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "attente"
+  },
+  {
+   "id": "C_MOY_b6M_s0",
+   "var": "C_MOY",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "attente"
+  },
+  {
+   "id": "C_EMA_b6M_s0",
+   "var": "C_EMA",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "attente"
+  },
+  {
+   "id": "HOF_STAB_b6M_s0",
+   "var": "HOF_STAB",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
    "statut": "attente"
   }
  ],
