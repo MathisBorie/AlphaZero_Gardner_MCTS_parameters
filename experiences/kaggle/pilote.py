@@ -29,7 +29,7 @@ LIMITE_MIN = 660                       # au-delà, le noyau ne commence plus de 
 MIN_6M = dict(A=55, B=70, B50=75, BPFSP=70, AZ=85, BAZ=95, C=95, CENT=95, HOF=100, HOF2=90, PFSP=100, STYLES=100,
               MIX=100, MIX2=90, SCHED=100, PRINC=95, PRINCN=95, LIGUE=100)
 MIN_X_2M = 25
-MIN_ANCRES = 10
+MIN_ANCRES = 20                         # compilation + évaluations ; la sonde ligue-001 donnait 19-31 min de surcoût
 
 
 def lire():
@@ -78,9 +78,22 @@ def ok():
         return False
 if not ok():
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pgx==2.6.0", "flax", "optax", "dm-haiku"], check=False)
-subprocess.run([sys.executable, "-c", "import jax, pgx, flax; print('jax', jax.__version__, 'pgx', pgx.__version__, jax.devices(), os.cpu_count())"])
+subprocess.run([sys.executable, "-c", "import os, jax, pgx, flax; print('jax', jax.__version__, 'pgx', pgx.__version__, jax.devices(), os.cpu_count())"])
 env = dict(os.environ, JAX_PLATFORMS="cpu", DOSSIER_PGX=str(code / "baselines"), PYTHONUNBUFFERED="1")
 bilan = []
+import gzip
+def emettre(tid, d):
+    charge = {}
+    for nom in ("resume.json", "X/resultat.json", "ancres.json", "journal.jsonl"):
+        f = d / nom
+        if f.exists():
+            charge[nom] = f.read_text()
+    if (d / "log.txt").exists():
+        charge["log.txt"] = "\n".join((d / "log.txt").read_text().splitlines()[-80:])
+    b = base64.b64encode(gzip.compress(json.dumps(charge).encode())).decode()
+    n = (len(b) + 2999) // 3000
+    for i in range(n):
+        print(f"@@R {tid} {i} {n} {b[i * 3000:(i + 1) * 3000]}", flush=True)
 def lancer(args, journal):
     with open(journal, "a") as j:
         return subprocess.run([sys.executable, str(code / "ligue.py")] + args, stdout=j, stderr=subprocess.STDOUT, env=env).returncode
@@ -100,8 +113,9 @@ for t in TACHES:
         lancer(["eval", "--runs", str(d), "--out", str(d / "ancres.json")], d / "log.txt")
     bilan.append(dict(id=t["id"], statut=st, minutes=(time.time() - t1) / 60))
     json.dump(bilan, open(W / "bilan.json", "w"), indent=1)
+    emettre(t["id"], d)
 json.dump(bilan, open(W / "bilan.json", "w"), indent=1)
-print(json.dumps(bilan, indent=1))
+print("@@BILAN " + json.dumps(bilan), flush=True)
 '''
 
 
@@ -141,12 +155,39 @@ def statut(slug):
     return "inconnu:" + s.strip()[-120:]
 
 
+def depuis_logs(slug, d):
+    """Reconstruit bilan.json et les petits fichiers de chaque tâche à partir du stdout du noyau."""
+    import gzip
+    r = subprocess.run(["kaggle", "kernels", "logs", f"{UTILISATEUR}/{slug}"], capture_output=True, text=True)
+    try:
+        lignes = "".join(x["data"] for x in json.loads(r.stdout) if x.get("stream_name") == "stdout").splitlines()
+    except Exception:
+        return False
+    morceaux = {}
+    for l in lignes:
+        if l.startswith("@@R "):
+            _, tid, i, n, b = l.split(" ", 4)
+            morceaux.setdefault(tid, [None] * int(n))[int(i)] = b
+        elif l.startswith("@@BILAN "):
+            (d / "bilan.json").write_text(l[8:])
+    for tid, ms in morceaux.items():
+        if None in ms:
+            continue
+        for nom, txt in json.loads(gzip.decompress(base64.b64decode("".join(ms)))).items():
+            f = d / tid / nom
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(txt)
+    return (d / "bilan.json").exists()
+
+
 def rapatrier(slug):
     d = SORTIES / slug
     d.mkdir(parents=True, exist_ok=True)
     r = subprocess.run(["kaggle", "kernels", "output", f"{UTILISATEUR}/{slug}", "-p", str(d), "-o"],
                        capture_output=True, text=True)
-    return r.returncode == 0
+    if r.returncode == 0 and (d / "bilan.json").exists():
+        return True
+    return depuis_logs(slug, d)
 
 
 def lots(file, budget_min=LIMITE_MIN - 30):
@@ -191,7 +232,7 @@ def cmd_suivre(a):
                 actifs += 1
                 k["dernier"] = s
         ecrire(e)
-        for lot in lots(e["file"]):
+        for lot in lots(e["file"], a.lot):
             if actifs >= a.max:
                 break
             if pousser(e, lot):
@@ -224,6 +265,7 @@ if __name__ == "__main__":
     x.add_argument("--budget", type=float, default=6e6); x.add_argument("--budget_x", type=float, default=2e6)
     x.add_argument("--prio", type=int, default=1)
     s = sp.add_parser("suivre"); s.add_argument("--max", type=int, default=5); s.add_argument("--pause", type=int, default=300)
+    s.add_argument("--lot", type=float, default=LIMITE_MIN - 30)
     sp.add_parser("etat")
     a = ap.parse_args()
     dict(ajouter=cmd_ajouter, suivre=cmd_suivre, etat=cmd_etat)[a.cmd](a)
