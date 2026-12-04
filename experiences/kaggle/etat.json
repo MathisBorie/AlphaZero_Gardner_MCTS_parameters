@@ -545,6 +545,42 @@
    "budget_x": 2000000.0,
    "prio": 5,
    "statut": "attente"
+  },
+  {
+   "id": "A_b12M_s0",
+   "var": "A",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "attente"
+  },
+  {
+   "id": "B_b12M_s0",
+   "var": "B",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "attente"
+  },
+  {
+   "id": "PRINC_b12M_s0",
+   "var": "PRINC",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "attente"
+  },
+  {
+   "id": "HOF_b12M_s0",
+   "var": "HOF",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "attente"
   }
  ],
  "noyaux": {
