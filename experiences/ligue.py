@@ -208,18 +208,19 @@ def perte_ppo(params, mb, coef_ent):
     return total, dict(perte_val=perte_val, entropie=entropie, kl=moy((ratio - 1) - jnp.log(ratio)))
 
 
-def tailles(part):
+def tailles(part, taille_mb=None):
     n = T * G * part
-    nmb = max(1, round(n / CFG["taille_mb"]))
+    nmb = max(1, round(n / (taille_mb or CFG["taille_mb"])))
     m = min(T * G, int(np.ceil(n * 1.04 / nmb)) * nmb)
     m = (m // nmb) * nmb
     return nmb, m
 
 
-def faire_iteration(parts, ents, meme_reseau, idx_az=-1, nb_blocs_az=0):
-    """parts[n] : part maximale des coups jouée par l'apprenant n (fixe la taille de son échantillon)."""
+def faire_iteration(parts, ents, meme_reseau, idx_az=-1, nb_blocs_az=0, taille_mb=None):
+    """parts[n] : part maximale des coups jouée par l'apprenant n (fixe la taille de son échantillon).
+    taille_mb : taille des mini-lots (par défaut CFG) ; plus petite = plus de mises à jour par échantillon."""
     L = len(parts)
-    dims = [tailles(p) for p in parts]
+    dims = [tailles(p, taille_mb) for p in parts]
 
     @jax.jit
     def iteration(apprenants, opts, pool, sieges, etats, cle):
@@ -370,6 +371,25 @@ def fabriquer_ap_pop(N, nb_groupes, nb_pool_par_membre=0, pfsp=False, nb_self_pa
     return ap
 
 
+def fabriquer_ap_adapt(N, nb_groupes, max_extra):
+    """Population : nb_groupes dérangements, puis les blocs restants en self-play pour les membres les plus faibles
+    au tournoi interne (poids (1 − score moyen)², au plus max_extra blocs chacun)."""
+    def ap(lg, coups):
+        paires = []
+        for _ in range(nb_groupes):
+            paires += derangement(lg.rng, list(range(N)))
+        moy = np.array([np.mean([lg.s(n, m) for m in range(N) if m != n]) for n in range(N)])
+        w = (1 - moy) ** 2 + 1e-3
+        extra = np.zeros(N, int)
+        for _ in range(NB_BLOCS - len(paires)):
+            q = np.where(extra < max_extra, w, 0.0)
+            n = int(lg.rng.choice(N, p=q / q.sum()))
+            extra[n] += 1
+            paires.append((n, n))
+        return blocs(paires, lg.rng)
+    return ap
+
+
 def fabriquer_ap_mix_sched(N):
     """Self-play puis tournoi : la part de self-play passe de 75 % à 25 % ; le reste contre les autres et le pool."""
     def ap(lg, coups):
@@ -438,6 +458,23 @@ VARIANTES = {
               apparier=fabriquer_ap_pop(4, 4)),
     "CENT": dict(desc="population naïve, entropie 0,02", apprenants=[membre(0.02)] * 4,
                  apparier=fabriquer_ap_pop(4, 4)),
+    # stabilisation des populations (même budget) : mini-lots, PBT, appariement adaptatif, moyenne des poids
+    "C_MB": dict(desc="C, mini-lots de 512 : autant de mises à jour par membre que A", apprenants=[membre()] * 4,
+                 apparier=fabriquer_ap_pop(4, 4), taille_mb=512),
+    "C_PBT": dict(desc="C + PBT : tous les 1 M coups, le plus faible au tournoi interne copie le meilleur",
+                  apprenants=[membre()] * 4, apparier=fabriquer_ap_pop(4, 4), pbt=(1e6, 0.1)),
+    "C_ADAPT": dict(desc="C, 2 dérangements + 8 blocs de self-play donnés aux membres qui perdent le plus",
+                    apprenants=[membre()] * 4, apparier=fabriquer_ap_adapt(4, 2, 4), parts=[0.375] * 4),
+    "C_MOY": dict(desc="C + moyenne douce des poids (τ = 0,05 par itération)", apprenants=[membre()] * 4,
+                  apparier=fabriquer_ap_pop(4, 4), moyenne=0.05),
+    "C_EMA": dict(desc="C + aimant de paramètres : rappel (τ = 0,05) vers sa propre moyenne glissante (taux 0,01)",
+                  apprenants=[membre()] * 4, apparier=fabriquer_ap_pop(4, 4), aimant=(0.01, 0.05)),
+    "C_STAB": dict(desc="C + mini-lots 512 + PBT + appariement adaptatif + moyenne douce",
+                   apprenants=[membre()] * 4, apparier=fabriquer_ap_adapt(4, 2, 4), parts=[0.375] * 4,
+                   taille_mb=512, pbt=(1e6, 0.1), moyenne=0.05),
+    "HOF_STAB": dict(desc="HOF + mini-lots 512 + PBT + moyenne douce", apprenants=[membre()] * 4, pool=True,
+                     snap=[([0, 1, 2, 3], 1e6)], apparier=fabriquer_ap_pop(4, 3, 1), taille_mb=512,
+                     pbt=(1e6, 0.1), moyenne=0.05),
     "HOF": dict(desc="population N=4 + hall of fame commun (1 bloc sur 4 contre le pool)", apprenants=[membre()] * 4,
                 pool=True, snap=[([0, 1, 2, 3], 1e6)], apparier=fabriquer_ap_pop(4, 3, 1)),
     "HOF2": dict(desc="population N=2 + hall of fame", apprenants=[membre()] * 2, pool=True,
@@ -466,6 +503,22 @@ VARIANTES = {
                   apprenants=[membre(role="principal")] * 2 + [membre(role="aide")] * 2, pool=True,
                   snap=[([0, 1], 5e5)], aides=([2, 3], 1e6, "propre"), apparier=fabriquer_ap_principaux(2, 2)),
 }
+
+
+@jax.jit
+def moyenner(apprenants, tau):
+    """Rapproche chaque apprenant de la moyenne des poids de la population : θ_i ← (1 − τ) θ_i + τ θ̄."""
+    m = jax.tree_util.tree_map(lambda *x: jnp.mean(jnp.stack(x), 0), *apprenants)
+    return tuple(jax.tree_util.tree_map(lambda a, b: (1 - tau) * a + tau * b, p, m) for p in apprenants)
+
+
+@jax.jit
+def aimanter(apprenants, aimants, a, tau):
+    """Aimant de paramètres (style EMAgnet / R-NaD) : chaque apprenant suit sa propre moyenne glissante
+    a_i ← (1 − a) a_i + a θ_i, puis est tiré vers elle : θ_i ← (1 − τ) θ_i + τ a_i."""
+    aimants = tuple(jax.tree_util.tree_map(lambda m, t: (1 - a) * m + a * t, m_, t_) for m_, t_ in zip(aimants, apprenants))
+    apprenants = tuple(jax.tree_util.tree_map(lambda t, m: (1 - tau) * t + tau * m, t_, m_) for t_, m_ in zip(apprenants, aimants))
+    return apprenants, aimants
 
 
 def capacites(var, rng):
@@ -573,6 +626,8 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
     L = len(var["apprenants"])
     if cible is not None:                                    # exploiteur : la cible gelée occupe le pool (1 entrée)
         parts = [0.5]
+    elif var.get("parts"):
+        parts = list(var["parts"])
     else:
         parts = capacites(var, np.random.default_rng(graine + 1000))
     ents = [a["ent"] for a in var["apprenants"]]
@@ -581,7 +636,7 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
     if cible is not None:
         lg.P, lg.idx_az = 1, 2
         lg.pool_rempli, lg.pool_info = [True], [("cible", 0)]
-    iteration = faire_iteration(parts, ents, var.get("meme_reseau", False), lg.idx_az, nb_az)
+    iteration = faire_iteration(parts, ents, var.get("meme_reseau", False), lg.idx_az, nb_az, var.get("taille_mb"))
     cle = jax.random.PRNGKey(graine)
     cle, ke = jax.random.split(cle)
     etats = init_lot(jax.random.split(ke, G))
@@ -599,6 +654,11 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
     elif lg.P or nb_az:
         pool = empiler([apprenants[0]] * (lg.P + (1 if nb_az else 0)))   # + entrée factice pour AlphaZero
     prochains_snaps = [x[1] for x in var.get("snap", [])]
+    pbt = var.get("pbt")                                      # (période en coups, écart minimal de score moyen)
+    prochain_pbt = pbt[0] if pbt else None
+    tau_moy = var.get("moyenne")
+    aimant = var.get("aimant")                               # (taux de la moyenne glissante, force de rappel)
+    aimants = None
     aides = var.get("aides")
     prochain_reset = aides[1] if aides else None
     decalage = {}                                             # réinitialisations décalées des aides
@@ -635,7 +695,8 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
             del lg.score[k]
 
     ecrire(dict(type="config", variante=nom_var, desc=var.get("desc", ""), budget=budget, graine=graine,
-                parts=parts, ents=ents, cfg=CFG))
+                parts=parts, ents=ents, cfg=CFG,
+                stab={k: var.get(k) for k in ("taille_mb", "pbt", "moyenne", "aimant") if var.get(k)}))
     print(f"[{nom_var}] parts maximales {['%.3f' % p for p in parts]}", flush=True)
     coups, it, debut, temps_eval = 0, 0, time.perf_counter(), 0.0
     if journal_eval:
@@ -679,6 +740,27 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
                     for k in [k for k in lg.score if k[0] == f"a{a}" or k[1] == f"a{a}"]:
                         del lg.score[k]
             apprenants, opts = tuple(app_l), tuple(opt_l)
+        if tau_moy:
+            apprenants = moyenner(apprenants, tau_moy)
+        if aimant:
+            if aimants is None:
+                aimants = apprenants
+            apprenants, aimants = aimanter(apprenants, aimants, aimant[0], aimant[1])
+        if pbt and coups >= prochain_pbt:
+            membres = [n for n in range(L) if var["apprenants"][n]["role"] != "aide"]
+            sm = {n: float(np.mean([lg.s(n, m) for m in membres if m != n])) for n in membres}
+            pire, meilleur = min(sm, key=sm.get), max(sm, key=sm.get)
+            if sm[meilleur] - sm[pire] >= pbt[1]:
+                app_l, opt_l = list(apprenants), list(opts)
+                app_l[pire], opt_l[pire] = app_l[meilleur], opt_l[meilleur]
+                apprenants, opts = tuple(app_l), tuple(opt_l)
+                for k in [k for k in lg.score if f"a{pire}" in k]:
+                    del lg.score[k]
+                print(f"[{nom_var}] PBT à {coups / 1e6:.2f} M : agent {pire} ({sm[pire]:.2f}) <- agent {meilleur} "
+                      f"({sm[meilleur]:.2f})", flush=True)
+            ecrire(dict(type="pbt", coups=coups, scores=sm, pire=pire, meilleur=meilleur,
+                        copie=bool(sm[meilleur] - sm[pire] >= pbt[1])))
+            prochain_pbt += pbt[0]
         if journal_eval and coups >= prochaine_eval:
             t0 = time.perf_counter()
             a = infos["agents"]
