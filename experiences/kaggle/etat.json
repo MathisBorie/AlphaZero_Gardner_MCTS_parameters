@@ -468,7 +468,7 @@
    "graine": 1,
    "budget": 6000000.0,
    "budget_x": 2000000.0,
-   "prio": 4,
+   "prio": 2,
    "statut": "attente"
   },
   {
@@ -477,7 +477,7 @@
    "graine": 2,
    "budget": 6000000.0,
    "budget_x": 2000000.0,
-   "prio": 4,
+   "prio": 2,
    "statut": "attente"
   },
   {
