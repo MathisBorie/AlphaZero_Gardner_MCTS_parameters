@@ -1,0 +1,71 @@
+"""Données de la page « courbes de convergence » à partir des sorties rapatriées (experiences/runs_kaggle/).
+
+    python courbes_dash.py        # écrit dash/courbes.json et dash/finaux.json
+
+courbes.json : une ligne par (run, mesure, point) pour l'agent représentant du run :
+  - glouton, aleatoire : taux de victoire en évaluation (128 parties, température 0,5), tous les 1 M coups ;
+  - entropie : entropie moyenne de la politique pendant l'entraînement, moyennée par tranche de 0,25 M coups.
+finaux.json : taux de victoire final (256 parties) contre aléatoire, glouton, Pgx, et contre l'exploiteur 2 M.
+"""
+import glob
+import json
+import os
+
+import numpy as np
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+SORTIES = os.path.join(ICI, "..", "runs_kaggle")
+DEST = os.path.join(ICI, "dash")
+TRANCHE = 2.5e5
+
+GROUPE = {v: "un apprenant" for v in ("A", "B", "B50", "BPFSP", "AZ", "BAZ")}
+GROUPE.update({v: "principal + aides" for v in ("PRINC", "PRINCN", "LIGUE")})
+
+
+def main():
+    os.makedirs(DEST, exist_ok=True)
+    courbes, finaux = [], []
+    for f in sorted(glob.glob(os.path.join(SORTIES, "*", "*", "resume.json"))):
+        d = os.path.dirname(f)
+        r = json.load(open(f))
+        if r["budget"] < 1e6 or not os.path.exists(os.path.join(d, "journal.jsonl")):
+            continue
+        var, g, rep = r["variante"], r["graine"], r["representant"]
+        run = f"{var} · {r['budget'] / 1e6:g} M · graine {g}"
+        base = dict(run=run, variante=var, graine=g, budget_M=r["budget"] / 1e6,
+                    groupe=GROUPE.get(var, "population"))
+        tranches, evals = {}, {}
+        for l in open(os.path.join(d, "journal.jsonl")):
+            e = json.loads(l)
+            if e["type"] == "eval" and e["agent"] == rep:              # deux évaluations au même point : moyenne
+                for m in ("glouton", "aleatoire"):
+                    evals.setdefault((m, round(e["coups"] / 1e6, 3)), []).append(e[m]["victoires"])
+            elif e["type"] == "iter":
+                k = int((e["coups"] - 1) // TRANCHE)
+                tranches.setdefault(k, []).append(e["agents"][rep]["entropie"])
+        for (m, c), xs in sorted(evals.items()):
+            courbes.append(dict(base, mesure=m, coups_M=c, valeur=round(float(np.mean(xs)), 4)))
+        for k, xs in sorted(tranches.items()):
+            courbes.append(dict(base, mesure="entropie", coups_M=round((k + 1) * TRANCHE / 1e6, 3),
+                                valeur=round(float(np.mean(xs)), 4)))
+        ligne = dict(base)
+        a = os.path.join(d, "ancres.json")
+        if os.path.exists(a):
+            an = list(json.load(open(a))["ancres"].values())
+            if an:
+                for k, v in an[0].items():
+                    ligne[k] = round(v["victoires"], 4)
+        x = os.path.join(d, "X", "resultat.json")
+        if os.path.exists(x):
+            ligne["vs_exploiteur"] = round(json.load(open(x))["defaites"], 4)
+        finaux.append(ligne)
+    code = open(os.path.abspath(__file__)).read()
+    meta = [dict(label="courbes_dash.py", value=code, type="code", lang="python"),
+            dict(label="Entrée", value="experiences/runs_kaggle/<noyau>/<tâche>/ (resume.json, journal.jsonl, ancres.json, X/resultat.json)")]
+    json.dump(dict(rows=courbes, meta=meta), open(os.path.join(DEST, "courbes.json"), "w"), ensure_ascii=False)
+    json.dump(dict(rows=finaux, meta=meta), open(os.path.join(DEST, "finaux.json"), "w"), ensure_ascii=False)
+    print(len(courbes), "points,", len(finaux), "runs")
+
+
+if __name__ == "__main__":
+    main()
