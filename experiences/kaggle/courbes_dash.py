@@ -8,6 +8,7 @@ courbes.json : une ligne par (run, mesure, point) pour l'agent représentant du 
 finaux.json : taux de victoire final (256 parties) contre aléatoire, glouton, Pgx, et contre l'exploiteur 2 M ;
   casse_M : coups (en M) qu'il faut à l'exploiteur pour que son score lissé atteigne 50 % contre l'agent.
 membres.json : victoires contre le glouton de chaque membre (pas seulement le représentant), tous les 1 M coups.
+Une prolongation (run repris à 6 M jusqu'à 12 M) reçoit d'abord les points de son run source : courbes de 0 à 12 M.
 """
 import glob
 import json
@@ -24,6 +25,20 @@ GROUPE = {v: "un apprenant" for v in ("A", "B", "B50", "BPFSP", "AZ", "BAZ")}
 GROUPE.update({v: "principal + aides" for v in ("PRINC", "PRINCN", "LIGUE")})
 
 
+def journal(d):
+    """Lignes du journal d'un run ; pour une reprise (prolongation), d'abord celles du run source jusqu'au départ."""
+    lignes = [json.loads(l) for l in open(os.path.join(d, "journal.jsonl"))]
+    cfg = next((e for e in lignes if e["type"] == "config"), {})
+    rep = cfg.get("reprise")
+    if rep:
+        src = os.path.basename(os.path.dirname(rep["source"]))
+        js = sorted(glob.glob(os.path.join(SORTIES, "*", src, "journal.jsonl")))
+        if js:
+            avant = [json.loads(l) for l in open(js[0])]
+            return [e for e in avant if e["type"] != "config" and e.get("coups", 0) < rep["depart"]] + lignes
+    return lignes
+
+
 def main():
     os.makedirs(DEST, exist_ok=True)
     courbes, finaux, membres = [], [], []
@@ -37,8 +52,7 @@ def main():
         base = dict(run=run, variante=var, graine=g, budget_M=r["budget"] / 1e6,
                     groupe=GROUPE.get(var, "population"))
         tranches, evals, mem = {}, {}, {}
-        for l in open(os.path.join(d, "journal.jsonl")):
-            e = json.loads(l)
+        for e in journal(d):
             if e["type"] == "eval":
                 mem.setdefault((e["agent"], round(e["coups"] / 1e6, 3)), []).append(e["glouton"]["victoires"])
             if e["type"] == "eval" and e["agent"] == rep:              # deux évaluations au même point : moyenne

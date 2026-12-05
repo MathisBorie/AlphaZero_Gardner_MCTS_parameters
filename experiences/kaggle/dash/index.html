@@ -26,12 +26,34 @@
   .cv th:first-child, .cv td:first-child, .cv th:nth-child(2), .cv td:nth-child(2) { text-align: left; }
   .cv th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); }
   .cv .cv-grille-runs { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .cv .cv-point { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
   .cv .cv-erreur { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
 </style>
 
 <div class="cv">
   <h1 id="titre">Gardner : convergence des variantes de tournoi</h1>
   <p class="cv-sous" id="resume">Sans entraînement contre Pgx, <b data-draw="chef">—</b> gagne le plus souvent contre le modèle Pgx en fin d'entraînement : <b data-draw="chef-v">—</b> de victoires (moyenne sur ses graines, 6 M coups).</p>
+
+  <h2 id="h-prolong">Prolongation de 6 M à 12 M coups</h2>
+  <p class="cv-note">Certains runs ont été repris à 6 M (poids finaux, nouvel Adam, scores de ligue remis à zéro) et entraînés jusqu'à 12 M. Le trait vertical en pointillés marque la reprise. Comparaison à graine égale.</p>
+  <div class="cv-barre">
+    <select class="dash-select" id="choix-gain" aria-label="Mesure comparée">
+      <option value="pgx">Victoires contre Pgx</option>
+      <option value="glouton">Victoires contre le glouton</option>
+      <option value="vs_exploiteur">Victoires contre son exploiteur</option>
+    </select>
+    <span class="cv-leg"><span class="cv-point cv-point-6"></span>à 6 M</span>
+    <span class="cv-leg"><span class="cv-point cv-point-12"></span>à 12 M</span>
+  </div>
+  <div class="cv-boite" id="prolong-gain" data-draw="prolong-gain" data-source="finaux"></div>
+  <div class="cv-barre">
+    <span class="cv-leg"><span class="cv-trait cv-trait-c0"></span>contre glouton</span>
+    <span class="cv-leg"><span class="cv-trait cv-trait-c1"></span>contre aléatoire</span>
+    <span class="cv-leg"><span class="cv-trait cv-trait-c2"></span>entropie</span>
+  </div>
+  <div class="cv-grille cv-grille-runs" id="prolong-runs" data-draw="prolong-runs" data-source="courbes"></div>
+  <p class="cv-note">Populations prolongées : victoires contre le glouton de chaque membre (le représentant en épais).</p>
+  <div class="cv-grille" id="prolong-membres" data-draw="prolong-membres" data-source="membres"></div>
 
   <h2 id="h-courbes">Pendant l'entraînement</h2>
   <p class="cv-note">Agent représentant de chaque run (le principal, sinon le meilleur membre). Les taux de victoire viennent de 128 parties tous les 1 M coups : environ ±9 points de bruit par point. L'entropie est moyennée par tranche de 0,25 M coups.</p>
@@ -214,14 +236,14 @@
   document.querySelectorAll('.cv-trait-c1').forEach((s) => { s.style.background = dash.colors[1]; });
   document.querySelectorAll('.cv-trait-c2').forEach((s) => { s.style.background = dash.colors[2]; });
 
-  dash.draw('runs', (el) => {
+  function dessinerRuns(el, budget, xmax) {
     const c = dash.data('courbes');
     if (c.status !== 'ok') {
       if (c.status === 'error') { const p = document.createElement('p'); p.className = 'cv-erreur'; p.textContent = 'Les courbes n\'ont pas pu être chargées.'; el.replaceChildren(p); }
       else el.textContent = '—';
       return;
     }
-    const rows = c.data.filter((r) => Number(r.budget_M) === 6 && (!window.cvType || r.groupe === window.cvType))
+    const rows = c.data.filter((r) => Number(r.budget_M) === budget && (budget !== 6 || !window.cvType || r.groupe === window.cvType))
       .map((r) => ({...r, coups_M: Number(r.coups_M), valeur: Number(r.valeur), graine: Number(r.graine)}));
     const parRun = d3.group(rows, (r) => r.run);
     const runs = Array.from(parRun.keys()).sort((a, b) => {
@@ -233,7 +255,7 @@
     const yEnt = Math.max(2.3, d3.max(rows.filter((r) => r.mesure === 'entropie'), (r) => r.valeur) || 0);
     el.replaceChildren();
     const bulle = document.createElement('div'); bulle.className = 'cv-bulle'; bulle.hidden = true;
-    const ids = new Map(runs.map((r, i) => [r, 'run-' + i]));
+    const ids = new Map(runs.map((r, i) => [r, `run-${budget}-${i}`]));
     for (const run of runs) {
       const r0 = parRun.get(run)[0];
       const p = document.createElement('div'); p.className = 'cv-panneau'; p.id = ids.get(run);
@@ -247,7 +269,7 @@
       const p = el.querySelector('#' + ids.get(run));
       const rs = parRun.get(run);
       const W = Math.max(200, p.clientWidth - 24), mg = {l: 44, r: 20, t: 10, b: 22};
-      const x = d3.scaleLinear([0, 6], [mg.l, W - mg.r]);
+      const x = d3.scaleLinear([0, xmax], [mg.l, W - mg.r]);
       const blocs = [
         {mes: ['glouton', 'aleatoire'], H: 140, y: d3.scaleLinear([0, 1], [140 - mg.b, mg.t]), f: pct},
         {mes: ['entropie'], H: 90, y: d3.scaleLinear([0, yEnt], [90 - mg.b, mg.t]), f: d3.format('.1f')},
@@ -257,7 +279,8 @@
           .attr('aria-label', `${run} : ${b.mes.map((m) => nom[m]).join(' et ')} au fil de l'entraînement`);
         svg.append('g').attr('class', 'cv-grid').selectAll('line').data(b.y.ticks(b.H > 100 ? 4 : 2)).join('line')
           .attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', b.y).attr('y2', b.y);
-        svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(0,${b.H - mg.b})`).call(d3.axisBottom(x).tickValues([0, 2, 4, 6]).tickFormat((d) => d + ' M'));
+        svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(0,${b.H - mg.b})`).call(d3.axisBottom(x).tickValues(graduations(xmax)).tickFormat((d) => d + ' M'));
+        if (xmax > 6) reprise(svg, x, mg.t, b.H - mg.b);
         svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(b.y).ticks(b.H > 100 ? 4 : 2).tickFormat(b.f));
         const ligne = d3.line().x((r) => x(r.coups_M)).y((r) => b.y(r.valeur));
         const pts = rs.filter((r) => b.mes.includes(r.mesure));
@@ -286,7 +309,14 @@
           .on('mouseleave', () => { bulle.hidden = true; curseur.attr('hidden', true); });
       }
     }
-  });
+  }
+  const graduations = (xmax) => d3.range(0, xmax + 1, xmax > 6 ? 3 : 2);
+  function reprise(svg, x, y1, y2) {
+    svg.append('line').attr('x1', x(6)).attr('x2', x(6)).attr('y1', y1).attr('y2', y2)
+      .style('stroke', 'var(--cds-chart-muted)').attr('stroke-width', 1).attr('stroke-dasharray', '3 3');
+  }
+  dash.draw('runs', (el) => dessinerRuns(el, 6, 6));
+  dash.draw('prolong-runs', (el) => dessinerRuns(el, 12, 12));
 
   dash.draw('pgx', (el) => {
     const k = dash.data('classement');
@@ -384,22 +414,23 @@
   });
 
   const ORDRE_STAB = ['C', 'C_MB', 'C_ADAPT', 'C_PBT', 'C_EMA', 'C_MOY', 'C_STAB', 'C_STAB_SM', 'HOF_STAB'];
-  dash.draw('membres', (el) => {
+  function dessinerMembres(el, budget, xmax) {
     const m = dash.data('membres');
     if (m.status !== 'ok') {
       if (m.status === 'error') { const p = document.createElement('p'); p.className = 'cv-erreur'; p.textContent = 'Les courbes des membres n\'ont pas pu être chargées.'; el.replaceChildren(p); }
       else el.textContent = '—';
       return;
     }
-    const rows = m.data.filter((r) => Number(r.budget_M) === 6).map((r) => ({...r, coups_M: Number(r.coups_M), valeur: Number(r.valeur), graine: Number(r.graine)}));
+    const rows = m.data.filter((r) => Number(r.budget_M) === budget).map((r) => ({...r, coups_M: Number(r.coups_M), valeur: Number(r.valeur), graine: Number(r.graine)}));
     const parVar = d3.group(rows, (r) => r.variante);
     const rangV = (v) => { const i = ORDRE_STAB.indexOf(v); return i < 0 ? 99 : i; };
     const vars = Array.from(parVar.keys()).sort((a, b) => d3.ascending(rangV(a), rangV(b)) || d3.ascending(a, b));
     el.replaceChildren();
     const bulle = document.createElement('div'); bulle.className = 'cv-bulle'; bulle.hidden = true;
+    const panneaux = new Map();
     for (const v of vars) {
       const g0 = d3.min(parVar.get(v), (r) => r.graine);
-      const p = document.createElement('div'); p.className = 'cv-panneau'; p.id = 'membres-' + v;
+      const p = document.createElement('div'); p.className = 'cv-panneau'; p.id = `membres-${budget}-${v}`; panneaux.set(v, p);
       const t = document.createElement('div'); t.className = 'cv-panneau-titre'; t.textContent = v;
       const gr = document.createElement('div'); gr.className = 'cv-panneau-groupe'; gr.textContent = `${rangV(v) < 99 ? 'stabilisation' : parVar.get(v)[0].groupe} · graine ${g0}`;
       p.append(t, gr);
@@ -407,18 +438,19 @@
     }
     el.append(bulle);
     for (const v of vars) {
-      const p = el.querySelector('#membres-' + CSS.escape(v));
+      const p = panneaux.get(v);
       const g0 = d3.min(parVar.get(v), (r) => r.graine);
       const rs = parVar.get(v).filter((r) => r.graine === g0);
       const W = Math.max(160, p.clientWidth - 24), H = 150, mg = {l: 44, r: 20, t: 10, b: 22};
-      const x = d3.scaleLinear([0, 6], [mg.l, W - mg.r]);
+      const x = d3.scaleLinear([0, xmax], [mg.l, W - mg.r]);
       const y = d3.scaleLinear([0, 1], [H - mg.b, mg.t]);
       const svg = d3.select(p).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
         .attr('aria-label', `${v} : victoires de chaque membre contre le glouton`);
       svg.append('g').attr('class', 'cv-grid').selectAll('line').data(y.ticks(4)).join('line')
         .attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y).attr('y2', y);
-      svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).tickValues([0, 2, 4, 6]).tickFormat((d) => d + ' M'));
+      svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).tickValues(graduations(xmax)).tickFormat((d) => d + ' M'));
       svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(pct));
+      if (xmax > 6) reprise(svg, x, mg.t, H - mg.b);
       const ligne = d3.line().x((r) => x(r.coups_M)).y((r) => y(r.valeur));
       for (const [, ra] of d3.group(rs, (r) => r.agent)) {
         const rep = ra[0].representant === true || ra[0].representant === 'true';
@@ -444,6 +476,71 @@
         })
         .on('mouseleave', () => { bulle.hidden = true; curseur.attr('hidden', true); });
     }
+  }
+  dash.draw('membres', (el) => dessinerMembres(el, 6, 6));
+  dash.draw('prolong-membres', (el) => dessinerMembres(el, 12, 12));
+
+  // 6 M -> 12 M, à graine égale : un haltère par run prolongé
+  window.cvGain = 'pgx';
+  document.querySelectorAll('#choix-gain').forEach((s) => {
+    s.addEventListener('change', () => { window.cvGain = s.value; dash.draw('prolong-gain'); });
+  });
+  document.querySelectorAll('.cv-point-6').forEach((s) => { s.style.background = 'var(--cds-chart-muted)'; });
+  document.querySelectorAll('.cv-point-12').forEach((s) => { s.style.background = dash.colors[0]; });
+  dash.draw('prolong-gain', (el) => {
+    const f = dash.data('finaux');
+    if (f.status !== 'ok') {
+      if (f.status === 'error') { const p = document.createElement('p'); p.className = 'cv-erreur'; p.textContent = 'Les résultats finaux n\'ont pas pu être chargés.'; el.replaceChildren(p); }
+      else el.textContent = '—';
+      return;
+    }
+    const m = window.cvGain;
+    const nomM = {pgx: 'contre Pgx', glouton: 'contre le glouton', vs_exploiteur: 'contre son exploiteur'}[m];
+    const num = (v) => (v === null || v === undefined || v === '' ? null : Number(v));
+    const cle = (r) => `${r.variante}|${Number(r.graine)}`;
+    const a6 = new Map(f.data.filter((r) => Number(r.budget_M) === 6).map((r) => [cle(r), r]));
+    const paires = f.data.filter((r) => Number(r.budget_M) === 12 && a6.has(cle(r)))
+      .map((r) => ({nom: `${r.variante} · graine ${Number(r.graine)}`, groupe: r.groupe, v6: num(a6.get(cle(r))[m]), v12: num(r[m])}))
+      .filter((d) => d.v6 !== null && d.v12 !== null)
+      .sort((a, b) => d3.descending(a.v12, b.v12));
+    el.replaceChildren();
+    if (!paires.length) { const p = document.createElement('p'); p.className = 'cv-note'; p.textContent = 'Aucune prolongation terminée pour l\'instant.'; el.append(p); return; }
+    const W = Math.max(320, el.clientWidth), mg = {l: 150, r: 70, t: 8, b: 26}, pas = 28;
+    const H = mg.t + mg.b + pas * paires.length;
+    const x = d3.scaleLinear([0, Math.max(0.5, d3.max(paires, (d) => Math.max(d.v6, d.v12)) * 1.1)], [mg.l, W - mg.r]).nice();
+    const y = d3.scaleBand(paires.map((d) => d.nom), [mg.t, H - mg.b]).padding(0.3);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', `Victoires ${nomM} à 6 M puis à 12 M coups, pour chaque run prolongé`);
+    svg.append('g').attr('class', 'cv-grid').selectAll('line').data(x.ticks(5)).join('line')
+      .attr('x1', x).attr('x2', x).attr('y1', mg.t).attr('y2', H - mg.b);
+    svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).ticks(5).tickFormat(pct));
+    svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).tickSize(0)).call((g) => g.select('.domain').remove());
+    const cy = (d) => y(d.nom) + y.bandwidth() / 2;
+    svg.append('g').selectAll('line').data(paires).join('line')
+      .attr('x1', (d) => x(d.v6)).attr('x2', (d) => x(d.v12)).attr('y1', cy).attr('y2', cy)
+      .style('stroke', 'var(--cds-chart-muted)').attr('stroke-width', 2);
+    svg.append('g').selectAll('circle').data(paires).join('circle')
+      .attr('cx', (d) => x(d.v6)).attr('cy', cy).attr('r', 5)
+      .style('fill', 'var(--cds-chart-muted)').style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    svg.append('g').selectAll('circle').data(paires).join('circle')
+      .attr('cx', (d) => x(d.v12)).attr('cy', cy).attr('r', 5)
+      .style('fill', dash.colors[0]).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    svg.append('g').selectAll('text').data(paires).join('text')
+      .attr('x', (d) => x(Math.max(d.v6, d.v12)) + 10).attr('y', cy).attr('dy', '0.35em')
+      .text((d) => `${pct(d.v6)} → ${pct(d.v12)}`);
+    const bulle = document.createElement('div'); bulle.className = 'cv-bulle'; bulle.hidden = true; el.append(bulle);
+    svg.append('g').selectAll('rect').data(paires).join('rect')
+      .attr('x', 0).attr('width', W).attr('y', (d) => y(d.nom) - 4).attr('height', y.bandwidth() + 8).attr('fill', 'transparent')
+      .on('mousemove', (ev, d) => {
+        bulle.replaceChildren();
+        const h = document.createElement('div'); h.textContent = `${d.nom} (${d.groupe})`; bulle.append(h);
+        for (const [k, v] of [['à 6 M', d.v6], ['à 12 M', d.v12]]) { const q = document.createElement('div'); q.className = 'cv-b2'; q.textContent = `${k} : ${pct(v)} ${nomM}`; bulle.append(q); }
+        bulle.hidden = false;
+        const [px, py] = d3.pointer(ev, el);
+        bulle.style.left = Math.min(px + 14, el.clientWidth - bulle.offsetWidth - 4) + 'px';
+        bulle.style.top = (py + 10) + 'px';
+      })
+      .on('mouseleave', () => { bulle.hidden = true; });
   });
 
   dash.draw('tableau', (tb) => {
