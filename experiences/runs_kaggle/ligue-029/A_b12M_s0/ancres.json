@@ -1,0 +1,25 @@
+{
+ "ancres": {
+  "A_b12M_s0": {
+   "aleatoire": {
+    "defaites": 0.00390625,
+    "nulles": 0.26953125,
+    "score": 0.861328125,
+    "victoires": 0.7265625
+   },
+   "glouton": {
+    "defaites": 0.01953125,
+    "nulles": 0.13671875,
+    "score": 0.912109375,
+    "victoires": 0.84375
+   },
+   "pgx": {
+    "defaites": 0.25390625,
+    "nulles": 0.30859375,
+    "score": 0.591796875,
+    "victoires": 0.4375
+   }
+  }
+ },
+ "croise": {}
+}
