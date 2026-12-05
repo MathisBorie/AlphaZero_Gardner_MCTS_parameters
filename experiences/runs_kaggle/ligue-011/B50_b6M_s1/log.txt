@@ -1,0 +1,24 @@
+[B50] parts maximales ['0.750']
+[B50   0.0 min |  0.00 M] agent 0 : aléatoire 50%  glouton 9%
+[B50] compilation + 1re itération : 185.5 s
+   it 62 | entropie [0.65] | KL 0.0160 | débit 610 coups/s
+[B50  27.8 min |  1.02 M] agent 0 : aléatoire 93%  glouton 79%
+   it 123 | entropie [0.47] | KL 0.0166 | débit 641 coups/s
+[B50  53.7 min |  2.02 M] agent 0 : aléatoire 91%  glouton 77%
+   it 184 | entropie [0.39] | KL 0.0193 | débit 652 coups/s
+[B50  79.9 min |  3.01 M] agent 0 : aléatoire 90%  glouton 78%
+   it 245 | entropie [0.42] | KL 0.0213 | débit 657 coups/s
+[B50 106.0 min |  4.01 M] agent 0 : aléatoire 90%  glouton 85%
+   it 306 | entropie [0.41] | KL 0.0180 | débit 661 coups/s
+[B50 131.8 min |  5.01 M] agent 0 : aléatoire 91%  glouton 82%
+   it 367 | entropie [0.37] | KL 0.0295 | débit 663 coups/s
+[B50 157.8 min |  6.01 M] agent 0 : aléatoire 92%  glouton 83%
+[B50 159.4 min |  6.01 M] agent 0 : aléatoire 92%  glouton 84%
+[B50] fini en 159.4 min, représentant : agent 0
+[X] parts maximales ['0.500']
+[X] compilation + 1re itération : 49.7 s
+[X] fini en 41.0 min, représentant : agent 0
+exploiteur vs /kaggle/working/B50_b6M_s1/final.pkl[0] : 94% (V91%/N5%/D4%)
+modèle Pgx chargé
+1 agents
+B50_b6M_s1 {'aleatoire': '93%', 'glouton': '87%', 'pgx': '31%'}
