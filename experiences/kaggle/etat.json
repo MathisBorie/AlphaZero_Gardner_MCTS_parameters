@@ -471,7 +471,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-026"
   },
   {
@@ -674,7 +674,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 1,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-026"
   },
   {
@@ -729,7 +729,7 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "lancee",
+   "statut": "faite",
    "reprise": {
     "noyau": "ligue-016",
     "tache": "C_MB_b6M_s0",
@@ -744,12 +744,13 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "attente",
+   "statut": "lancee",
    "reprise": {
     "noyau": "ligue-010",
     "tache": "PRINCN_b6M_s0",
     "depart": 6000000.0
-   }
+   },
+   "noyau": "ligue-037"
   },
   {
    "id": "C_ADAPT_b12M_s0",
@@ -803,12 +804,13 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "attente",
+   "statut": "lancee",
    "reprise": {
     "noyau": "ligue-009",
     "tache": "PFSP_b6M_s0",
     "depart": 6000000.0
-   }
+   },
+   "noyau": "ligue-036"
   },
   {
    "id": "PRINC_b12M_s0",
@@ -1211,9 +1213,10 @@
     "C_STAB_SM_b6M_s0",
     "PRINCN_b6M_s1"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796472134.0898802,
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796512576.658455
   },
   "ligue-027": {
    "taches": [
@@ -1265,10 +1268,11 @@
    "taches": [
     "C_MB_b12M_s0"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796495130.186047,
    "acc": "cpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796511359.8681433
   },
   "ligue-033": {
    "taches": [
@@ -1296,7 +1300,25 @@
    "pousse": 1796507717.8923945,
    "acc": "cpu",
    "dernier": "running"
+  },
+  "ligue-036": {
+   "taches": [
+    "PFSP_b12M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796511365.5879698,
+   "acc": "cpu",
+   "dernier": "running"
+  },
+  "ligue-037": {
+   "taches": [
+    "PRINCN_b12M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796512585.0002153,
+   "acc": "cpu",
+   "dernier": "running"
   }
  },
- "compteur": 35
+ "compteur": 37
 }

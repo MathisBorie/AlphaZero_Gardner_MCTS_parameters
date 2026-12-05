@@ -506,6 +506,32 @@
   "pgx": 0.125,
   "vs_exploiteur": 0.01953125
  },
+ "C_STAB_SM_b6M_s0": {
+  "id": "C_STAB_SM_b6M_s0",
+  "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-026/C_STAB_SM_b6M_s0",
+  "var": "C_STAB_SM",
+  "graine": 0,
+  "budget": 6000000.0,
+  "minutes": 308.78635665470006,
+  "debit": 374.8784591779667,
+  "aleatoire": 0.65625,
+  "glouton": 0.515625,
+  "pgx": 0.0703125,
+  "vs_exploiteur": 0.01953125
+ },
+ "PRINCN_b6M_s1": {
+  "id": "PRINCN_b6M_s1",
+  "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-026/PRINCN_b6M_s1",
+  "var": "PRINCN",
+  "graine": 1,
+  "budget": 6000000.0,
+  "minutes": 243.02967900706662,
+  "debit": 512.3479227355209,
+  "aleatoire": 0.87890625,
+  "glouton": 0.69140625,
+  "pgx": 0.08984375,
+  "vs_exploiteur": 0.03125
+ },
  "C_STAB_b6M_s1": {
   "id": "C_STAB_b6M_s1",
   "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-027/C_STAB_b6M_s1",
@@ -569,6 +595,19 @@
   "aleatoire": 0.7109375,
   "glouton": 0.23828125,
   "pgx": 0.06640625,
+  "vs_exploiteur": 0.0
+ },
+ "C_MB_b12M_s0": {
+  "id": "C_MB_b12M_s0",
+  "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-032/C_MB_b12M_s0",
+  "var": "C_MB",
+  "graine": 0,
+  "budget": 12000000.0,
+  "minutes": 212.08951223331667,
+  "debit": 1112.0555159077735,
+  "aleatoire": 0.74609375,
+  "glouton": 0.71484375,
+  "pgx": 0.16015625,
   "vs_exploiteur": 0.0
  }
 }
