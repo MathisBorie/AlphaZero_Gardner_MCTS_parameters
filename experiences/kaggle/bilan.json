@@ -531,5 +531,18 @@
   "glouton": 0.5859375,
   "pgx": 0.21875,
   "vs_exploiteur": 0.109375
+ },
+ "C_ADAPT_b12M_s0": {
+  "id": "C_ADAPT_b12M_s0",
+  "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-030/C_ADAPT_b12M_s0",
+  "var": "C_ADAPT",
+  "graine": 0,
+  "budget": 12000000.0,
+  "minutes": 278.88972750801673,
+  "debit": 833.1775850383854,
+  "aleatoire": 0.7109375,
+  "glouton": 0.23828125,
+  "pgx": 0.06640625,
+  "vs_exploiteur": 0.0
  }
 }
