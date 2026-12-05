@@ -48,12 +48,14 @@ def ecrire(e):
 
 
 def estimer(t):
+    if t.get("cibles"):                                   # réévaluation seule (ancres) d'agents déjà entraînés
+        return 10 * len(t["cibles"]) / (FACTEUR_GPU if t.get("acc") == "gpu" else 1)
     entr = t["budget"] - (t.get("reprise") or {}).get("depart", 0)      # une reprise ne refait que la fin
     m = MIN_6M.get(t["var"], 100) * entr / 6e6 + MIN_X_2M * t["budget_x"] / 2e6 + MIN_ANCRES
     return m / FACTEUR_GPU if t.get("acc") == "gpu" else m
 
 
-FACTEUR_GPU = 1.0          # accélération GPU / CPU, à mesurer avec le noyau test (prudence : 1 tant qu'on ne sait pas)
+FACTEUR_GPU = 8.0          # accélération GPU (T4) / CPU : mesurée ~12x sur A 6M (ligue-031, 8,8 min tout compris), gardée prudente
 
 
 def cmd_ajouter(a):
@@ -132,6 +134,22 @@ for t in TACHES:
         bilan.append(dict(id=t["id"], statut="sautee", ecoule=ecoule / 60)); continue
     d = W / t["id"]; d.mkdir(exist_ok=True)
     t1 = time.time()
+    if t.get("cibles"):                                   # réévaluer des agents d'autres noyaux (montés dans /kaggle/input)
+        runs = []
+        for c in t["cibles"]:
+            src = sorted(glob.glob(f"/kaggle/input/**/{c['tache']}/final.pkl", recursive=True))
+            if src:
+                dd = d / c["tache"]; dd.mkdir(exist_ok=True)
+                for nom in ("final.pkl", "resume.json"):
+                    s = pathlib.Path(src[0]).parent / nom
+                    if s.exists():
+                        shutil.copy(s, dd / nom)
+                runs.append(str(dd))
+        rc = lancer(["eval", "--runs"] + runs + ["--out", str(d / "ancres.json")], d / "log.txt") if runs else 1
+        bilan.append(dict(id=t["id"], statut="finie" if rc == 0 else f"erreur_eval_{rc}", minutes=(time.time() - t1) / 60, gpu=GPU))
+        json.dump(bilan, open(W / "bilan.json", "w"), indent=1)
+        emettre(t["id"], d)
+        continue
     args = ["train", "--var", t["var"], "--budget", str(t["budget"]), "--graine", str(t["graine"]), "--out", str(d)]
     if t.get("reprise"):                                  # poids finaux d'un noyau précédent, monté dans /kaggle/input
         src = sorted(glob.glob(f"/kaggle/input/**/{t['reprise']['tache']}/final.pkl", recursive=True))
@@ -167,7 +185,8 @@ def pousser(e, taches, acc="cpu"):
     (d / "kernel-metadata.json").write_text(json.dumps(dict(
         id=f"{UTILISATEUR}/{slug}", title=slug, code_file=f"{slug}.py", language="python", kernel_type="script",
         is_private=True, enable_gpu=acc == "gpu", enable_tpu=False, enable_internet=True, dataset_sources=[DATASET],
-        kernel_sources=sorted({f"{UTILISATEUR}/{t['reprise']['noyau']}" for t in taches if t.get("reprise")}),
+        kernel_sources=sorted({f"{UTILISATEUR}/{t['reprise']['noyau']}" for t in taches if t.get("reprise")}
+                              | {f"{UTILISATEUR}/{c['noyau']}" for t in taches for c in t.get("cibles", [])}),
         competition_sources=[])))
     r = subprocess.run(["kaggle", "kernels", "push", "-p", str(d)] + (["--accelerator", "NvidiaTeslaT4"] if acc == "gpu" else []),
                        capture_output=True, text=True)

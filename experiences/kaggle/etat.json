@@ -962,6 +962,53 @@
    "statut": "faite",
    "acc": "gpu",
    "noyau": "ligue-031"
+  },
+  {
+   "id": "DIAG_eval_gpu",
+   "cibles": [
+    {
+     "noyau": "ligue-002",
+     "tache": "A_b6M_s0"
+    },
+    {
+     "noyau": "ligue-009",
+     "tache": "A_b6M_s1"
+    },
+    {
+     "noyau": "ligue-031",
+     "tache": "A_b6M_s1_gpu"
+    }
+   ],
+   "prio": 0,
+   "statut": "lancee",
+   "acc": "gpu",
+   "budget": 0,
+   "budget_x": 0,
+   "var": "DIAG",
+   "graine": 0,
+   "noyau": "ligue-038"
+  },
+  {
+   "id": "A_b6M_s0_gpu",
+   "var": "A",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "lancee",
+   "acc": "gpu",
+   "noyau": "ligue-038"
+  },
+  {
+   "id": "A_b6M_s2_gpu",
+   "var": "A",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "lancee",
+   "acc": "gpu",
+   "noyau": "ligue-038"
   }
  ],
  "noyaux": {
@@ -1319,7 +1366,17 @@
    "pousse": 1796512585.0002153,
    "acc": "cpu",
    "dernier": "running"
+  },
+  "ligue-038": {
+   "taches": [
+    "A_b6M_s0_gpu",
+    "A_b6M_s2_gpu",
+    "DIAG_eval_gpu"
+   ],
+   "statut": "pousse",
+   "pousse": 1796514419.9199607,
+   "acc": "gpu"
   }
  },
- "compteur": 37
+ "compteur": 38
 }

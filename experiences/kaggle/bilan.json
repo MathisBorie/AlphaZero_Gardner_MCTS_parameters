@@ -597,6 +597,19 @@
   "pgx": 0.06640625,
   "vs_exploiteur": 0.0
  },
+ "A_b6M_s1_gpu": {
+  "id": "A_b6M_s1_gpu",
+  "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-031/A_b6M_s1_gpu",
+  "var": "A_gpu",
+  "graine": 1,
+  "budget": 6000000.0,
+  "minutes": 5.9103317057833324,
+  "debit": 17799.43686447455,
+  "aleatoire": 0.7265625,
+  "glouton": 0.74609375,
+  "pgx": 0.3828125,
+  "vs_exploiteur": 0.03515625
+ },
  "C_MB_b12M_s0": {
   "id": "C_MB_b12M_s0",
   "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-032/C_MB_b12M_s0",
