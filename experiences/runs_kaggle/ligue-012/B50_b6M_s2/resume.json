@@ -1,0 +1,12 @@
+{
+ "variante": "B50",
+ "graine": 2,
+ "budget": 6000000.0,
+ "minutes": 170.13592941571667,
+ "roles": [
+  "membre"
+ ],
+ "representant": 0,
+ "round_robin": {},
+ "debit": 623.1663785846134
+}
