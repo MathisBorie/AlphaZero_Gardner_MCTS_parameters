@@ -232,5 +232,31 @@
   "glouton": 0.515625,
   "pgx": 0.203125,
   "vs_exploiteur": 0.1015625
+ },
+ "B50_b6M_s1": {
+  "id": "B50_b6M_s1",
+  "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-011/B50_b6M_s1",
+  "var": "B50",
+  "graine": 1,
+  "budget": 6000000.0,
+  "minutes": 159.44871543188327,
+  "debit": 663.0929466757824,
+  "aleatoire": 0.85546875,
+  "glouton": 0.7734375,
+  "pgx": 0.140625,
+  "vs_exploiteur": 0.0390625
+ },
+ "SCHED_b6M_s0": {
+  "id": "SCHED_b6M_s0",
+  "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-011/SCHED_b6M_s0",
+  "var": "SCHED",
+  "graine": 0,
+  "budget": 6000000.0,
+  "minutes": 213.73223381908335,
+  "debit": 602.8726798577474,
+  "aleatoire": 0.65234375,
+  "glouton": 0.1328125,
+  "pgx": 0.0234375,
+  "vs_exploiteur": 0.0
  }
 }
