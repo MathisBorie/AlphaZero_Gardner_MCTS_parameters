@@ -536,7 +536,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-024"
   },
   {
@@ -756,12 +756,13 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "attente",
+   "statut": "lancee",
    "reprise": {
     "noyau": "ligue-014",
     "tache": "C_ADAPT_b6M_s0",
     "depart": 6000000.0
-   }
+   },
+   "noyau": "ligue-030"
   },
   {
    "id": "C_b12M_s0",
@@ -1176,9 +1177,10 @@
    "taches": [
     "C_b6M_s2"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796467886.2850869,
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796484436.394709
   },
   "ligue-025": {
    "taches": [
@@ -1220,8 +1222,17 @@
     "B_b12M_s0"
    ],
    "statut": "pousse",
-   "pousse": 1796483226.1984553
+   "pousse": 1796483226.1984553,
+   "dernier": "running"
+  },
+  "ligue-030": {
+   "taches": [
+    "C_ADAPT_b12M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796484443.5426805,
+   "dernier": "running"
   }
  },
- "compteur": 29
+ "compteur": 30
 }

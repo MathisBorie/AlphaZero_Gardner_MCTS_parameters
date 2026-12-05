@@ -480,6 +480,19 @@
   "pgx": 0.07421875,
   "vs_exploiteur": 0.0078125
  },
+ "C_b6M_s2": {
+  "id": "C_b6M_s2",
+  "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-024/C_b6M_s2",
+  "var": "C",
+  "graine": 2,
+  "budget": 6000000.0,
+  "minutes": 222.0896120998833,
+  "debit": 559.7658060151416,
+  "aleatoire": 0.61328125,
+  "glouton": 0.12109375,
+  "pgx": 0.00390625,
+  "vs_exploiteur": 0.0
+ },
  "HOF_STAB_b6M_s0": {
   "id": "HOF_STAB_b6M_s0",
   "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-025/HOF_STAB_b6M_s0",
