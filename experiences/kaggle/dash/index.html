@@ -25,6 +25,7 @@
   .cv th, .cv td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-line); }
   .cv th:first-child, .cv td:first-child, .cv th:nth-child(2), .cv td:nth-child(2) { text-align: left; }
   .cv th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); }
+  .cv .cv-grille-runs { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
   .cv .cv-erreur { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
 </style>
 
@@ -44,6 +45,21 @@
     <span class="cv-leg"><span class="cv-trait-ref"></span>A, self-play (référence)</span>
   </div>
   <div class="cv-grille" id="grille" data-draw="grille" data-source="courbes"></div>
+
+  <h2 id="h-runs">Chaque run, séparément</h2>
+  <p class="cv-note">Un panneau par run (variante · graine), agent représentant. En haut : victoires contre le glouton et contre l'aléatoire (128 parties tous les 1 M coups, environ ±9 points de bruit). En bas : entropie de la politique, par tranche de 0,25 M coups.</p>
+  <div class="cv-barre">
+    <select class="dash-select" id="choix-type" aria-label="Type de variante affiché">
+      <option value="">Tous les types</option>
+      <option value="un apprenant">Un apprenant</option>
+      <option value="principal + aides">Principal + aides</option>
+      <option value="population">Populations</option>
+    </select>
+    <span class="cv-leg"><span class="cv-trait cv-trait-c0"></span>contre glouton</span>
+    <span class="cv-leg"><span class="cv-trait cv-trait-c1"></span>contre aléatoire</span>
+    <span class="cv-leg"><span class="cv-trait cv-trait-c2"></span>entropie</span>
+  </div>
+  <div class="cv-grille cv-grille-runs" id="runs" data-draw="runs" data-source="courbes"></div>
 
   <h2 id="h-pgx">À la fin : victoires contre le modèle Pgx</h2>
   <p class="cv-note">Barre : moyenne sur les graines. Points : chaque graine. * AZ et BAZ jouent une partie de leurs parties d'entraînement contre Pgx : leur score n'est pas comparable.</p>
@@ -187,6 +203,88 @@
           bulle.style.top = (pp.top - bp.top + 30) + 'px';
         })
         .on('mouseleave', () => { bulle.hidden = true; curseur.attr('hidden', true); });
+    }
+  });
+
+  window.cvType = '';
+  document.querySelectorAll('#choix-type').forEach((s) => {
+    s.addEventListener('change', () => { window.cvType = s.value; dash.draw('runs'); });
+  });
+  document.querySelectorAll('.cv-trait-c0').forEach((s) => { s.style.background = dash.colors[0]; });
+  document.querySelectorAll('.cv-trait-c1').forEach((s) => { s.style.background = dash.colors[1]; });
+  document.querySelectorAll('.cv-trait-c2').forEach((s) => { s.style.background = dash.colors[2]; });
+
+  dash.draw('runs', (el) => {
+    const c = dash.data('courbes');
+    if (c.status !== 'ok') {
+      if (c.status === 'error') { const p = document.createElement('p'); p.className = 'cv-erreur'; p.textContent = 'Les courbes n\'ont pas pu être chargées.'; el.replaceChildren(p); }
+      else el.textContent = '—';
+      return;
+    }
+    const rows = c.data.filter((r) => Number(r.budget_M) === 6 && (!window.cvType || r.groupe === window.cvType))
+      .map((r) => ({...r, coups_M: Number(r.coups_M), valeur: Number(r.valeur), graine: Number(r.graine)}));
+    const parRun = d3.group(rows, (r) => r.run);
+    const runs = Array.from(parRun.keys()).sort((a, b) => {
+      const ra = parRun.get(a)[0], rb = parRun.get(b)[0];
+      return d3.ascending(ORDRE.indexOf(ra.groupe), ORDRE.indexOf(rb.groupe)) || d3.ascending(ra.variante, rb.variante) || d3.ascending(ra.graine, rb.graine);
+    });
+    const coul = {glouton: dash.colors[0], aleatoire: dash.colors[1], entropie: dash.colors[2]};
+    const nom = {glouton: 'glouton', aleatoire: 'aléatoire', entropie: 'entropie'};
+    const yEnt = Math.max(2.3, d3.max(rows.filter((r) => r.mesure === 'entropie'), (r) => r.valeur) || 0);
+    el.replaceChildren();
+    const bulle = document.createElement('div'); bulle.className = 'cv-bulle'; bulle.hidden = true;
+    const ids = new Map(runs.map((r, i) => [r, 'run-' + i]));
+    for (const run of runs) {
+      const r0 = parRun.get(run)[0];
+      const p = document.createElement('div'); p.className = 'cv-panneau'; p.id = ids.get(run);
+      const t = document.createElement('div'); t.className = 'cv-panneau-titre'; t.textContent = `${r0.variante}${['AZ', 'BAZ'].includes(r0.variante) ? ' *' : ''} · graine ${r0.graine}`;
+      const gr = document.createElement('div'); gr.className = 'cv-panneau-groupe'; gr.textContent = r0.groupe;
+      p.append(t, gr);
+      el.append(p);
+    }
+    el.append(bulle);
+    for (const run of runs) {
+      const p = el.querySelector('#' + ids.get(run));
+      const rs = parRun.get(run);
+      const W = Math.max(200, p.clientWidth - 24), mg = {l: 44, r: 20, t: 10, b: 22};
+      const x = d3.scaleLinear([0, 6], [mg.l, W - mg.r]);
+      const blocs = [
+        {mes: ['glouton', 'aleatoire'], H: 140, y: d3.scaleLinear([0, 1], [140 - mg.b, mg.t]), f: pct},
+        {mes: ['entropie'], H: 90, y: d3.scaleLinear([0, yEnt], [90 - mg.b, mg.t]), f: d3.format('.1f')},
+      ];
+      for (const b of blocs) {
+        const svg = d3.select(p).append('svg').attr('width', W).attr('height', b.H).attr('role', 'img').style('display', 'block')
+          .attr('aria-label', `${run} : ${b.mes.map((m) => nom[m]).join(' et ')} au fil de l'entraînement`);
+        svg.append('g').attr('class', 'cv-grid').selectAll('line').data(b.y.ticks(b.H > 100 ? 4 : 2)).join('line')
+          .attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', b.y).attr('y2', b.y);
+        svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(0,${b.H - mg.b})`).call(d3.axisBottom(x).tickValues([0, 2, 4, 6]).tickFormat((d) => d + ' M'));
+        svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(b.y).ticks(b.H > 100 ? 4 : 2).tickFormat(b.f));
+        const ligne = d3.line().x((r) => x(r.coups_M)).y((r) => b.y(r.valeur));
+        const pts = rs.filter((r) => b.mes.includes(r.mesure));
+        for (const m of b.mes) {
+          const rm = pts.filter((r) => r.mesure === m);
+          svg.append('path').attr('d', ligne(rm)).attr('fill', 'none').style('stroke', coul[m]).attr('stroke-width', 2).attr('stroke-linejoin', 'round');
+          if (m !== 'entropie') svg.append('g').selectAll('circle').data(rm).join('circle')
+            .attr('cx', (r) => x(r.coups_M)).attr('cy', (r) => b.y(r.valeur)).attr('r', 3)
+            .style('fill', coul[m]).style('stroke', 'var(--color-panel)').attr('stroke-width', 1.5);
+        }
+        const curseur = svg.append('line').attr('y1', mg.t).attr('y2', b.H - mg.b).style('stroke', 'var(--cds-chart-reference)').attr('hidden', true);
+        svg.append('rect').attr('x', mg.l).attr('y', 0).attr('width', W - mg.l - mg.r).attr('height', b.H).attr('fill', 'transparent')
+          .on('mousemove', (ev) => {
+            const xs = Array.from(new Set(pts.map((r) => r.coups_M))).sort(d3.ascending);
+            const x0 = x.invert(d3.pointer(ev)[0]);
+            const xc = xs[d3.minIndex(xs, (z) => Math.abs(z - x0))];
+            curseur.attr('x1', x(xc)).attr('x2', x(xc)).attr('hidden', null);
+            bulle.replaceChildren();
+            const h = document.createElement('div'); h.textContent = `${run} · ${d3.format('.2f')(xc)} M coups`; bulle.append(h);
+            for (const r of pts.filter((q) => q.coups_M === xc)) { const d = document.createElement('div'); d.className = 'cv-b2'; d.textContent = `${nom[r.mesure]} : ${b.f(r.valeur)}`; bulle.append(d); }
+            bulle.hidden = false;
+            const bp = el.getBoundingClientRect(), sp = svg.node().getBoundingClientRect();
+            bulle.style.left = Math.max(0, Math.min(sp.left - bp.left + x(xc) + 14, bp.width - bulle.offsetWidth - 4)) + 'px';
+            bulle.style.top = (sp.top - bp.top + 8) + 'px';
+          })
+          .on('mouseleave', () => { bulle.hidden = true; curseur.attr('hidden', true); });
+      }
     }
   });
 
