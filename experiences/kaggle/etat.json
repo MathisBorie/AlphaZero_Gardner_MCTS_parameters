@@ -1429,7 +1429,8 @@
    ],
    "statut": "pousse",
    "pousse": 1796514419.9199607,
-   "acc": "gpu"
+   "acc": "gpu",
+   "dernier": "running"
   }
  },
  "compteur": 38
