@@ -1262,7 +1262,7 @@
    "statut": "pousse",
    "pousse": 1796492684.5887506,
    "acc": "gpu",
-   "dernier": "queued"
+   "dernier": "running"
   },
   "ligue-032": {
    "taches": [
