@@ -49,7 +49,11 @@ def ecrire(e):
 
 def estimer(t):
     entr = t["budget"] - (t.get("reprise") or {}).get("depart", 0)      # une reprise ne refait que la fin
-    return MIN_6M.get(t["var"], 100) * entr / 6e6 + MIN_X_2M * t["budget_x"] / 2e6 + MIN_ANCRES
+    m = MIN_6M.get(t["var"], 100) * entr / 6e6 + MIN_X_2M * t["budget_x"] / 2e6 + MIN_ANCRES
+    return m / FACTEUR_GPU if t.get("acc") == "gpu" else m
+
+
+FACTEUR_GPU = 1.0          # accélération GPU / CPU, à mesurer avec le noyau test (prudence : 1 tant qu'on ne sait pas)
 
 
 def cmd_ajouter(a):
@@ -60,7 +64,7 @@ def cmd_ajouter(a):
             print("déjà là :", tid)
             continue
         e["file"].append(dict(id=tid, var=a.var, graine=g, budget=a.budget, budget_x=a.budget_x, prio=a.prio,
-                              statut="attente"))
+                              statut="attente", **({"acc": a.acc} if a.acc != "cpu" else {})))
         print("ajouté :", tid)
     ecrire(e)
 
@@ -82,10 +86,27 @@ def ok():
         return True
     except Exception:
         return False
+GPU = __GPU__
 if not ok():
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pgx==2.6.0", "flax", "optax", "dm-haiku"], check=False)
-subprocess.run([sys.executable, "-c", "import os, jax, pgx, flax; print('jax', jax.__version__, 'pgx', pgx.__version__, jax.devices(), os.cpu_count())"])
-env = dict(os.environ, JAX_PLATFORMS="cpu", DOSSIER_PGX=str(code / "baselines"), PYTHONUNBUFFERED="1")
+def plateforme():
+    r = subprocess.run([sys.executable, "-c", "import jax; print('@@PLAT', jax.default_backend(), jax.__version__)"],
+                       capture_output=True, text=True, env=dict(os.environ, JAX_PLATFORMS=""))
+    m = [l.split() for l in r.stdout.splitlines() if l.startswith("@@PLAT")]
+    return (m[0][1], m[0][2]) if m else ("aucune", "?")
+if GPU:
+    pl, v = plateforme()
+    print("plateforme avant", pl, v, flush=True)
+    for extra in ("cuda12", "cuda13"):
+        if pl == "gpu":
+            break
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", f"jax[{extra}]=={v}"], check=False)
+        pl, v = plateforme()
+        print("plateforme après", extra, pl, v, flush=True)
+    GPU = pl == "gpu"
+env = dict(os.environ, JAX_PLATFORMS="cuda,cpu" if GPU else "cpu", XLA_PYTHON_CLIENT_PREALLOCATE="false",
+           DOSSIER_PGX=str(code / "baselines"), PYTHONUNBUFFERED="1")
+subprocess.run([sys.executable, "-c", "import os, jax, pgx, flax; print('jax', jax.__version__, 'pgx', pgx.__version__, jax.devices(), os.cpu_count())"], env=env)
 bilan = []
 import gzip
 def emettre(tid, d):
@@ -125,7 +146,7 @@ for t in TACHES:
         st = "finie" if rc == 0 else f"erreur_x_{rc}"
     if rc == 0 and time.time() - T0 < LIMITE + 45 * 60:
         lancer(["eval", "--runs", str(d), "--out", str(d / "ancres.json")], d / "log.txt")
-    bilan.append(dict(id=t["id"], statut=st, minutes=(time.time() - t1) / 60))
+    bilan.append(dict(id=t["id"], statut=st, minutes=(time.time() - t1) / 60, gpu=GPU))
     json.dump(bilan, open(W / "bilan.json", "w"), indent=1)
     emettre(t["id"], d)
 json.dump(bilan, open(W / "bilan.json", "w"), indent=1)
@@ -133,7 +154,7 @@ print("@@BILAN " + json.dumps(bilan), flush=True)
 '''
 
 
-def pousser(e, taches):
+def pousser(e, taches, acc="cpu"):
     e["compteur"] += 1
     slug = f"ligue-{e['compteur']:03d}"
     d = TRAVAIL / slug
@@ -141,11 +162,11 @@ def pousser(e, taches):
     charge = [dict(t, estime=estimer(t)) for t in taches]
     s = (SCRIPT.replace("__TACHES__", base64.b64encode(json.dumps(charge).encode()).decode())
          .replace("__CODE__", base64.b64encode((RACINE / "ligue.py").read_bytes()).decode())
-         .replace("__LIMITE__", str(LIMITE_MIN)))
+         .replace("__LIMITE__", str(LIMITE_MIN)).replace("__GPU__", str(acc == "gpu")))
     (d / f"{slug}.py").write_text(s)
     (d / "kernel-metadata.json").write_text(json.dumps(dict(
         id=f"{UTILISATEUR}/{slug}", title=slug, code_file=f"{slug}.py", language="python", kernel_type="script",
-        is_private=True, enable_gpu=False, enable_tpu=False, enable_internet=True, dataset_sources=[DATASET],
+        is_private=True, enable_gpu=acc == "gpu", enable_tpu=False, enable_internet=True, dataset_sources=[DATASET],
         kernel_sources=sorted({f"{UTILISATEUR}/{t['reprise']['noyau']}" for t in taches if t.get("reprise")}),
         competition_sources=[])))
     r = subprocess.run(["kaggle", "kernels", "push", "-p", str(d)], capture_output=True, text=True)
@@ -153,11 +174,11 @@ def pousser(e, taches):
     if r.returncode != 0 or "error" in (r.stdout + r.stderr).lower():
         e["compteur"] -= 1
         return False
-    e["noyaux"][slug] = dict(taches=[t["id"] for t in taches], statut="pousse", pousse=time.time())
+    e["noyaux"][slug] = dict(taches=[t["id"] for t in taches], statut="pousse", pousse=time.time(), acc=acc)
     for t in taches:
         t["statut"] = "lancee"
         t["noyau"] = slug
-    print(time.strftime("%H:%M"), "poussé", slug, [t["id"] for t in taches], flush=True)
+    print(time.strftime("%H:%M"), "poussé", slug, acc, [t["id"] for t in taches], flush=True)
     return True
 
 
@@ -211,9 +232,10 @@ def rapatrier(slug):
     return depuis_logs(slug, d)
 
 
-def lots(file, budget_min=LIMITE_MIN - 30):
+def lots(file, budget_min=LIMITE_MIN - 30, acc="cpu"):
     """Regroupe les tâches en attente (par priorité) en noyaux d'au plus budget_min minutes."""
-    att = sorted([t for t in file if t["statut"] == "attente"], key=lambda t: (t["prio"], t["id"]))
+    att = sorted([t for t in file if t["statut"] == "attente" and t.get("acc", "cpu") == acc],
+                 key=lambda t: (t["prio"], t["id"]))
     res = []
     while att:
         lot, tot = [], 0
@@ -229,7 +251,7 @@ def lots(file, budget_min=LIMITE_MIN - 30):
 def cmd_suivre(a):
     while True:
         e = lire()
-        actifs = 0
+        actifs = dict(cpu=0, gpu=0)
         for slug, k in e["noyaux"].items():
             if k["statut"] in ("fini", "rate"):
                 continue
@@ -254,19 +276,20 @@ def cmd_suivre(a):
                 k["fin"] = time.time()
                 print(time.strftime("%H:%M"), slug, s, "rapatrié" if ok else "RAPATRIEMENT RATÉ", faits, flush=True)
             else:
-                actifs += 1
+                actifs[k.get("acc", "cpu")] += 1
                 k["dernier"] = s
         ecrire(e)
-        for lot in lots(e["file"], a.lot):
-            if actifs >= a.max:
-                break
-            if pousser(e, lot):
-                actifs += 1
-                ecrire(e)
-            else:
-                break
+        for acc, mx in (("cpu", a.max), ("gpu", a.max_gpu)):
+            for lot in lots(e["file"], a.lot, acc):
+                if actifs[acc] >= mx:
+                    break
+                if pousser(e, lot, acc):
+                    actifs[acc] += 1
+                    ecrire(e)
+                else:
+                    break
         ecrire(e)
-        if actifs == 0 and not any(t["statut"] == "attente" for t in e["file"]):
+        if sum(actifs.values()) == 0 and not any(t["statut"] == "attente" for t in e["file"]):
             print("plus rien à faire", flush=True)
             return
         time.sleep(a.pause)
@@ -275,12 +298,12 @@ def cmd_suivre(a):
 def cmd_etat(a):
     e = lire()
     for slug, k in e["noyaux"].items():
-        print(slug, k["statut"], k.get("dernier", ""), k["taches"])
+        print(slug, k.get("acc", "cpu"), k["statut"], k.get("dernier", ""), k["taches"])
     from collections import Counter
     print(Counter(t["statut"] for t in e["file"]))
     for t in e["file"]:
         if t["statut"] == "attente":
-            print("  attente", t["id"], f"{estimer(t):.0f} min")
+            print("  attente", t["id"], t.get("acc", "cpu"), f"{estimer(t):.0f} min")
 
 
 if __name__ == "__main__":
@@ -288,8 +311,9 @@ if __name__ == "__main__":
     sp = ap.add_subparsers(dest="cmd", required=True)
     x = sp.add_parser("ajouter"); x.add_argument("--var", required=True); x.add_argument("--graines", type=int, nargs="+")
     x.add_argument("--budget", type=float, default=6e6); x.add_argument("--budget_x", type=float, default=2e6)
-    x.add_argument("--prio", type=int, default=1)
+    x.add_argument("--prio", type=int, default=1); x.add_argument("--acc", default="cpu", choices=["cpu", "gpu"])
     s = sp.add_parser("suivre"); s.add_argument("--max", type=int, default=5); s.add_argument("--pause", type=int, default=300)
+    s.add_argument("--max_gpu", type=int, default=1)
     s.add_argument("--lot", type=float, default=LIMITE_MIN - 30)
     sp.add_parser("etat")
     a = ap.parse_args()

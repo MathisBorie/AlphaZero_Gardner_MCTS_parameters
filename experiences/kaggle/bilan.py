@@ -24,7 +24,7 @@ def taches():
             continue
         x = os.path.join(d, "X", "resultat.json")
         a = os.path.join(d, "ancres.json")
-        ligne = dict(id=os.path.basename(d), dossier=d, var=r["variante"], graine=r["graine"], budget=r["budget"],
+        ligne = dict(id=os.path.basename(d), dossier=d, var=r["variante"] + ("_gpu" if d.endswith("_gpu") else ""), graine=r["graine"], budget=r["budget"],
                      minutes=r["minutes"], debit=r.get("debit"))
         if os.path.exists(a):
             an = json.load(open(a))["ancres"]

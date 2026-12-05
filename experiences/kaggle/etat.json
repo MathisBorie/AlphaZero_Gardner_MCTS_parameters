@@ -945,6 +945,17 @@
     "tache": "LIGUE_b6M_s0",
     "depart": 6000000.0
    }
+  },
+  {
+   "id": "A_b6M_s1_gpu",
+   "var": "A",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "lancee",
+   "acc": "gpu",
+   "noyau": "ligue-031"
   }
  ],
  "noyaux": {
@@ -1232,7 +1243,15 @@
    "statut": "pousse",
    "pousse": 1796484443.5426805,
    "dernier": "running"
+  },
+  "ligue-031": {
+   "taches": [
+    "A_b6M_s1_gpu"
+   ],
+   "statut": "pousse",
+   "pousse": 1796492684.5887506,
+   "acc": "gpu"
   }
  },
- "compteur": 30
+ "compteur": 31
 }
