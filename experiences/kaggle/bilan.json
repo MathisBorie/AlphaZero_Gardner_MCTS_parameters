@@ -258,5 +258,31 @@
   "glouton": 0.1328125,
   "pgx": 0.0234375,
   "vs_exploiteur": 0.0
+ },
+ "AZ_b6M_s1": {
+  "id": "AZ_b6M_s1",
+  "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-013/AZ_b6M_s1",
+  "var": "AZ",
+  "graine": 1,
+  "budget": 6000000.0,
+  "minutes": 170.38739208446668,
+  "debit": 612.9451912801256,
+  "aleatoire": 0.7109375,
+  "glouton": 0.7265625,
+  "pgx": 0.40625,
+  "vs_exploiteur": 0.0
+ },
+ "AZ_b6M_s2": {
+  "id": "AZ_b6M_s2",
+  "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-013/AZ_b6M_s2",
+  "var": "AZ",
+  "graine": 2,
+  "budget": 6000000.0,
+  "minutes": 172.01790244215002,
+  "debit": 606.3652264459499,
+  "aleatoire": 0.70703125,
+  "glouton": 0.73828125,
+  "pgx": 0.4765625,
+  "vs_exploiteur": 0.06640625
  }
 }

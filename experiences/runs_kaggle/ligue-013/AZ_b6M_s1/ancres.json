@@ -1,0 +1,25 @@
+{
+ "ancres": {
+  "AZ_b6M_s1": {
+   "aleatoire": {
+    "defaites": 0.00390625,
+    "nulles": 0.28515625,
+    "score": 0.853515625,
+    "victoires": 0.7109375
+   },
+   "glouton": {
+    "defaites": 0.03515625,
+    "nulles": 0.23828125,
+    "score": 0.845703125,
+    "victoires": 0.7265625
+   },
+   "pgx": {
+    "defaites": 0.16015625,
+    "nulles": 0.43359375,
+    "score": 0.623046875,
+    "victoires": 0.40625
+   }
+  }
+ },
+ "croise": {}
+}
