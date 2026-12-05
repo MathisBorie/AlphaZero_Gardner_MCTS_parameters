@@ -10,6 +10,7 @@ Une tâche = un entraînement ligue.py (variante, graine, budget), suivi dans le
 import argparse
 import base64
 import json
+import re
 import os
 import subprocess
 import sys
@@ -155,9 +156,11 @@ def pousser(e, taches):
 def statut(slug):
     r = subprocess.run(["kaggle", "kernels", "status", f"{UTILISATEUR}/{slug}"], capture_output=True, text=True)
     s = (r.stdout + r.stderr).lower()
-    for k in ("complete", "error", "cancel", "running", "queued"):
-        if k in s:
-            return k
+    m = re.search(r'has status "(?:kernelworkerstatus\.)?(\w+)"', s)     # ne pas confondre « 429 Client Error » avec un noyau en erreur
+    if m:
+        for k in ("complete", "error", "cancel", "running", "queued"):
+            if k in m.group(1):
+                return k
     return "inconnu:" + s.strip()[-120:]
 
 
@@ -221,6 +224,10 @@ def cmd_suivre(a):
             s = statut(slug)
             if s in ("complete", "error", "cancel"):
                 ok = rapatrier(slug)
+                if not ok and k.get("essais", 0) < 3:          # API limitée (429) : on réessaie au tour suivant
+                    k["essais"] = k.get("essais", 0) + 1
+                    print(time.strftime("%H:%M"), slug, s, "rapatriement reporté", flush=True)
+                    continue
                 bil = SORTIES / slug / "bilan.json"
                 faits = {b["id"]: b["statut"] for b in json.loads(bil.read_text())} if bil.exists() else {}
                 for t in e["file"]:

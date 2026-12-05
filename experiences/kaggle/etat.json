@@ -525,7 +525,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-020"
   },
   {
@@ -871,9 +871,10 @@
    "taches": [
     "C_b6M_s1"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796446433.1159754,
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796463106.84789
   },
   "ligue-021": {
    "taches": [
@@ -882,7 +883,15 @@
    "statut": "pousse",
    "pousse": 1796449660.0625982,
    "dernier": "running"
+  },
+  "ligue-022": {
+   "taches": [
+    "C_MB_b6M_s1"
+   ],
+   "statut": "doublon",
+   "pousse": 1796463112.7183855,
+   "fin": 1796463417.8768785
   }
  },
- "compteur": 21
+ "compteur": 22
 }
