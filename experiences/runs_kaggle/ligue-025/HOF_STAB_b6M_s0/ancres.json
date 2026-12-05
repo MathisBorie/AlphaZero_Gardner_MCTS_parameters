@@ -1,0 +1,25 @@
+{
+ "ancres": {
+  "HOF_STAB_b6M_s0": {
+   "aleatoire": {
+    "defaites": 0.0078125,
+    "nulles": 0.2265625,
+    "score": 0.87890625,
+    "victoires": 0.765625
+   },
+   "glouton": {
+    "defaites": 0.13671875,
+    "nulles": 0.27734375,
+    "score": 0.724609375,
+    "victoires": 0.5859375
+   },
+   "pgx": {
+    "defaites": 0.46875,
+    "nulles": 0.40625,
+    "score": 0.328125,
+    "victoires": 0.125
+   }
+  }
+ },
+ "croise": {}
+}

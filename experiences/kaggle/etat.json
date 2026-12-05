@@ -624,7 +624,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-025"
   },
   {
@@ -644,7 +644,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-023"
   },
   {
@@ -664,7 +664,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 1,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-028"
   },
   {
    "id": "C_STAB_SM_b6M_s0",
@@ -683,12 +684,13 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "attente",
+   "statut": "lancee",
    "reprise": {
     "noyau": "ligue-002",
     "tache": "A_b6M_s0",
     "depart": 6000000.0
-   }
+   },
+   "noyau": "ligue-029"
   },
   {
    "id": "B_b12M_s0",
@@ -697,12 +699,13 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "attente",
+   "statut": "lancee",
    "reprise": {
     "noyau": "ligue-002",
     "tache": "B_b6M_s0",
     "depart": 6000000.0
-   }
+   },
+   "noyau": "ligue-029"
   },
   {
    "id": "C_STAB_b12M_s0",
@@ -1164,9 +1167,10 @@
    "taches": [
     "C_MB_b6M_s2"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796467884.0119433,
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796483219.289674
   },
   "ligue-024": {
    "taches": [
@@ -1180,9 +1184,10 @@
    "taches": [
     "HOF_STAB_b6M_s0"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796467888.8046823,
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796482984.774143
   },
   "ligue-026": {
    "taches": [
@@ -1200,7 +1205,23 @@
    "statut": "pousse",
    "pousse": 1796481166.0023532,
    "dernier": "running"
+  },
+  "ligue-028": {
+   "taches": [
+    "C_STAB_b6M_s2"
+   ],
+   "statut": "pousse",
+   "pousse": 1796482989.5833137,
+   "dernier": "running"
+  },
+  "ligue-029": {
+   "taches": [
+    "A_b12M_s0",
+    "B_b12M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796483226.1984553
   }
  },
- "compteur": 27
+ "compteur": 29
 }

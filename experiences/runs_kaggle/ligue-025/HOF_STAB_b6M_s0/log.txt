@@ -1,0 +1,58 @@
+[HOF_STAB] parts maximales ['0.219', '0.219', '0.219', '0.219']
+[HOF_STAB   0.0 min |  0.00 M] agent 0 : aléatoire 50%  glouton 7%
+[HOF_STAB   0.0 min |  0.00 M] agent 1 : aléatoire 47%  glouton 9%
+[HOF_STAB   0.0 min |  0.00 M] agent 2 : aléatoire 47%  glouton 9%
+[HOF_STAB   0.0 min |  0.00 M] agent 3 : aléatoire 51%  glouton 10%
+E1205 11:02:59.772959      56 slow_operation_alarm.cc:73] 
+********************************
+[Compiling module jit_iteration for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1205 11:04:08.249357      44 slow_operation_alarm.cc:140] The operation took 3m8.476552451s
+
+********************************
+[Compiling module jit_iteration for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+[HOF_STAB] compilation + 1re itération : 761.5 s
+   it 62 | entropie [1.31, 1.23, 1.2, 1.29] | KL 0.0162 | débit 449 coups/s
+[HOF_STAB  37.7 min |  1.02 M] agent 0 : aléatoire 81%  glouton 64%
+[HOF_STAB  37.7 min |  1.02 M] agent 1 : aléatoire 79%  glouton 66%
+[HOF_STAB  37.7 min |  1.02 M] agent 2 : aléatoire 82%  glouton 67%
+[HOF_STAB  37.7 min |  1.02 M] agent 3 : aléatoire 80%  glouton 55%
+[HOF_STAB] PBT à 2.02 M : agent 2 (0.43) <- agent 0 (0.55)
+   it 123 | entropie [0.84, 0.8, 0.79, 0.74] | KL 0.0332 | débit 543 coups/s
+[HOF_STAB  68.6 min |  2.02 M] agent 0 : aléatoire 84%  glouton 67%
+[HOF_STAB  68.6 min |  2.02 M] agent 1 : aléatoire 82%  glouton 69%
+[HOF_STAB  68.6 min |  2.02 M] agent 2 : aléatoire 82%  glouton 67%
+[HOF_STAB  68.6 min |  2.02 M] agent 3 : aléatoire 85%  glouton 69%
+   it 184 | entropie [0.57, 0.52, 0.56, 0.62] | KL 0.0520 | débit 584 coups/s
+[HOF_STAB  99.5 min |  3.01 M] agent 0 : aléatoire 87%  glouton 74%
+[HOF_STAB  99.5 min |  3.01 M] agent 1 : aléatoire 89%  glouton 73%
+[HOF_STAB  99.5 min |  3.01 M] agent 2 : aléatoire 90%  glouton 71%
+[HOF_STAB  99.5 min |  3.01 M] agent 3 : aléatoire 89%  glouton 68%
+   it 245 | entropie [0.63, 0.58, 0.52, 0.55] | KL 0.0484 | débit 604 coups/s
+[HOF_STAB 130.5 min |  4.01 M] agent 0 : aléatoire 92%  glouton 68%
+[HOF_STAB 130.5 min |  4.01 M] agent 1 : aléatoire 85%  glouton 57%
+[HOF_STAB 130.5 min |  4.01 M] agent 2 : aléatoire 90%  glouton 75%
+[HOF_STAB 130.5 min |  4.01 M] agent 3 : aléatoire 90%  glouton 70%
+   it 306 | entropie [0.65, 0.59, 0.56, 0.65] | KL 0.0527 | débit 618 coups/s
+[HOF_STAB 160.5 min |  5.01 M] agent 0 : aléatoire 87%  glouton 62%
+[HOF_STAB 160.5 min |  5.01 M] agent 1 : aléatoire 86%  glouton 64%
+[HOF_STAB 160.5 min |  5.01 M] agent 2 : aléatoire 87%  glouton 62%
+[HOF_STAB 160.5 min |  5.01 M] agent 3 : aléatoire 90%  glouton 66%
+   it 367 | entropie [0.45, 0.49, 0.49, 0.46] | KL 0.0652 | débit 629 coups/s
+[HOF_STAB 189.4 min |  6.01 M] agent 0 : aléatoire 88%  glouton 72%
+[HOF_STAB 189.4 min |  6.01 M] agent 1 : aléatoire 87%  glouton 77%
+[HOF_STAB 189.4 min |  6.01 M] agent 2 : aléatoire 89%  glouton 71%
+[HOF_STAB 189.4 min |  6.01 M] agent 3 : aléatoire 87%  glouton 73%
+[HOF_STAB 194.2 min |  6.01 M] agent 0 : aléatoire 89%  glouton 66%
+[HOF_STAB 194.2 min |  6.01 M] agent 1 : aléatoire 84%  glouton 72%
+[HOF_STAB 194.2 min |  6.01 M] agent 2 : aléatoire 88%  glouton 72%
+[HOF_STAB 194.2 min |  6.01 M] agent 3 : aléatoire 89%  glouton 76%
+[HOF_STAB] fini en 194.2 min, représentant : agent 1
+[X] parts maximales ['0.500']
+[X] compilation + 1re itération : 49.4 s
+[X] fini en 38.8 min, représentant : agent 0
+exploiteur vs /kaggle/working/HOF_STAB_b6M_s0/final.pkl[1] : 86% (V73%/N25%/D2%)
+modèle Pgx chargé
+1 agents
+HOF_STAB_b6M_s0 {'aleatoire': '88%', 'glouton': '72%', 'pgx': '33%'}

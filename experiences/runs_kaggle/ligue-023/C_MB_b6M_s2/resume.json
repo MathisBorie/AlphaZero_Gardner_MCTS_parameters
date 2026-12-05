@@ -1,0 +1,52 @@
+{
+ "variante": "C_MB",
+ "graine": 2,
+ "budget": 6000000.0,
+ "minutes": 205.12962436056665,
+ "roles": [
+  "membre",
+  "membre",
+  "membre",
+  "membre"
+ ],
+ "representant": 3,
+ "round_robin": {
+  "0|1": {
+   "defaites": 0.21875,
+   "nulles": 0.4609375,
+   "score": 0.55078125,
+   "victoires": 0.3203125
+  },
+  "0|2": {
+   "defaites": 0.265625,
+   "nulles": 0.4140625,
+   "score": 0.52734375,
+   "victoires": 0.3203125
+  },
+  "0|3": {
+   "defaites": 0.1484375,
+   "nulles": 0.5703125,
+   "score": 0.56640625,
+   "victoires": 0.28125
+  },
+  "1|2": {
+   "defaites": 0.21875,
+   "nulles": 0.4375,
+   "score": 0.5625,
+   "victoires": 0.34375
+  },
+  "1|3": {
+   "defaites": 0.4609375,
+   "nulles": 0.4453125,
+   "score": 0.31640625,
+   "victoires": 0.09375
+  },
+  "2|3": {
+   "defaites": 0.3203125,
+   "nulles": 0.4375,
+   "score": 0.4609375,
+   "victoires": 0.2421875
+  }
+ },
+ "debit": 594.719333894259
+}
