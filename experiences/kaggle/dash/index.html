@@ -49,13 +49,21 @@
   <p class="cv-note">Barre : moyenne sur les graines. Points : chaque graine. * AZ et BAZ jouent une partie de leurs parties d'entraînement contre Pgx : leur score n'est pas comparable.</p>
   <div class="cv-boite" id="pgx" data-draw="pgx" data-source="classement finaux"></div>
 
+  <h2 id="h-robuste">Robustesse : combien de temps tient l'agent face à son exploiteur</h2>
+  <p class="cv-note">Un PPO neuf s'entraîne 2 M coups uniquement pour battre l'agent figé. Barre : coups (en M) dont il a besoin pour que son score lissé atteigne 50 %, moyenne sur les graines ; points : chaque graine. Plus long = plus robuste. Mesure ajoutée en cours de campagne : les premiers runs n'en ont pas.</p>
+  <div class="cv-boite" id="robuste" data-draw="robuste" data-source="classement finaux"></div>
+
+  <h2 id="h-membres">Stabilisation : les membres de chaque population</h2>
+  <p class="cv-note">Victoires contre le glouton de chaque membre (un trait par membre, le représentant en épais), 128 parties tous les 1 M coups, première graine terminée. Une population stable garde ses membres groupés et en hausse ; une population instable les voit s'effondrer ou s'écarter.</p>
+  <div class="cv-grille" id="membres" data-draw="membres" data-source="membres"></div>
+
   <h2 id="h-tableau">Tableau final (taux de victoire, moyenne des graines, 6 M coups)</h2>
   <div class="cv-tab-wrap">
     <table id="tableau" data-source="classement" data-row-key="variante">
       <thead><tr>
         <th data-field="variante">Variante</th><th data-field="groupe">Type</th><th data-field="graines">Graines</th>
         <th data-field="aleatoire">contre aléatoire</th><th data-field="glouton">contre glouton</th>
-        <th data-field="pgx">contre Pgx</th><th data-field="vs_exploiteur">contre son exploiteur</th>
+        <th data-field="pgx">contre Pgx</th><th data-field="vs_exploiteur">contre son exploiteur</th><th data-field="casse_M">tient (M coups)</th>
       </tr></thead>
       <tbody data-draw="tableau"></tbody>
     </table>
@@ -81,7 +89,7 @@
       return Array.from(g, ([variante, rs]) => ({
         variante, groupe: rs[0].groupe, graines: rs.length,
         aleatoire: moy(rs, 'aleatoire'), glouton: moy(rs, 'glouton'), pgx: moy(rs, 'pgx'),
-        vs_exploiteur: moy(rs, 'vs_exploiteur'),
+        vs_exploiteur: moy(rs, 'vs_exploiteur'), casse_M: moy(rs, 'casse_M'),
       })).sort((a, b) => d3.descending(a.pgx, b.pgx));
     },
   });
@@ -229,6 +237,117 @@
       .text((r) => pct(r.pgx));
   });
 
+  dash.draw('robuste', (el) => {
+    const k = dash.data('classement');
+    const f = dash.data('finaux');
+    if (k.status !== 'ok' || f.status !== 'ok') {
+      if (k.status === 'error' || f.status === 'error') { const p = document.createElement('p'); p.className = 'cv-erreur'; p.textContent = 'Les résultats finaux n\'ont pas pu être chargés.'; el.replaceChildren(p); }
+      else el.textContent = '—';
+      return;
+    }
+    const fM = (v) => d3.format('.2f')(v) + ' M';
+    const rows = k.data.filter((r) => r.casse_M !== null && r.casse_M !== undefined).sort((a, b) => d3.descending(a.casse_M, b.casse_M));
+    const W = Math.max(280, el.clientWidth), rowH = 26, mg = {l: 78, r: 56, t: 4, b: 24};
+    const H = mg.t + mg.b + rows.length * rowH;
+    const x = d3.scaleLinear([0, 2], [mg.l, W - mg.r]);
+    const y = d3.scaleBand(rows.map((r) => r.variante), [mg.t, H - mg.b]).padding(0.35);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', "Coups nécessaires à l'exploiteur pour atteindre 50 %, par variante");
+    svg.append('g').attr('class', 'cv-grid').selectAll('line').data(x.ticks(4)).join('line')
+      .attr('x1', x).attr('x2', x).attr('y1', mg.t).attr('y2', H - mg.b);
+    svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).ticks(4).tickFormat((d) => d + ' M'));
+    svg.append('g').selectAll('text').data(rows).join('text')
+      .attr('x', mg.l - 8).attr('y', (r) => y(r.variante) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
+      .text((r) => r.variante);
+    const bulle = document.createElement('div'); bulle.className = 'cv-bulle'; bulle.hidden = true; el.append(bulle);
+    const montrer = (ev, lignes) => {
+      bulle.replaceChildren(...lignes.map((t, i) => { const d = document.createElement('div'); if (i) d.className = 'cv-b2'; d.textContent = t; return d; }));
+      bulle.hidden = false;
+      const [px, py] = d3.pointer(ev, el);
+      bulle.style.left = Math.min(px + 12, W - bulle.offsetWidth - 4) + 'px';
+      bulle.style.top = (py + 12) + 'px';
+    };
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', mg.l).attr('y', (r) => y(r.variante)).attr('height', y.bandwidth())
+      .attr('width', (r) => Math.max(0, x(r.casse_M) - mg.l)).attr('rx', 3)
+      .style('fill', dash.colors[0])
+      .on('mousemove', (ev, r) => montrer(ev, [`${r.variante} (${r.groupe})`, `tient ${fM(r.casse_M)} en moyenne`]))
+      .on('mouseleave', () => { bulle.hidden = true; });
+    const pts = f.data.filter((r) => Number(r.budget_M) === 6 && r.casse_M !== null && r.casse_M !== undefined && y(r.variante) !== undefined);
+    svg.append('g').selectAll('circle').data(pts).join('circle')
+      .attr('cx', (r) => x(Number(r.casse_M))).attr('cy', (r) => y(r.variante) + y.bandwidth() / 2).attr('r', 4)
+      .style('fill', 'var(--color-fg)').style('stroke', 'var(--color-bg)').attr('stroke-width', 2)
+      .on('mousemove', (ev, r) => montrer(ev, [r.run, `tient ${fM(Number(r.casse_M))}`]))
+      .on('mouseleave', () => { bulle.hidden = true; });
+    svg.append('g').selectAll('text').data(rows).join('text')
+      .attr('x', (r) => x(r.casse_M) + 8).attr('y', (r) => y(r.variante) + y.bandwidth() / 2).attr('dy', '0.35em')
+      .text((r) => fM(r.casse_M));
+  });
+
+  const ORDRE_STAB = ['C', 'C_MB', 'C_ADAPT', 'C_PBT', 'C_EMA', 'C_MOY', 'C_STAB', 'C_STAB_SM', 'HOF_STAB'];
+  dash.draw('membres', (el) => {
+    const m = dash.data('membres');
+    if (m.status !== 'ok') {
+      if (m.status === 'error') { const p = document.createElement('p'); p.className = 'cv-erreur'; p.textContent = 'Les courbes des membres n\'ont pas pu être chargées.'; el.replaceChildren(p); }
+      else el.textContent = '—';
+      return;
+    }
+    const rows = m.data.filter((r) => Number(r.budget_M) === 6).map((r) => ({...r, coups_M: Number(r.coups_M), valeur: Number(r.valeur), graine: Number(r.graine)}));
+    const parVar = d3.group(rows, (r) => r.variante);
+    const rangV = (v) => { const i = ORDRE_STAB.indexOf(v); return i < 0 ? 99 : i; };
+    const vars = Array.from(parVar.keys()).sort((a, b) => d3.ascending(rangV(a), rangV(b)) || d3.ascending(a, b));
+    el.replaceChildren();
+    const bulle = document.createElement('div'); bulle.className = 'cv-bulle'; bulle.hidden = true;
+    for (const v of vars) {
+      const g0 = d3.min(parVar.get(v), (r) => r.graine);
+      const p = document.createElement('div'); p.className = 'cv-panneau'; p.id = 'membres-' + v;
+      const t = document.createElement('div'); t.className = 'cv-panneau-titre'; t.textContent = v;
+      const gr = document.createElement('div'); gr.className = 'cv-panneau-groupe'; gr.textContent = `${rangV(v) < 99 ? 'stabilisation' : parVar.get(v)[0].groupe} · graine ${g0}`;
+      p.append(t, gr);
+      el.append(p);
+    }
+    el.append(bulle);
+    for (const v of vars) {
+      const p = el.querySelector('#membres-' + CSS.escape(v));
+      const g0 = d3.min(parVar.get(v), (r) => r.graine);
+      const rs = parVar.get(v).filter((r) => r.graine === g0);
+      const W = Math.max(160, p.clientWidth - 24), H = 150, mg = {l: 44, r: 20, t: 10, b: 22};
+      const x = d3.scaleLinear([0, 6], [mg.l, W - mg.r]);
+      const y = d3.scaleLinear([0, 1], [H - mg.b, mg.t]);
+      const svg = d3.select(p).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+        .attr('aria-label', `${v} : victoires de chaque membre contre le glouton`);
+      svg.append('g').attr('class', 'cv-grid').selectAll('line').data(y.ticks(4)).join('line')
+        .attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y).attr('y2', y);
+      svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).tickValues([0, 2, 4, 6]).tickFormat((d) => d + ' M'));
+      svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(pct));
+      const ligne = d3.line().x((r) => x(r.coups_M)).y((r) => y(r.valeur));
+      for (const [, ra] of d3.group(rs, (r) => r.agent)) {
+        const rep = ra[0].representant === true || ra[0].representant === 'true';
+        svg.append('path').attr('d', ligne(ra)).attr('fill', 'none').style('stroke', dash.colors[0])
+          .attr('stroke-width', rep ? 2.5 : 1.25).attr('stroke-opacity', rep ? 1 : 0.55).attr('stroke-linejoin', 'round');
+      }
+      const curseur = svg.append('line').attr('y1', mg.t).attr('y2', H - mg.b).style('stroke', 'var(--cds-chart-reference)').attr('hidden', true);
+      svg.append('rect').attr('x', mg.l).attr('y', 0).attr('width', W - mg.l - mg.r).attr('height', H).attr('fill', 'transparent')
+        .on('mousemove', (ev) => {
+          const xs = Array.from(new Set(rs.map((r) => r.coups_M))).sort(d3.ascending);
+          const x0 = x.invert(d3.pointer(ev)[0]);
+          const xc = xs[d3.minIndex(xs, (z) => Math.abs(z - x0))];
+          curseur.attr('x1', x(xc)).attr('x2', x(xc)).attr('hidden', null);
+          const vals = rs.filter((r) => r.coups_M === xc).sort((a, b) => d3.ascending(a.agent, b.agent));
+          bulle.replaceChildren();
+          const h = document.createElement('div'); h.textContent = `${v} · ${d3.format('.2f')(xc)} M coups`; bulle.append(h);
+          for (const r of vals) { const d = document.createElement('div'); d.className = 'cv-b2'; d.textContent = `membre ${r.agent}${r.representant === true || r.representant === 'true' ? ' (représentant)' : ''} : ${pct(r.valeur)}`; bulle.append(d); }
+          bulle.hidden = false;
+          const bp = el.getBoundingClientRect(), pp = p.getBoundingClientRect();
+          const left = Math.min(pp.left - bp.left + x(xc) + 14, bp.width - bulle.offsetWidth - 4);
+          bulle.style.left = Math.max(0, left) + 'px';
+          bulle.style.top = (pp.top - bp.top + 30) + 'px';
+        })
+        .on('mouseleave', () => { bulle.hidden = true; curseur.attr('hidden', true); });
+    }
+  });
+
   dash.draw('tableau', (tb) => {
     const k = dash.data('classement');
     if (k.status !== 'ok') { tb.replaceChildren(); return; }
@@ -236,7 +355,8 @@
     tb.replaceChildren(...k.data.map((r) => {
       const tr = document.createElement('tr');
       tr.append(cell(r.variante + (['AZ', 'BAZ'].includes(r.variante) ? ' *' : '')), cell(r.groupe), cell(r.graines),
-        cell(r.aleatoire, true), cell(r.glouton, true), cell(r.pgx, true), cell(r.vs_exploiteur, true));
+        cell(r.aleatoire, true), cell(r.glouton, true), cell(r.pgx, true), cell(r.vs_exploiteur, true),
+        cell(r.casse_M === null || r.casse_M === undefined ? null : d3.format('.2f')(r.casse_M)));
       tr.dataset.key = encodeURIComponent(r.variante);
       return tr;
     }));
