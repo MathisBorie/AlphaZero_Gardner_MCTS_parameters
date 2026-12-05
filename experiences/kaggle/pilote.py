@@ -161,6 +161,10 @@ def statut(slug):
         for k in ("complete", "error", "cancel", "running", "queued"):
             if k in m.group(1):
                 return k
+    if "rate limited" in s or "429" in s:                # statut bloqué : le journal dit si le noyau a fini
+        lg = subprocess.run(["kaggle", "kernels", "logs", f"{UTILISATEUR}/{slug}"], capture_output=True, text=True).stdout
+        if "@@BILAN" in lg:
+            return "complete"
     return "inconnu:" + s.strip()[-120:]
 
 
