@@ -654,7 +654,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 1,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-027"
   },
   {
    "id": "C_STAB_b6M_s2",
@@ -1154,9 +1155,9 @@
    "taches": [
     "C_MB_b6M_s1"
    ],
-   "statut": "doublon",
+   "statut": "fini",
    "pousse": 1796463112.7183855,
-   "fin": 1796463417.8768785,
+   "fin": 1796481158.942292,
    "dernier": "running"
   },
   "ligue-023": {
@@ -1191,7 +1192,15 @@
    "statut": "pousse",
    "pousse": 1796472134.0898802,
    "dernier": "running"
+  },
+  "ligue-027": {
+   "taches": [
+    "C_STAB_b6M_s1"
+   ],
+   "statut": "pousse",
+   "pousse": 1796481166.0023532,
+   "dernier": "running"
   }
  },
- "compteur": 26
+ "compteur": 27
 }
