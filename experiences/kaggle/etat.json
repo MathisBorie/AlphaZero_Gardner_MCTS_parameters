@@ -659,6 +659,24 @@
    "budget_x": 2000000.0,
    "prio": 2,
    "statut": "attente"
+  },
+  {
+   "id": "C_MB_b6M_s1",
+   "var": "C_MB",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "attente"
+  },
+  {
+   "id": "C_MB_b6M_s2",
+   "var": "C_MB",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "attente"
   }
  ],
  "noyaux": {
