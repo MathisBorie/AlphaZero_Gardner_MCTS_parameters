@@ -48,7 +48,8 @@ def ecrire(e):
 
 
 def estimer(t):
-    return MIN_6M.get(t["var"], 100) * t["budget"] / 6e6 + MIN_X_2M * t["budget_x"] / 2e6 + MIN_ANCRES
+    entr = t["budget"] - (t.get("reprise") or {}).get("depart", 0)      # une reprise ne refait que la fin
+    return MIN_6M.get(t["var"], 100) * entr / 6e6 + MIN_X_2M * t["budget_x"] / 2e6 + MIN_ANCRES
 
 
 def cmd_ajouter(a):
@@ -110,7 +111,13 @@ for t in TACHES:
         bilan.append(dict(id=t["id"], statut="sautee", ecoule=ecoule / 60)); continue
     d = W / t["id"]; d.mkdir(exist_ok=True)
     t1 = time.time()
-    rc = lancer(["train", "--var", t["var"], "--budget", str(t["budget"]), "--graine", str(t["graine"]), "--out", str(d)], d / "log.txt")
+    args = ["train", "--var", t["var"], "--budget", str(t["budget"]), "--graine", str(t["graine"]), "--out", str(d)]
+    if t.get("reprise"):                                  # poids finaux d'un noyau précédent, monté dans /kaggle/input
+        src = sorted(glob.glob(f"/kaggle/input/**/{t['reprise']['tache']}/final.pkl", recursive=True))
+        if not src:
+            bilan.append(dict(id=t["id"], statut="reprise_introuvable")); emettre(t["id"], d); continue
+        args += ["--reprise", src[0], "--depart", str(t["reprise"]["depart"])]
+    rc = lancer(args, d / "log.txt")
     st = "entrainee" if rc == 0 else f"erreur_train_{rc}"
     if rc == 0 and t["budget_x"] > 0 and time.time() - T0 < LIMITE + 30 * 60:
         rep = json.load(open(d / "resume.json"))["representant"]
@@ -139,7 +146,8 @@ def pousser(e, taches):
     (d / "kernel-metadata.json").write_text(json.dumps(dict(
         id=f"{UTILISATEUR}/{slug}", title=slug, code_file=f"{slug}.py", language="python", kernel_type="script",
         is_private=True, enable_gpu=False, enable_tpu=False, enable_internet=True, dataset_sources=[DATASET],
-        kernel_sources=[], competition_sources=[])))
+        kernel_sources=sorted({f"{UTILISATEUR}/{t['reprise']['noyau']}" for t in taches if t.get("reprise")}),
+        competition_sources=[])))
     r = subprocess.run(["kaggle", "kernels", "push", "-p", str(d)], capture_output=True, text=True)
     print(r.stdout.strip()[-300:], r.stderr.strip()[-300:], flush=True)
     if r.returncode != 0 or "error" in (r.stdout + r.stderr).lower():

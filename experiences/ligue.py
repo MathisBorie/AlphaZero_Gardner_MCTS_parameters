@@ -622,7 +622,9 @@ def match_reseaux(pa, pb, cle, n=CFG["parties_eval"]):
 
 
 # ----------------------------------------------------------------------------- entraînement
-def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True, var=None):
+def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True, var=None, reprise=None, depart=0):
+    """reprise : final.pkl d'un run de la même variante arrêté à `depart` coups ; l'entraînement reprend de ces poids
+    jusqu'à `budget` coups au total. Optimiseurs neufs, scores de ligue remis à 0,5, pool réamorcé avec les membres."""
     os.makedirs(dossier, exist_ok=True)
     var = dict(var or VARIANTES[nom_var], budget=budget)
     rng = np.random.default_rng(graine)
@@ -650,6 +652,11 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
         return reseau.init(k, etats.observation[:1])
 
     apprenants = tuple(neuf() for _ in range(L))
+    if reprise:
+        repris = charger(reprise)
+        assert len(repris) == L, f"reprise : {len(repris)} réseaux pour {L} apprenants"
+        apprenants = tuple(jax.tree_util.tree_map(jnp.asarray, p) for p in repris)
+        cle = jax.random.fold_in(cle, int(depart))
     opts = tuple(optimiseur.init(p) for p in apprenants)
     pool = None
     if cible is not None:
@@ -697,14 +704,31 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
         for k in [k for k in lg.score if ident in k]:
             del lg.score[k]
 
+    coups, it = 0, 0
+    if reprise:                                              # recaler les échéanciers sur le point de reprise
+        coups, it = int(depart), int(round(depart / (G * T)))
+        for k, (qui, tous) in enumerate(var.get("snap", [])):
+            for n in qui:
+                mettre_au_pool(apprenants[n], f"a{n}", coups)
+            while prochains_snaps[k] <= coups:
+                prochains_snaps[k] += tous
+        if aides:
+            for a in aides[0]:
+                while decalage[a] <= coups:
+                    decalage[a] += aides[1]
+        while prochain_pbt is not None and prochain_pbt <= coups:
+            prochain_pbt += pbt[0]
     ecrire(dict(type="config", variante=nom_var, desc=var.get("desc", ""), budget=budget, graine=graine,
+                reprise=dict(source=reprise, depart=depart) if reprise else None,
                 parts=parts, ents=ents, cfg=CFG,
                 stab={k: var.get(k) for k in ("taille_mb", "pbt", "moyenne", "aimant") if var.get(k)}))
     print(f"[{nom_var}] parts maximales {['%.3f' % p for p in parts]}", flush=True)
-    coups, it, debut, temps_eval = 0, 0, time.perf_counter(), 0.0
+    debut, temps_eval = time.perf_counter(), 0.0
     if journal_eval:
-        evaluer(0, 0.0)
+        evaluer(coups, 0.0)
     prochaine_eval = CFG["eval_tous_les"]
+    while prochaine_eval <= coups:
+        prochaine_eval += CFG["eval_tous_les"]
     while coups < budget:
         s_np = lg.sieges(coups) if cible is None else np.array([[0, 1] if rng.integers(2) else [1, 0]
                                                                   for _ in range(NB_BLOCS)], np.int32)
@@ -877,6 +901,7 @@ if __name__ == "__main__":
     sp.add_parser("liste")
     b = sp.add_parser("bench"); b.add_argument("--var", default="A"); b.add_argument("--iters", type=int, default=6)
     t = sp.add_parser("train"); t.add_argument("--var", required=True); t.add_argument("--budget", type=float, default=6e6)
+    t.add_argument("--reprise", default=None); t.add_argument("--depart", type=float, default=0)
     t.add_argument("--out", required=True); t.add_argument("--graine", type=int, default=0)
     e = sp.add_parser("eval"); e.add_argument("--runs", nargs="+", required=True); e.add_argument("--out", required=True)
     e.add_argument("--parties", type=int, default=256); e.add_argument("--parties_croise", type=int, default=128)
@@ -889,5 +914,5 @@ if __name__ == "__main__":
         for k, v in VARIANTES.items():
             print(f"{k:7s} {v['desc']}")
     else:
-        {"bench": cmd_bench, "train": lambda a: entrainer(a.var, a.budget, a.out, a.graine),
+        {"bench": cmd_bench, "train": lambda a: entrainer(a.var, a.budget, a.out, a.graine, reprise=a.reprise, depart=a.depart),
          "eval": cmd_eval, "exploit": cmd_exploit}[args.cmd](args)
