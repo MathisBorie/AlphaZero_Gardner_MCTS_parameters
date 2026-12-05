@@ -169,7 +169,8 @@ def pousser(e, taches, acc="cpu"):
         is_private=True, enable_gpu=acc == "gpu", enable_tpu=False, enable_internet=True, dataset_sources=[DATASET],
         kernel_sources=sorted({f"{UTILISATEUR}/{t['reprise']['noyau']}" for t in taches if t.get("reprise")}),
         competition_sources=[])))
-    r = subprocess.run(["kaggle", "kernels", "push", "-p", str(d)], capture_output=True, text=True)
+    r = subprocess.run(["kaggle", "kernels", "push", "-p", str(d)] + (["--accelerator", "NvidiaTeslaT4"] if acc == "gpu" else []),
+                       capture_output=True, text=True)
     print(r.stdout.strip()[-300:], r.stderr.strip()[-300:], flush=True)
     if r.returncode != 0 or "error" in (r.stdout + r.stderr).lower():
         e["compteur"] -= 1

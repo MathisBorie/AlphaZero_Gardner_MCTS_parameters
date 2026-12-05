@@ -664,7 +664,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 1,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-028"
   },
   {
@@ -728,12 +728,13 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "attente",
+   "statut": "lancee",
    "reprise": {
     "noyau": "ligue-016",
     "tache": "C_MB_b6M_s0",
     "depart": 6000000.0
-   }
+   },
+   "noyau": "ligue-032"
   },
   {
    "id": "PRINCN_b12M_s0",
@@ -1223,9 +1224,10 @@
    "taches": [
     "C_STAB_b6M_s2"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796482989.5833137,
-   "dernier": "running"
+   "dernier": "inconnu:om/v1/kernels.kernelsapiservice/getkernelsessionstatus\n\nyou have been rate limited. wait a little while before retrying.",
+   "fin": 1796495120.8337858
   },
   "ligue-029": {
    "taches": [
@@ -1250,8 +1252,18 @@
    ],
    "statut": "pousse",
    "pousse": 1796492684.5887506,
-   "acc": "gpu"
+   "acc": "gpu",
+   "dernier": "queued"
+  },
+  "ligue-032": {
+   "taches": [
+    "C_MB_b12M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796495130.186047,
+   "acc": "cpu",
+   "dernier": "running"
   }
  },
- "compteur": 31
+ "compteur": 32
 }
