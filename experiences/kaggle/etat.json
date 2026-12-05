@@ -848,7 +848,7 @@
    ],
    "statut": "pousse",
    "pousse": 1796437376.4975934,
-   "dernier": "running"
+   "dernier": "inconnu:om/v1/kernels.kernelsapiservice/getkernelsessionstatus\n\nyou have been rate limited. wait a little while before retrying."
   },
   "ligue-018": {
    "taches": [
@@ -857,7 +857,7 @@
    ],
    "statut": "pousse",
    "pousse": 1796441050.2734492,
-   "dernier": "running"
+   "dernier": "inconnu:om/v1/kernels.kernelsapiservice/getkernelsessionstatus\n\nyou have been rate limited. wait a little while before retrying."
   },
   "ligue-019": {
    "taches": [
@@ -865,7 +865,7 @@
    ],
    "statut": "pousse",
    "pousse": 1796445204.4882174,
-   "dernier": "running"
+   "dernier": "inconnu:om/v1/kernels.kernelsapiservice/getkernelsessionstatus\n\nyou have been rate limited. wait a little while before retrying."
   },
   "ligue-020": {
    "taches": [
@@ -882,7 +882,7 @@
    ],
    "statut": "pousse",
    "pousse": 1796449660.0625982,
-   "dernier": "running"
+   "dernier": "inconnu:om/v1/kernels.kernelsapiservice/getkernelsessionstatus\n\nyou have been rate limited. wait a little while before retrying."
   },
   "ligue-022": {
    "taches": [
@@ -890,7 +890,8 @@
    ],
    "statut": "doublon",
    "pousse": 1796463112.7183855,
-   "fin": 1796463417.8768785
+   "fin": 1796463417.8768785,
+   "dernier": "inconnu:om/v1/kernels.kernelsapiservice/getkernelsessionstatus\n\nyou have been rate limited. wait a little while before retrying."
   }
  },
  "compteur": 22
