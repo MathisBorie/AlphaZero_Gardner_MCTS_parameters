@@ -267,7 +267,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "HOF_b6M_s2",
@@ -276,7 +276,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "PRINC_b6M_s1",
@@ -285,7 +285,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "PRINC_b6M_s2",
@@ -294,7 +294,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "LIGUE_b6M_s1",
@@ -303,7 +303,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "LIGUE_b6M_s2",
@@ -312,7 +312,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "MIX_b6M_s1",
@@ -321,7 +321,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "MIX_b6M_s2",
@@ -330,7 +330,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "PFSP_b6M_s1",
@@ -339,7 +339,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "PFSP_b6M_s2",
@@ -348,7 +348,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "STYLES_b6M_s1",
@@ -357,7 +357,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "STYLES_b6M_s2",
@@ -366,7 +366,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "SCHED_b6M_s1",
@@ -375,7 +375,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "SCHED_b6M_s2",
@@ -384,7 +384,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "BPFSP_b6M_s1",
@@ -453,7 +453,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "BAZ_b6M_s2",
@@ -462,7 +462,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "PRINCN_b6M_s1",
@@ -491,7 +491,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "HOF2_b6M_s2",
@@ -500,7 +500,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "MIX2_b6M_s1",
@@ -509,7 +509,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "MIX2_b6M_s2",
@@ -518,7 +518,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "C_b6M_s1",
@@ -547,7 +547,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "CENT_b6M_s2",
@@ -556,7 +556,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 6,
-   "statut": "attente"
+   "statut": "suspendue"
   },
   {
    "id": "C_STAB_b6M_s0",
@@ -835,7 +835,7 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 3,
-   "statut": "attente",
+   "statut": "suspendue",
    "reprise": {
     "noyau": "ligue-008",
     "tache": "MIX2_b6M_s0",
@@ -924,7 +924,7 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 3,
-   "statut": "attente",
+   "statut": "suspendue",
    "reprise": {
     "noyau": "ligue-004",
     "tache": "MIX_b6M_s0",
@@ -938,7 +938,7 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 3,
-   "statut": "attente",
+   "statut": "suspendue",
    "reprise": {
     "noyau": "ligue-012",
     "tache": "STYLES_b6M_s0",
@@ -1128,6 +1128,238 @@
     "256"
    ],
    "noyau": "ligue-039"
+  },
+  {
+   "graine": 0,
+   "budget": 0,
+   "budget_x": 0,
+   "prio": 0,
+   "statut": "lancee",
+   "args_eval": [
+    "--croise",
+    "--parties",
+    "64",
+    "--parties_croise",
+    "256"
+   ],
+   "id": "TOURNOI2_C_STAB",
+   "var": "TOURNOI2_C_STAB",
+   "cibles": [
+    {
+     "noyau": "ligue-002",
+     "tache": "A_b6M_s0"
+    },
+    {
+     "noyau": "ligue-029",
+     "tache": "A_b12M_s0"
+    },
+    {
+     "noyau": "ligue-002",
+     "tache": "B_b6M_s0"
+    },
+    {
+     "noyau": "ligue-029",
+     "tache": "B_b12M_s0"
+    },
+    {
+     "noyau": "ligue-016",
+     "tache": "C_MB_b6M_s0"
+    },
+    {
+     "noyau": "ligue-032",
+     "tache": "C_MB_b12M_s0"
+    },
+    {
+     "noyau": "ligue-014",
+     "tache": "C_ADAPT_b6M_s0"
+    },
+    {
+     "noyau": "ligue-030",
+     "tache": "C_ADAPT_b12M_s0"
+    },
+    {
+     "noyau": "ligue-019",
+     "tache": "C_STAB_b6M_s0"
+    },
+    {
+     "noyau": "ligue-033",
+     "tache": "C_STAB_b12M_s0"
+    }
+   ],
+   "suite_de": {
+    "noyau": "ligue-039",
+    "tache": "TOURNOI_6_12"
+   },
+   "noyau": "ligue-049"
+  },
+  {
+   "graine": 0,
+   "budget": 0,
+   "budget_x": 0,
+   "prio": 0,
+   "statut": "lancee",
+   "args_eval": [
+    "--croise",
+    "--parties",
+    "64",
+    "--parties_croise",
+    "256"
+   ],
+   "id": "TOURNOI2_PRINC",
+   "var": "TOURNOI2_PRINC",
+   "cibles": [
+    {
+     "noyau": "ligue-002",
+     "tache": "A_b6M_s0"
+    },
+    {
+     "noyau": "ligue-029",
+     "tache": "A_b12M_s0"
+    },
+    {
+     "noyau": "ligue-002",
+     "tache": "B_b6M_s0"
+    },
+    {
+     "noyau": "ligue-029",
+     "tache": "B_b12M_s0"
+    },
+    {
+     "noyau": "ligue-016",
+     "tache": "C_MB_b6M_s0"
+    },
+    {
+     "noyau": "ligue-032",
+     "tache": "C_MB_b12M_s0"
+    },
+    {
+     "noyau": "ligue-014",
+     "tache": "C_ADAPT_b6M_s0"
+    },
+    {
+     "noyau": "ligue-030",
+     "tache": "C_ADAPT_b12M_s0"
+    },
+    {
+     "noyau": "ligue-004",
+     "tache": "PRINC_b6M_s0"
+    },
+    {
+     "noyau": "ligue-042",
+     "tache": "PRINC_b12M_s0"
+    }
+   ],
+   "suite_de": {
+    "noyau": "ligue-039",
+    "tache": "TOURNOI_6_12"
+   },
+   "noyau": "ligue-051"
+  },
+  {
+   "graine": 0,
+   "budget": 0,
+   "budget_x": 0,
+   "prio": 0,
+   "statut": "lancee",
+   "args_eval": [
+    "--croise",
+    "--parties",
+    "64",
+    "--parties_croise",
+    "256"
+   ],
+   "id": "TOURNOI2_PRINCN",
+   "var": "TOURNOI2_PRINCN",
+   "cibles": [
+    {
+     "noyau": "ligue-002",
+     "tache": "A_b6M_s0"
+    },
+    {
+     "noyau": "ligue-029",
+     "tache": "A_b12M_s0"
+    },
+    {
+     "noyau": "ligue-002",
+     "tache": "B_b6M_s0"
+    },
+    {
+     "noyau": "ligue-029",
+     "tache": "B_b12M_s0"
+    },
+    {
+     "noyau": "ligue-016",
+     "tache": "C_MB_b6M_s0"
+    },
+    {
+     "noyau": "ligue-032",
+     "tache": "C_MB_b12M_s0"
+    },
+    {
+     "noyau": "ligue-014",
+     "tache": "C_ADAPT_b6M_s0"
+    },
+    {
+     "noyau": "ligue-030",
+     "tache": "C_ADAPT_b12M_s0"
+    },
+    {
+     "noyau": "ligue-010",
+     "tache": "PRINCN_b6M_s0"
+    },
+    {
+     "noyau": "ligue-037",
+     "tache": "PRINCN_b12M_s0"
+    }
+   ],
+   "suite_de": {
+    "noyau": "ligue-039",
+    "tache": "TOURNOI_6_12"
+   },
+   "noyau": "ligue-052"
+  },
+  {
+   "graine": 0,
+   "budget": 0,
+   "budget_x": 0,
+   "prio": 0,
+   "statut": "lancee",
+   "args_eval": [
+    "--croise",
+    "--parties",
+    "64",
+    "--parties_croise",
+    "256"
+   ],
+   "id": "TOURNOI2_NOUVEAUX",
+   "var": "TOURNOI2_NOUVEAUX",
+   "cibles": [
+    {
+     "noyau": "ligue-019",
+     "tache": "C_STAB_b6M_s0"
+    },
+    {
+     "noyau": "ligue-033",
+     "tache": "C_STAB_b12M_s0"
+    },
+    {
+     "noyau": "ligue-004",
+     "tache": "PRINC_b6M_s0"
+    },
+    {
+     "noyau": "ligue-042",
+     "tache": "PRINC_b12M_s0"
+    },
+    {
+     "noyau": "ligue-010",
+     "tache": "PRINCN_b6M_s0"
+    },
+    {
+     "noyau": "ligue-037",
+     "tache": "PRINCN_b12M_s0"
+    }
+   ],
+   "noyau": "ligue-050"
   }
  ],
  "noyaux": {
@@ -1607,7 +1839,39 @@
    "acc": "cpu",
    "dernier": "running",
    "fin": 1796562973.071202
+  },
+  "ligue-049": {
+   "taches": [
+    "TOURNOI2_C_STAB"
+   ],
+   "statut": "pousse",
+   "pousse": 1796573539.1231015,
+   "acc": "cpu"
+  },
+  "ligue-050": {
+   "taches": [
+    "TOURNOI2_NOUVEAUX"
+   ],
+   "statut": "pousse",
+   "pousse": 1796573541.5095017,
+   "acc": "cpu"
+  },
+  "ligue-051": {
+   "taches": [
+    "TOURNOI2_PRINC"
+   ],
+   "statut": "pousse",
+   "pousse": 1796573543.916841,
+   "acc": "cpu"
+  },
+  "ligue-052": {
+   "taches": [
+    "TOURNOI2_PRINCN"
+   ],
+   "statut": "pousse",
+   "pousse": 1796573546.4318297,
+   "acc": "cpu"
   }
  },
- "compteur": 48
+ "compteur": 52
 }
