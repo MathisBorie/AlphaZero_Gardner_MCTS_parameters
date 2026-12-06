@@ -1134,7 +1134,7 @@
    "budget": 0,
    "budget_x": 0,
    "prio": 0,
-   "statut": "lancee",
+   "statut": "faite",
    "args_eval": [
     "--croise",
     "--parties",
@@ -1197,7 +1197,7 @@
    "budget": 0,
    "budget_x": 0,
    "prio": 0,
-   "statut": "lancee",
+   "statut": "faite",
    "args_eval": [
     "--croise",
     "--parties",
@@ -1260,7 +1260,7 @@
    "budget": 0,
    "budget_x": 0,
    "prio": 0,
-   "statut": "lancee",
+   "statut": "faite",
    "args_eval": [
     "--croise",
     "--parties",
@@ -1323,7 +1323,7 @@
    "budget": 0,
    "budget_x": 0,
    "prio": 0,
-   "statut": "lancee",
+   "statut": "faite",
    "args_eval": [
     "--croise",
     "--parties",
@@ -1844,33 +1844,38 @@
    "taches": [
     "TOURNOI2_C_STAB"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796573539.1231015,
-   "acc": "cpu"
+   "acc": "cpu",
+   "fin": 1796573850.0498066
   },
   "ligue-050": {
    "taches": [
     "TOURNOI2_NOUVEAUX"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796573541.5095017,
-   "acc": "cpu"
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796574161.6848342
   },
   "ligue-051": {
    "taches": [
     "TOURNOI2_PRINC"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796573543.916841,
-   "acc": "cpu"
+   "acc": "cpu",
+   "fin": 1796573854.6023664
   },
   "ligue-052": {
    "taches": [
     "TOURNOI2_PRINCN"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796573546.4318297,
-   "acc": "cpu"
+   "acc": "cpu",
+   "fin": 1796573857.9812238
   }
  },
  "compteur": 52

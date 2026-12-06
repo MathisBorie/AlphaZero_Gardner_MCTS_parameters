@@ -600,9 +600,10 @@ def main():
 
     st.append(PageBreak())
     st.append(Paragraph("Tournoi entre versions à 6 M et 12 M", S["h2"]))
-    st.append(Paragraph("A, B, C_MB et C_ADAPT (graine 0), chacun à 6 M et à 12 M, jouent tous contre tous (256 parties "
-                        "par paire). Case : victoires de la ligne contre la colonne ; entre parenthèses, score moyen "
-                        "(victoires + nulles/2) contre les 7 autres.", S["p"]))
+    st.append(Paragraph("A, B, C_MB, C_ADAPT, C_STAB, PRINC et PRINCN (graine 0), chacun à 6 M et à 12 M, jouent tous "
+                        "contre tous (256 parties par paire). Case : % de victoires de la ligne contre la colonne, et "
+                        "« n » le % de nulles ; entre parenthèses, le score moyen (victoires + nulles/2) contre les 13 "
+                        "autres.", S["p"]))
     st.append(figure(F["tournoi"]))
 
     st.append(PageBreak())
