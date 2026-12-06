@@ -740,6 +740,19 @@
   "pgx": 0.1328125,
   "vs_exploiteur": 0.0
  },
+ "PRINCN_b6M_s2": {
+  "id": "PRINCN_b6M_s2",
+  "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-041/PRINCN_b6M_s2",
+  "var": "PRINCN",
+  "graine": 2,
+  "budget": 6000000.0,
+  "minutes": 214.49351045356664,
+  "debit": 571.8669719344815,
+  "aleatoire": 0.90625,
+  "glouton": 0.796875,
+  "pgx": 0.16015625,
+  "vs_exploiteur": 0.015625
+ },
  "PRINC_b12M_s0": {
   "id": "PRINC_b12M_s0",
   "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-042/PRINC_b12M_s0",
@@ -752,5 +765,18 @@
   "glouton": 0.7109375,
   "pgx": 0.4140625,
   "vs_exploiteur": 0.01953125
+ },
+ "CENT_b12M_s0": {
+  "id": "CENT_b12M_s0",
+  "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-043/CENT_b12M_s0",
+  "var": "CENT",
+  "graine": 0,
+  "budget": 12000000.0,
+  "minutes": 193.75155736273334,
+  "debit": 1268.1572810368061,
+  "aleatoire": 0.8203125,
+  "glouton": 0.3125,
+  "pgx": 0.06640625,
+  "vs_exploiteur": 0.0
  }
 }

@@ -481,7 +481,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-041"
   },
   {
@@ -849,12 +849,13 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 3,
-   "statut": "attente",
+   "statut": "lancee",
    "reprise": {
     "noyau": "ligue-008",
     "tache": "HOF2_b6M_s0",
     "depart": 6000000.0
-   }
+   },
+   "noyau": "ligue-047"
   },
   {
    "id": "C_PBT_b12M_s0",
@@ -863,12 +864,13 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 3,
-   "statut": "attente",
+   "statut": "lancee",
    "reprise": {
     "noyau": "ligue-018",
     "tache": "C_PBT_b6M_s0",
     "depart": 6000000.0
-   }
+   },
+   "noyau": "ligue-046"
   },
   {
    "id": "C_EMA_b12M_s0",
@@ -907,7 +909,7 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 3,
-   "statut": "lancee",
+   "statut": "faite",
    "reprise": {
     "noyau": "ligue-007",
     "tache": "CENT_b6M_s0",
@@ -1528,10 +1530,11 @@
    "taches": [
     "PRINCN_b6M_s2"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796524223.0569544,
    "acc": "cpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796540804.3931568
   },
   "ligue-042": {
    "taches": [
@@ -1547,10 +1550,11 @@
    "taches": [
     "CENT_b12M_s0"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796527260.5339198,
    "acc": "cpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796542020.1608796
   },
   "ligue-044": {
    "taches": [
@@ -1569,7 +1573,25 @@
    "pousse": 1796535722.725583,
    "acc": "cpu",
    "dernier": "running"
+  },
+  "ligue-046": {
+   "taches": [
+    "C_PBT_b12M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796540810.0015473,
+   "acc": "cpu",
+   "dernier": "running"
+  },
+  "ligue-047": {
+   "taches": [
+    "HOF2_b12M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796542025.9748948,
+   "acc": "cpu",
+   "dernier": "running"
   }
  },
- "compteur": 45
+ "compteur": 47
 }
