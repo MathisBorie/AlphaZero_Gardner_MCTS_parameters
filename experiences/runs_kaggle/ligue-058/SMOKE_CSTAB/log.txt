@@ -1,0 +1,16 @@
+[C_STAB] parts maximales ['0.375', '0.375', '0.375', '0.375']
+[C_STAB   0.0 min |  0.00 M] agent 0 : aléatoire 50%  glouton 7%
+[C_STAB   0.0 min |  0.00 M] agent 1 : aléatoire 47%  glouton 9%
+[C_STAB   0.0 min |  0.00 M] agent 2 : aléatoire 47%  glouton 9%
+[C_STAB   0.0 min |  0.00 M] agent 3 : aléatoire 51%  glouton 10%
+[C_STAB] compilation + 1re itération : 419.8 s
+[C_STAB] point de contrôle 0.1 M (114,688 coups, 7.1 min), représentant 2
+[C_STAB   7.4 min |  0.21 M] agent 0 : aléatoire 55%  glouton 15%
+[C_STAB   7.4 min |  0.21 M] agent 1 : aléatoire 62%  glouton 12%
+[C_STAB   7.4 min |  0.21 M] agent 2 : aléatoire 60%  glouton 12%
+[C_STAB   7.4 min |  0.21 M] agent 3 : aléatoire 64%  glouton 13%
+[C_STAB] fini en 7.4 min, représentant : agent 2
+modèle Pgx chargé
+2 agents
+SMOKE_CSTAB {'aleatoire': '65%', 'glouton': '13%', 'pgx': '17%'}
+pt_0.1M {'aleatoire': '55%', 'glouton': '13%', 'pgx': '17%'}

@@ -1,0 +1,10 @@
+[C_STAB] reprise exacte à 114,688 coups depuis /kaggle/working/SMOKE_CSTAB/pt_0.1M/etat.pkl
+[C_STAB] parts maximales ['0.375', '0.375', '0.375', '0.375']
+[C_STAB   6.7 min |  0.31 M] agent 0 : aléatoire 66%  glouton 11%
+[C_STAB   6.7 min |  0.31 M] agent 1 : aléatoire 68%  glouton 18%
+[C_STAB   6.7 min |  0.31 M] agent 2 : aléatoire 64%  glouton 16%
+[C_STAB   6.7 min |  0.31 M] agent 3 : aléatoire 58%  glouton 10%
+[C_STAB] fini en 6.7 min, représentant : agent 3
+modèle Pgx chargé
+1 agents
+SMOKE_CSTAB_rep {'aleatoire': '61%', 'glouton': '14%', 'pgx': '18%'}

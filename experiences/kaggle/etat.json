@@ -1424,7 +1424,7 @@
    "graine": 0,
    "budget_x": 0,
    "prio": -1,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "gpu",
    "id": "SMOKE_PRINC",
    "var": "PRINC",
@@ -1438,7 +1438,7 @@
    "graine": 0,
    "budget_x": 0,
    "prio": -1,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "gpu",
    "id": "SMOKE_PRINC_rep",
    "var": "PRINC",
@@ -1453,7 +1453,7 @@
    "graine": 0,
    "budget_x": 0,
    "prio": -1,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "gpu",
    "id": "SMOKE_CSTAB",
    "var": "C_STAB",
@@ -1467,7 +1467,7 @@
    "graine": 0,
    "budget_x": 0,
    "prio": -1,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "gpu",
    "id": "SMOKE_CSTAB_rep",
    "var": "C_STAB",
@@ -1477,6 +1477,486 @@
     "point": 100000.0
    },
    "noyau": "ligue-058"
+  },
+  {
+   "id": "A_b8M_s0_gpu",
+   "var": "A",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "B_b8M_s0_gpu",
+   "var": "B",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "C_b8M_s0_gpu",
+   "var": "C",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "C_STAB_b8M_s0_gpu",
+   "var": "C_STAB",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "PRINC_b8M_s0_gpu",
+   "var": "PRINC",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "PRINCN_b8M_s0_gpu",
+   "var": "PRINCN",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "A_b8M_s1_gpu",
+   "var": "A",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 11,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "B_b8M_s1_gpu",
+   "var": "B",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 11,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "C_b8M_s1_gpu",
+   "var": "C",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 11,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "C_STAB_b8M_s1_gpu",
+   "var": "C_STAB",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 11,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "PRINC_b8M_s1_gpu",
+   "var": "PRINC",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 11,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "PRINCN_b8M_s1_gpu",
+   "var": "PRINCN",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 11,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "A_b8M_s2_gpu",
+   "var": "A",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 12,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "B_b8M_s2_gpu",
+   "var": "B",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 12,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "C_b8M_s2_gpu",
+   "var": "C",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 12,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "C_STAB_b8M_s2_gpu",
+   "var": "C_STAB",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 12,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "PRINC_b8M_s2_gpu",
+   "var": "PRINC",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 12,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "PRINCN_b8M_s2_gpu",
+   "var": "PRINCN",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 12,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "A_b8M_s3_gpu",
+   "var": "A",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 13,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "B_b8M_s3_gpu",
+   "var": "B",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 13,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "C_b8M_s3_gpu",
+   "var": "C",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 13,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "C_STAB_b8M_s3_gpu",
+   "var": "C_STAB",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 13,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "PRINC_b8M_s3_gpu",
+   "var": "PRINC",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 13,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "PRINCN_b8M_s3_gpu",
+   "var": "PRINCN",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 13,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "A_b8M_s4_gpu",
+   "var": "A",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "B_b8M_s4_gpu",
+   "var": "B",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "C_b8M_s4_gpu",
+   "var": "C",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "C_STAB_b8M_s4_gpu",
+   "var": "C_STAB",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "PRINC_b8M_s4_gpu",
+   "var": "PRINC",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "PRINCN_b8M_s4_gpu",
+   "var": "PRINCN",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "attente",
+   "acc": "gpu"
   }
  ],
  "noyaux": {
@@ -2046,9 +2526,11 @@
     "SMOKE_PRINC",
     "SMOKE_PRINC_rep"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796593499.4804232,
-   "acc": "gpu"
+   "acc": "gpu",
+   "dernier": "running",
+   "fin": 1796595039.230163
   }
  },
  "compteur": 58

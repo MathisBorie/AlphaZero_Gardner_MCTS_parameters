@@ -1,0 +1,10 @@
+[PRINC] reprise exacte à 114,688 coups depuis /kaggle/working/SMOKE_PRINC/pt_0.1M/etat.pkl
+[PRINC] parts maximales ['0.750', '0.062', '0.062', '0.062']
+[PRINC   1.5 min |  0.31 M] agent 0 : aléatoire 80%  glouton 21%
+[PRINC   1.5 min |  0.31 M] agent 1 : aléatoire 60%  glouton 16%
+[PRINC   1.5 min |  0.31 M] agent 2 : aléatoire 59%  glouton 11%
+[PRINC   1.5 min |  0.31 M] agent 3 : aléatoire 55%  glouton 17%
+[PRINC] fini en 1.5 min, représentant : agent 0
+modèle Pgx chargé
+1 agents
+SMOKE_PRINC_rep {'aleatoire': '77%', 'glouton': '16%', 'pgx': '21%'}

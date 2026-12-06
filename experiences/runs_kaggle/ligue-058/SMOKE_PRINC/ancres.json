@@ -1,0 +1,45 @@
+{
+ "ancres": {
+  "SMOKE_PRINC": {
+   "aleatoire": {
+    "defaites": 0.05078125,
+    "nulles": 0.5625,
+    "score": 0.66796875,
+    "victoires": 0.38671875
+   },
+   "glouton": {
+    "defaites": 0.734375,
+    "nulles": 0.23828125,
+    "score": 0.146484375,
+    "victoires": 0.02734375
+   },
+   "pgx": {
+    "defaites": 0.65625,
+    "nulles": 0.3359375,
+    "score": 0.17578125,
+    "victoires": 0.0078125
+   }
+  },
+  "pt_0.1M": {
+   "aleatoire": {
+    "defaites": 0.0703125,
+    "nulles": 0.6484375,
+    "score": 0.60546875,
+    "victoires": 0.28125
+   },
+   "glouton": {
+    "defaites": 0.80078125,
+    "nulles": 0.17578125,
+    "score": 0.111328125,
+    "victoires": 0.0234375
+   },
+   "pgx": {
+    "defaites": 0.66796875,
+    "nulles": 0.33203125,
+    "score": 0.166015625,
+    "victoires": 0.0
+   }
+  }
+ },
+ "croise": {}
+}

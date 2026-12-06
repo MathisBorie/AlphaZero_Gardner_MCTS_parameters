@@ -1,0 +1,45 @@
+{
+ "ancres": {
+  "SMOKE_CSTAB": {
+   "aleatoire": {
+    "defaites": 0.07421875,
+    "nulles": 0.5546875,
+    "score": 0.6484375,
+    "victoires": 0.37109375
+   },
+   "glouton": {
+    "defaites": 0.75,
+    "nulles": 0.23046875,
+    "score": 0.134765625,
+    "victoires": 0.01953125
+   },
+   "pgx": {
+    "defaites": 0.65625,
+    "nulles": 0.33984375,
+    "score": 0.173828125,
+    "victoires": 0.00390625
+   }
+  },
+  "pt_0.1M": {
+   "aleatoire": {
+    "defaites": 0.140625,
+    "nulles": 0.609375,
+    "score": 0.5546875,
+    "victoires": 0.25
+   },
+   "glouton": {
+    "defaites": 0.75,
+    "nulles": 0.234375,
+    "score": 0.1328125,
+    "victoires": 0.015625
+   },
+   "pgx": {
+    "defaites": 0.65625,
+    "nulles": 0.34375,
+    "score": 0.171875,
+    "victoires": 0.0
+   }
+  }
+ },
+ "croise": {}
+}
