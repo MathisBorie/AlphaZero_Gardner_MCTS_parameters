@@ -48,8 +48,10 @@ def ecrire(e):
 
 
 def estimer(t):
-    if t.get("cibles"):                                   # réévaluation seule (ancres) d'agents déjà entraînés
-        return 10 * len(t["cibles"]) / (FACTEUR_GPU if t.get("acc") == "gpu" else 1)
+    if t.get("cibles"):                                   # réévaluation (ancres) et éventuel tournoi croisé
+        n = len(t["cibles"])
+        m = 10 * n + (3.5 * n * (n - 1) / 2 if "--croise" in t.get("args_eval", []) else 0)
+        return m / (FACTEUR_GPU if t.get("acc") == "gpu" else 1)
     entr = t["budget"] - (t.get("reprise") or {}).get("depart", 0)      # une reprise ne refait que la fin
     m = MIN_6M.get(t["var"], 100) * entr / 6e6 + MIN_X_2M * t["budget_x"] / 2e6 + MIN_ANCRES
     return m / FACTEUR_GPU if t.get("acc") == "gpu" else m
@@ -145,7 +147,11 @@ for t in TACHES:
                     if s.exists():
                         shutil.copy(s, dd / nom)
                 runs.append(str(dd))
-        rc = lancer(["eval", "--runs"] + runs + ["--out", str(d / "ancres.json")], d / "log.txt") if runs else 1
+        if t.get("suite_de"):                               # résultats d'un tournoi précédent : paires déjà jouées sautées
+            prec = sorted(glob.glob(f"/kaggle/input/**/{t['suite_de']['tache']}/ancres.json", recursive=True))
+            if prec:
+                shutil.copy(prec[0], d / "ancres.json")
+        rc = lancer(["eval", "--runs"] + runs + ["--out", str(d / "ancres.json")] + t.get("args_eval", []), d / "log.txt") if runs else 1
         bilan.append(dict(id=t["id"], statut="finie" if rc == 0 else f"erreur_eval_{rc}", minutes=(time.time() - t1) / 60, gpu=GPU))
         json.dump(bilan, open(W / "bilan.json", "w"), indent=1)
         emettre(t["id"], d)
@@ -186,7 +192,8 @@ def pousser(e, taches, acc="cpu"):
         id=f"{UTILISATEUR}/{slug}", title=slug, code_file=f"{slug}.py", language="python", kernel_type="script",
         is_private=True, enable_gpu=acc == "gpu", enable_tpu=False, enable_internet=True, dataset_sources=[DATASET],
         kernel_sources=sorted({f"{UTILISATEUR}/{t['reprise']['noyau']}" for t in taches if t.get("reprise")}
-                              | {f"{UTILISATEUR}/{c['noyau']}" for t in taches for c in t.get("cibles", [])}),
+                              | {f"{UTILISATEUR}/{c['noyau']}" for t in taches for c in t.get("cibles", [])}
+                              | {f"{UTILISATEUR}/{t['suite_de']['noyau']}" for t in taches if t.get("suite_de")}),
         competition_sources=[])))
     r = subprocess.run(["kaggle", "kernels", "push", "-p", str(d)] + (["--accelerator", "NvidiaTeslaT4"] if acc == "gpu" else []),
                        capture_output=True, text=True)

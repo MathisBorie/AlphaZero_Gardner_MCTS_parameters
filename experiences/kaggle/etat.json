@@ -1063,6 +1063,83 @@
    "budget_x": 2000000.0,
    "prio": 1,
    "statut": "attente"
+  },
+  {
+   "id": "TOURNOI_6_12",
+   "var": "TOURNOI",
+   "graine": 0,
+   "budget": 0,
+   "budget_x": 0,
+   "prio": 0,
+   "statut": "attente",
+   "cibles": [
+    {
+     "noyau": "ligue-002",
+     "tache": "A_b6M_s0"
+    },
+    {
+     "noyau": "ligue-029",
+     "tache": "A_b12M_s0"
+    },
+    {
+     "noyau": "ligue-002",
+     "tache": "B_b6M_s0"
+    },
+    {
+     "noyau": "ligue-029",
+     "tache": "B_b12M_s0"
+    },
+    {
+     "noyau": "ligue-016",
+     "tache": "C_MB_b6M_s0"
+    },
+    {
+     "noyau": "ligue-032",
+     "tache": "C_MB_b12M_s0"
+    },
+    {
+     "noyau": "ligue-014",
+     "tache": "C_ADAPT_b6M_s0"
+    },
+    {
+     "noyau": "ligue-030",
+     "tache": "C_ADAPT_b12M_s0"
+    }
+   ],
+   "args_eval": [
+    "--croise",
+    "--parties",
+    "64",
+    "--parties_croise",
+    "256"
+   ]
+  },
+  {
+   "id": "B_b3M_s0",
+   "var": "B",
+   "graine": 0,
+   "budget": 3000000.0,
+   "budget_x": 0,
+   "prio": 1,
+   "statut": "attente"
+  },
+  {
+   "id": "C_MB_b3M_s0",
+   "var": "C_MB",
+   "graine": 0,
+   "budget": 3000000.0,
+   "budget_x": 0,
+   "prio": 1,
+   "statut": "attente"
+  },
+  {
+   "id": "C_ADAPT_b3M_s0",
+   "var": "C_ADAPT",
+   "graine": 0,
+   "budget": 3000000.0,
+   "budget_x": 0,
+   "prio": 1,
+   "statut": "attente"
   }
  ],
  "noyaux": {
