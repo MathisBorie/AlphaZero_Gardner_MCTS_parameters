@@ -1,0 +1,25 @@
+{
+ "ancres": {
+  "C_STAB_b12M_s0": {
+   "aleatoire": {
+    "defaites": 0.01171875,
+    "nulles": 0.26171875,
+    "score": 0.857421875,
+    "victoires": 0.7265625
+   },
+   "glouton": {
+    "defaites": 0.02734375,
+    "nulles": 0.19921875,
+    "score": 0.873046875,
+    "victoires": 0.7734375
+   },
+   "pgx": {
+    "defaites": 0.27734375,
+    "nulles": 0.35546875,
+    "score": 0.544921875,
+    "victoires": 0.3671875
+   }
+  }
+ },
+ "croise": {}
+}
