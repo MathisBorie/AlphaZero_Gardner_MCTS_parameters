@@ -1,0 +1,5 @@
+modèle Pgx chargé
+3 agents
+A_b6M_s0 {'aleatoire': '84%', 'glouton': '83%', 'pgx': '42%'}
+A_b6M_s1 {'aleatoire': '88%', 'glouton': '79%', 'pgx': '39%'}
+A_b6M_s1_gpu {'aleatoire': '87%', 'glouton': '83%', 'pgx': '55%'}

@@ -1,0 +1,25 @@
+{
+ "ancres": {
+  "A_b6M_s0_gpu": {
+   "aleatoire": {
+    "defaites": 0.0,
+    "nulles": 0.2734375,
+    "score": 0.86328125,
+    "victoires": 0.7265625
+   },
+   "glouton": {
+    "defaites": 0.0390625,
+    "nulles": 0.25390625,
+    "score": 0.833984375,
+    "victoires": 0.70703125
+   },
+   "pgx": {
+    "defaites": 0.49609375,
+    "nulles": 0.359375,
+    "score": 0.32421875,
+    "victoires": 0.14453125
+   }
+  }
+ },
+ "croise": {}
+}
