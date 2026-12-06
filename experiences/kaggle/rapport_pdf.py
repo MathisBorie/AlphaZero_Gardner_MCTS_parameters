@@ -295,29 +295,32 @@ def fig_halteres(ag6, ag12, rows):
     return sauver(fig, "prolongation_halteres")
 
 
-def fig_courbes_12(c):
-    runs = sorted({r["run"] for r in c if r["budget_M"] == 12})
-    cols = {"A": BLEU, "B": VIOLET, "C_MB": JAUNE, "C_ADAPT": MAGENTA, "C_STAB": AQUA, "C": ROUGE, "HOF": VERT,
-            "PRINCN": ORANGE, "PFSP": TEXTE2}
-    fig, axs = plt.subplots(1, 2, figsize=(7.4, 2.9))
-    for ax, mes in zip(axs, ("glouton", "entropie")):
-        for run in runs:
-            v = run.split(" · ")[0]
-            pts = sorted((r["coups_M"], r["valeur"]) for r in c if r["run"] == run and r["mesure"] == mes)
-            k = 1 if mes == "glouton" else 1
-            ys = [p[1] * (100 if mes == "glouton" else 1) for p in pts]
-            ax.plot([p[0] for p in pts], ys, lw=1.7, color=cols.get(v, GRIS), label=v)
-            ax.annotate(v, (pts[-1][0], ys[-1]), xytext=(3, 0), textcoords="offset points", fontsize=7, va="center", color=TEXTE)
-        ax.axvline(6, ls=":", color=GRIS, lw=1)
-        ax.set_xlim(0, 13.8)
-        ax.set_xticks([0, 3, 6, 9, 12])
-        ax.set_xlabel("M coups")
-    axs[0].set_ylim(0, 100)
-    axs[0].set_title("Victoires contre le glouton (%), représentant", loc="left")
-    axs[1].set_title("Entropie de la politique", loc="left")
-    fig.suptitle("Runs prolongés : courbes de 0 à 12 M (graine 0) ; pointillés : reprise à 6 M", x=0.01, ha="left",
-                 fontsize=8.5, color=TEXTE)
-    fig.tight_layout(rect=(0, 0, 1, 0.94))
+def fig_courbes_12(c, ag12):
+    rows = [r for r in c if r["budget_M"] == 12 and r["mesure"] == "glouton"]
+    par = collections.defaultdict(list)
+    for r in rows:
+        par[r["variante"]].append((r["coups_M"], r["valeur"]))
+    ref = sorted(par.get("A", []))
+    vs = [v for v in ordre_vars(ag12, "pgx") if v in par]
+    nc = 4
+    nl = int(np.ceil(len(vs) / nc))
+    fig, axs = plt.subplots(nl, nc, figsize=(7.4, 1.6 * nl + 0.4), sharex=True, sharey=True, squeeze=False)
+    for ax, v in zip(axs.flat, vs):
+        pts = sorted(par[v])
+        if v != "A":
+            ax.plot([k for k, _ in ref], [y * 100 for _, y in ref], ls="--", lw=1, color=GRIS)
+        ax.plot([k for k, _ in pts], [y * 100 for _, y in pts], lw=1.8, color=COUL_GROUPE[groupe(v)])
+        ax.axvline(6, ls=":", color=GRIS, lw=0.8)
+        ax.set_title(v, fontsize=8, loc="left", pad=2)
+        ax.set_ylim(0, 100)
+        ax.set_xticks([0, 6, 12])
+        ax.set_yticks([0, 50, 100])
+    for ax in list(axs.flat)[len(vs):]:
+        ax.axis("off")
+    fig.suptitle("Runs prolongés à 12 M (graine 0) : victoires contre le glouton (%) ; pointillés : A ; trait vertical : 6 M",
+                 x=0.01, ha="left", fontsize=8.5, color=TEXTE)
+    fig.supxlabel("M coups", fontsize=8, color=TEXTE2)
+    fig.tight_layout(rect=(0, 0, 1, 0.96))
     return sauver(fig, "courbes_12M")
 
 
@@ -460,9 +463,16 @@ def main():
         courbes=fig_courbes_variantes(c, ag6),
         entropie=fig_entropie(c),
         membres=fig_membres(m, 6, "membres_6M", "Victoires contre le glouton de chaque membre (%), trait épais : représentant"),
-        courbes12=fig_courbes_12(c),
+        courbes12=fig_courbes_12(c, ag12),
         membres12=fig_membres(m, 12, "membres_12M", "Populations à 12 M : chaque membre de 0 à 12 M (%)"),
     )
+    import runpy
+    ici = os.getcwd(); os.chdir(ICI)
+    try:
+        runpy.run_path(os.path.join(ICI, "tournoi_fig.py"), run_name="tournoi")
+    finally:
+        os.chdir(ici)
+    F["tournoi"] = os.path.join(FIG, "tournoi_6_12.png")
     for f in glob.glob(os.path.join(FIG, "*.png")):                     # figures retirées du rapport
         if f not in F.values():
             os.remove(f)
@@ -524,6 +534,13 @@ def main():
                           lignes, S, [2.3 * cm, 2.8 * cm, 2.2 * cm, 2.2 * cm, 2.2 * cm, 3.0 * cm, 2.5 * cm], num_cols=range(2, 7)))
     st.append(Paragraph("« Contre son exploiteur » : victoires de l'agent contre un PPO neuf entraîné 2 M coups pour le "
                         "battre. « Tient » : coups dont l'exploiteur a besoin pour atteindre 50 %.", S["note"]))
+
+    st.append(PageBreak())
+    st.append(Paragraph("Tournoi entre versions à 6 M et 12 M", S["h2"]))
+    st.append(Paragraph("A, B, C_MB et C_ADAPT (graine 0), chacun à 6 M et à 12 M, jouent tous contre tous (256 parties "
+                        "par paire). Case : victoires de la ligne contre la colonne ; entre parenthèses, score moyen "
+                        "(victoires + nulles/2) contre les 7 autres.", S["p"]))
+    st.append(figure(F["tournoi"]))
 
     st.append(PageBreak())
     st.append(Paragraph("4. Courbes", S["h1"]))
