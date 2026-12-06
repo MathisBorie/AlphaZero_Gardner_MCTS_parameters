@@ -774,7 +774,7 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "lancee",
+   "statut": "faite",
    "reprise": {
     "noyau": "ligue-007",
     "tache": "C_b6M_s0",
@@ -1017,7 +1017,8 @@
    "budget": 1500000.0,
    "budget_x": 2000000.0,
    "prio": 1,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-039"
   },
   {
    "id": "A_b1.5M_s1",
@@ -1026,7 +1027,8 @@
    "budget": 1500000.0,
    "budget_x": 2000000.0,
    "prio": 1,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-039"
   },
   {
    "id": "A_b1.5M_s2",
@@ -1071,7 +1073,7 @@
    "budget": 0,
    "budget_x": 0,
    "prio": 0,
-   "statut": "attente",
+   "statut": "lancee",
    "cibles": [
     {
      "noyau": "ligue-002",
@@ -1112,7 +1114,8 @@
     "64",
     "--parties_croise",
     "256"
-   ]
+   ],
+   "noyau": "ligue-039"
   }
  ],
  "noyaux": {
@@ -1439,10 +1442,11 @@
    "taches": [
     "C_b12M_s0"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796505066.132063,
    "acc": "cpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796520349.212633
   },
   "ligue-035": {
    "taches": [
@@ -1482,7 +1486,18 @@
    "acc": "gpu",
    "dernier": "running",
    "fin": 1796516110.1234381
+  },
+  "ligue-039": {
+   "taches": [
+    "TOURNOI_6_12",
+    "A_b1.5M_s0",
+    "A_b1.5M_s1"
+   ],
+   "statut": "pousse",
+   "pousse": 1796520354.9326267,
+   "acc": "cpu",
+   "dernier": "running"
   }
  },
- "compteur": 38
+ "compteur": 39
 }
