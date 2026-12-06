@@ -303,7 +303,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 0,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-053"
   },
   {
    "id": "LIGUE_b6M_s2",
@@ -312,7 +313,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 0,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-054"
   },
   {
    "id": "MIX_b6M_s1",
@@ -1368,7 +1370,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 0,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-055"
   },
   {
    "id": "PRINC2_b6M_s1",
@@ -1377,7 +1380,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 0,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-056"
   },
   {
    "id": "PRINCMIX_b6M_s0",
@@ -1386,7 +1390,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 0,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-057"
   },
   {
    "id": "PRINCMIX_b6M_s1",
@@ -1930,7 +1935,47 @@
    "pousse": 1796573546.4318297,
    "acc": "cpu",
    "fin": 1796573857.9812238
+  },
+  "ligue-053": {
+   "taches": [
+    "LIGUE_b6M_s1"
+   ],
+   "statut": "pousse",
+   "pousse": 1796592979.7501082,
+   "acc": "cpu"
+  },
+  "ligue-054": {
+   "taches": [
+    "LIGUE_b6M_s2"
+   ],
+   "statut": "pousse",
+   "pousse": 1796592982.190516,
+   "acc": "cpu"
+  },
+  "ligue-055": {
+   "taches": [
+    "PRINC2_b6M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796592984.7738385,
+   "acc": "cpu"
+  },
+  "ligue-056": {
+   "taches": [
+    "PRINC2_b6M_s1"
+   ],
+   "statut": "pousse",
+   "pousse": 1796592987.2647738,
+   "acc": "cpu"
+  },
+  "ligue-057": {
+   "taches": [
+    "PRINCMIX_b6M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796592989.8016412,
+   "acc": "cpu"
   }
  },
- "compteur": 52
+ "compteur": 57
 }
