@@ -420,34 +420,90 @@ def figure(f, largeur=17.2):
 
 
 EXPLIC = {
-    "A": "Référence : un seul apprenant joue contre lui-même (self-play).",
-    "B": "Self-play, plus 25 % des parties contre 16 anciennes versions figées de soi (instantanés), tirées au hasard.",
-    "B50": "Comme B, mais 50 % des parties contre les instantanés.",
-    "BPFSP": "Comme B, mais les instantanés sont tirés en priorité parmi ceux qui nous battent (PFSP).",
-    "AZ": "Self-play, plus 2 blocs de parties sur 16 contre le modèle AlphaZero de Pgx.",
-    "BAZ": "B, plus 2 blocs contre le modèle AlphaZero de Pgx.",
-    "PRINC": "Un agent principal et 3 aides qui s'entraînent à l'exploiter (recopiés du principal tous les 1 M coups), plus un pool d'anciennes versions.",
-    "PRINCN": "Comme PRINC, mais les aides repartent de zéro (poids aléatoires) tous les 1,5 M coups.",
-    "LIGUE": "Deux principaux qui jouent entre eux, en self-play et contre le pool, chacun avec un aide-exploiteur.",
-    "C": "Population naïve : 4 apprenants qui ne jouent qu'entre eux (jamais contre eux-mêmes).",
-    "CENT": "Comme C, avec un bonus d'entropie doublé.",
-    "HOF": "Population de 4 + « hall of fame » commun d'anciennes versions (1 bloc sur 4 contre ce pool).",
-    "HOF2": "Comme HOF avec 2 apprenants.",
-    "PFSP": "Population de 4 ; chaque membre joue aussi contre le pool, tiré en PFSP.",
-    "STYLES": "Hall of fame, avec des entropies différentes par membre (pour diversifier les styles).",
-    "MIX": "Population de 4 qui mélange self-play, parties entre membres et pool PFSP.",
-    "MIX2": "Comme MIX avec 2 apprenants.",
-    "SCHED": "Population de 4 qui passe progressivement du self-play (75 %) au tournoi entre membres.",
-    "C_MB": "Essai de stabilisation de C : mini-lots de 512, pour que chaque membre fasse autant de mises à jour que A.",
-    "C_PBT": "Essai de stabilisation de C : tous les 1 M coups, le membre le plus faible copie le meilleur (PBT).",
-    "C_ADAPT": "Essai de stabilisation de C : les membres qui perdent le plus reçoivent plus de self-play.",
-    "C_MOY": "Essai de stabilisation de C : moyenne douce des poids entre membres.",
-    "C_EMA": "Essai de stabilisation de C : chaque membre est rappelé vers sa propre moyenne glissante.",
-    "C_STAB": "Essai de stabilisation de C : combinaison de MB, PBT, ADAPT et de la moyenne douce.",
-    "C_STAB_SM": "Essai de stabilisation de C : C_STAB sans la moyenne douce des poids.",
-    "HOF_STAB": "Essai de stabilisation de HOF : mini-lots de 512, PBT et moyenne douce.",
+    "A": "Référence. Un seul réseau qui joue toutes ses parties contre lui-même (self-play).",
+    "B": "Comme A, mais 4 blocs sur 16 (25 % des parties) se jouent contre un instantané tiré au hasard dans le pool. "
+         "Un instantané est pris tous les 250 000 coups ; on garde les 16 derniers. But : ne pas oublier comment battre "
+         "ses anciennes façons de jouer.",
+    "B50": "Comme B, mais la moitié des parties (8 blocs sur 16) contre les instantanés.",
+    "BPFSP": "Comme B, mais l'instantané est tiré en PFSP : plus souvent ceux contre qui on gagne mal.",
+    "AZ": "Comme A, mais 2 blocs sur 16 contre le modèle AlphaZero de Pgx. Attention : c'est aussi un adversaire "
+          "d'évaluation, donc le score contre Pgx est flatté.",
+    "BAZ": "B, plus 2 blocs sur 16 contre le modèle AlphaZero de Pgx (même remarque que AZ).",
+    "PRINC": "Un principal (l'agent qu'on garde) et 3 aides. Les aides ne jouent que contre le principal, pour trouver "
+             "ses failles ; tous les 1 M coups elles repartent d'une copie du principal. Le principal joue contre ses "
+             "aides (6 blocs), contre ses instantanés tirés en PFSP (2 blocs) et en self-play (8 blocs).",
+    "PRINCN": "Comme PRINC, mais les aides repartent d'un réseau neuf (poids au hasard) tous les 1,5 M coups : elles "
+              "cherchent les failles du principal avec un style à chaque fois différent.",
+    "LIGUE": "Deux principaux qui jouent entre eux, en self-play et contre leurs instantanés (PFSP). Chacun a une aide "
+             "qui cherche ses failles.",
+    "C": "Population naïve : 4 apprenants qui ne jouent qu'entre eux, jamais contre eux-mêmes. À chaque itération les "
+         "adversaires sont redistribués au hasard.",
+    "CENT": "Comme C, avec un bonus d'entropie doublé (0,02 au lieu de 0,01) : les membres sont poussés à varier leurs coups.",
+    "HOF": "Population de 4 avec un pool commun d'instantanés de tous les membres (« hall of fame », un instantané par "
+           "membre tous les 1 M coups). 3 parties sur 4 entre membres, 1 sur 4 contre le pool.",
+    "HOF2": "Comme HOF, avec 2 apprenants au lieu de 4.",
+    "PFSP": "Population de 4 : la moitié des parties entre membres, l'autre moitié contre le pool d'instantanés, tirés en PFSP.",
+    "STYLES": "Comme HOF, mais chaque membre a son propre bonus d'entropie (0,005, 0,01, 0,02, 0,04), pour obtenir des "
+              "styles de jeu différents.",
+    "MIX": "Population de 4 ; pour chaque membre : moitié self-play, un quart contre les autres membres, un quart contre "
+           "le pool (PFSP).",
+    "MIX2": "Comme MIX, avec 2 apprenants.",
+    "SCHED": "Population de 4 dont la part de self-play baisse au fil de l'entraînement (de 75 % à 25 %) ; le reste se joue "
+             "entre membres et contre le pool.",
+    "C_MB": "C avec des mini-lots 4 fois plus petits (512 au lieu de 2048) : chaque membre a 4 fois moins de parties "
+            "que A, mais fait autant de mises à jour de ses poids.",
+    "C_PBT": "C + PBT : tous les 1 M coups, si le dernier du tournoi interne est nettement derrière le premier "
+             "(10 points de score), il est remplacé par une copie du premier.",
+    "C_ADAPT": "C, mais seulement la moitié des parties entre membres. L'autre moitié est du self-play, donné en priorité "
+               "aux membres qui perdent le plus contre les autres.",
+    "C_MOY": "C + moyenne douce des poids : à chaque itération, chaque membre se rapproche de 5 % de la moyenne des poids "
+             "des 4 membres.",
+    "C_EMA": "C, avec chaque membre rappelé de 5 % à chaque itération vers sa propre moyenne glissante (une version "
+             "lissée de ses poids passés), pour amortir les à-coups.",
+    "C_STAB": "Tout combiné : mini-lots de 512 (C_MB), PBT (C_PBT), self-play pour les perdants (C_ADAPT) et moyenne "
+              "douce des poids (C_MOY).",
+    "C_STAB_SM": "C_STAB sans la moyenne douce des poids.",
+    "HOF_STAB": "Même idée appliquée à HOF : mini-lots de 512, PBT et moyenne douce des poids.",
 }
 
+
+LEXIQUE = [
+    ("Coup (demi-coup)", "Un coup joué par un joueur. Le budget d'une version (6 M ou 12 M) compte les coups joués par "
+     "tous ses apprenants réunis."),
+    ("PPO", "L'algorithme d'apprentissage. Le réseau joue des parties, puis augmente la probabilité des coups qui ont "
+     "mené à la victoire et baisse celle des coups qui ont mené à la défaite."),
+    ("Apprenant", "Un réseau qui s'entraîne : ses poids changent au fil des parties. Une version peut en avoir 1, 2 ou 4."),
+    ("Self-play", "L'apprenant joue contre lui-même : les deux camps sont joués par le même réseau."),
+    ("Itération, bloc", "À chaque itération on joue 512 parties, réparties en 16 blocs de 32. Chaque bloc oppose deux "
+     "joueurs. Une version se définit surtout par « qui joue contre qui » dans ces 16 blocs."),
+    ("Instantané", "Une copie figée d'un apprenant (elle n'apprend plus), prise à intervalles réguliers. Elle sert "
+     "d'adversaire « du passé », pour que l'apprenant n'oublie pas comment battre ses anciennes stratégies."),
+    ("Pool, hall of fame", "La réserve des 16 derniers instantanés. « Hall of fame » : un pool commun à tous les membres "
+     "d'une population."),
+    ("PFSP", "Façon de choisir l'adversaire dans le pool : on tire plus souvent ceux contre qui on a un mauvais score "
+     "(poids (1 − score)²), pour travailler ses points faibles."),
+    ("Population", "Plusieurs apprenants (2 ou 4) qui jouent entre eux. Ils se partagent le budget : avec 4 membres, "
+     "chacun ne joue qu'environ un quart des coups."),
+    ("Principal, aide", "Le principal est l'agent qu'on veut rendre fort. Les aides sont des apprenants dont le seul rôle "
+     "est de chercher ses failles : ils ne jouent que contre lui, et le principal apprend à les corriger."),
+    ("Représentant", "L'agent qu'on évalue pour une version : le principal s'il y en a un, sinon le gagnant d'un tournoi "
+     "entre les membres."),
+    ("Entropie", "Mesure de la variété des coups joués : haute, l'agent hésite entre plusieurs coups ; basse, il joue "
+     "presque toujours le même. Un bonus d'entropie récompense l'agent pour rester varié."),
+    ("Mini-lot", "PPO corrige les poids par petits paquets d'exemples. Des paquets plus petits donnent plus de "
+     "corrections à partir des mêmes parties."),
+    ("PBT", "Population-based training : le membre le plus faible est remplacé par une copie du meilleur."),
+    ("Moyenne glissante", "Une version lissée des poids d'un réseau au cours du temps, qui évolue lentement."),
+    ("Aléatoire, glouton", "Deux adversaires fixes très simples. L'aléatoire joue n'importe quel coup légal ; le glouton "
+     "joue le coup qui lui fait gagner le plus de matériel (ou qui mate), sans voir plus loin."),
+    ("Pgx (AlphaZero)", "Un réseau AlphaZero déjà entraîné, fourni avec la bibliothèque Pgx. C'est l'adversaire fixe le "
+     "plus fort, donc la mesure principale."),
+    ("Exploiteur", "Un PPO neuf qu'on entraîne 2 M coups uniquement contre l'agent figé, pour trouver ses failles. "
+     "« Contre son exploiteur » : % de victoires de l'agent contre lui à la fin. « Tient » : coups dont l'exploiteur a "
+     "besoin pour atteindre 50 % de score. Plus c'est haut, plus l'agent est robuste."),
+    ("Graine", "Le point de départ du hasard (poids initiaux, tirages). Relancer une version avec une autre graine montre "
+     "si un résultat est solide ou dû à la chance ; « ± » donne l'écart entre graines."),
+]
 
 def main():
     os.makedirs(DEST, exist_ok=True)
@@ -484,15 +540,22 @@ def main():
 
     st.append(Paragraph("1. Le cadre", S["h1"]))
     st.append(Paragraph(
-        "Un réseau acteur-critique (convolutions 32 canaux, 2 blocs résiduels) est entraîné au PPO sur les échecs de "
-        "Gardner (5×5, Pgx). Toutes les versions ont le même budget : 6 M demi-coups, comptés pour tous les joueurs "
-        "(certaines sont prolongées jusqu'à 12 M). Quand une version a plusieurs apprenants, ils se partagent ce budget. "
-        "On mesure un <i>représentant</i> : le principal, sinon le vainqueur d'un tournoi interne.", S["p"]))
+        "On cherche la meilleure façon d'organiser l'entraînement d'une IA aux échecs de Gardner (échiquier 5×5, "
+        "bibliothèque Pgx) : contre qui doit-elle jouer pendant qu'elle apprend ? Elle-même, ses anciennes versions, "
+        "d'autres IA qui apprennent en même temps, des adversaires chargés de trouver ses failles ? Chaque « version » "
+        "ci-dessous est une réponse différente à cette question.", S["p"]))
     st.append(Paragraph(
-        "<b>Mesures.</b> Victoires contre trois adversaires fixes : aléatoire, glouton (prend la meilleure pièce) et le "
-        "modèle AlphaZero de Pgx, le plus fort (256 parties chacun). Pendant l'entraînement : contre glouton et aléatoire "
-        "tous les 1 M coups (128 parties). <b>Robustesse</b> : un PPO neuf s'entraîne 2 M coups pour battre l'agent figé ; "
-        "on note les victoires de l'agent contre lui, et les coups qu'il faut à l'exploiteur pour atteindre 50 %.", S["p"]))
+        "Le réseau est toujours le même (acteur-critique, convolutions 32 canaux, 2 blocs résiduels), entraîné au PPO. "
+        "Toutes les versions ont le même budget : 6 M coups, comptés pour tous les apprenants réunis ; certaines sont "
+        "prolongées jusqu'à 12 M. La plupart ont été lancées avec 3 graines.", S["p"]))
+    st.append(Paragraph(
+        "<b>Mesures.</b> On fait jouer le représentant de chaque version contre trois adversaires fixes (aléatoire, "
+        "glouton, Pgx ; 256 parties chacun) et on note son taux de victoire. Pendant l'entraînement, on le mesure aussi "
+        "contre le glouton et l'aléatoire tous les 1 M coups (128 parties). Enfin on teste sa robustesse avec un "
+        "exploiteur (voir le lexique).", S["p"]))
+    st.append(Paragraph("Lexique", S["h2"]))
+    st.append(tableau(["Terme", "Sens"], [[t, d] for t, d in LEXIQUE], S, [3.4 * cm, 13.8 * cm]))
+    st.append(PageBreak())
 
     st.append(Paragraph("2. Les versions testées", S["h1"]))
     familles = [("Un apprenant", ["A", "B", "B50", "BPFSP", "AZ", "BAZ"]),
@@ -503,11 +566,11 @@ def main():
     for titre, vs in familles:
         st.append(Paragraph(titre, S["h2"]))
         if titre.startswith("Essais"):
-            st.append(Paragraph("La population naïve C s'effondre (ses membres s'adaptent les uns aux autres et perdent leur "
-                                "niveau). Chaque version ci-dessous est un essai pour la stabiliser.", S["p"]))
+            st.append(Paragraph("La population naïve C s'effondre : ses membres apprennent surtout à battre les manies des "
+                                "autres membres au lieu de progresser en général, et leur niveau contre les adversaires "
+                                "fixes baisse. Chaque version ci-dessous est un essai pour la stabiliser.", S["p"]))
         st.append(tableau(["Version", "Principe"], [[v, EXPLIC[v]] for v in vs], S, [2.4 * cm, 14.8 * cm]))
 
-    st.append(PageBreak())
     st.append(Paragraph("3. Scores à 6 M coups", S["h1"]))
     st.append(figure(F["pgx"]))
     st.append(Paragraph("* AZ et BAZ jouent une partie de leur entraînement contre le modèle Pgx lui-même.", S["note"]))
