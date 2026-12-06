@@ -502,6 +502,16 @@ VARIANTES = {
     "PRINCN": dict(desc="1 principal + 3 aides neufs (réinitialisés au hasard tous les 1,5 M), pool PFSP",
                    apprenants=[membre(role="principal")] + [membre(role="aide")] * 3, pool=True,
                    snap=[([0], 5e5)], aides=([1, 2, 3], 1.5e6, None), apparier=fabriquer_ap_principal(3, 2, 2)),
+    # variantes « principal + aides » complémentaires
+    "PRINC2": dict(desc="1 principal + 2 aides-exploiteurs (copiés du principal tous les 1 M), pool PFSP, 10 blocs de self-play",
+                   apprenants=[membre(role="principal")] + [membre(role="aide")] * 2, pool=True,
+                   snap=[([0], 5e5)], aides=([1, 2], 1e6, 0), apparier=fabriquer_ap_principal(2, 2, 2)),
+    "PRINCMIX": dict(desc="1 principal + 3 aides : 2 copiés du principal, 1 neuf (réinitialisés tous les 1 M), pool PFSP",
+                     apprenants=[membre(role="principal")] + [membre(role="aide")] * 3, pool=True,
+                     snap=[([0], 5e5)], aides=([1, 2, 3], 1e6, [0, 0, None]), apparier=fabriquer_ap_principal(3, 2, 2)),
+    "PRINC_SP": dict(desc="PRINC sans blocs contre le pool : 6 blocs contre les aides, 10 de self-play",
+                     apprenants=[membre(role="principal")] + [membre(role="aide")] * 3, pool=True,
+                     snap=[([0], 5e5)], aides=([1, 2, 3], 1e6, 0), apparier=fabriquer_ap_principal(3, 2, 0)),
     "LIGUE": dict(desc="2 principaux (jouent entre eux, self-play, pool PFSP) + 1 aide-exploiteur chacun",
                   apprenants=[membre(role="principal")] * 2 + [membre(role="aide")] * 2, pool=True,
                   snap=[([0, 1], 5e5)], aides=([2, 3], 1e6, "propre"), apparier=fabriquer_ap_principaux(2, 2)),
@@ -755,7 +765,7 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
             for a in aides[0]:
                 if coups >= decalage[a]:
                     mettre_au_pool(apprenants[a], f"aide{a}", coups)
-                    src = aides[2]
+                    src = aides[2][aides[0].index(a)] if isinstance(aides[2], list) else aides[2]   # source par aide
                     if src is None:
                         app_l[a] = neuf()
                     elif src == "propre":                       # LIGUE : aide k copie son principal k

@@ -284,8 +284,8 @@
    "graine": 1,
    "budget": 6000000.0,
    "budget_x": 2000000.0,
-   "prio": 6,
-   "statut": "suspendue"
+   "prio": 0,
+   "statut": "attente"
   },
   {
    "id": "PRINC_b6M_s2",
@@ -293,8 +293,8 @@
    "graine": 2,
    "budget": 6000000.0,
    "budget_x": 2000000.0,
-   "prio": 6,
-   "statut": "suspendue"
+   "prio": 0,
+   "statut": "attente"
   },
   {
    "id": "LIGUE_b6M_s1",
@@ -302,8 +302,8 @@
    "graine": 1,
    "budget": 6000000.0,
    "budget_x": 2000000.0,
-   "prio": 6,
-   "statut": "suspendue"
+   "prio": 0,
+   "statut": "attente"
   },
   {
    "id": "LIGUE_b6M_s2",
@@ -311,8 +311,8 @@
    "graine": 2,
    "budget": 6000000.0,
    "budget_x": 2000000.0,
-   "prio": 6,
-   "statut": "suspendue"
+   "prio": 0,
+   "statut": "attente"
   },
   {
    "id": "MIX_b6M_s1",
@@ -1360,6 +1360,60 @@
     }
    ],
    "noyau": "ligue-050"
+  },
+  {
+   "id": "PRINC2_b6M_s0",
+   "var": "PRINC2",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "attente"
+  },
+  {
+   "id": "PRINC2_b6M_s1",
+   "var": "PRINC2",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "attente"
+  },
+  {
+   "id": "PRINCMIX_b6M_s0",
+   "var": "PRINCMIX",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "attente"
+  },
+  {
+   "id": "PRINCMIX_b6M_s1",
+   "var": "PRINCMIX",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "attente"
+  },
+  {
+   "id": "PRINC_SP_b6M_s0",
+   "var": "PRINC_SP",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "attente"
+  },
+  {
+   "id": "PRINC_SP_b6M_s1",
+   "var": "PRINC_SP",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "attente"
   }
  ],
  "noyaux": {
