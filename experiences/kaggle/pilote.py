@@ -163,6 +163,16 @@ for t in TACHES:
         if not src:
             bilan.append(dict(id=t["id"], statut="reprise_introuvable")); emettre(t["id"], d); continue
         args += ["--reprise", src[0], "--depart", str(t["reprise"]["depart"])]
+    if t.get("points"):                                   # points de contrôle complets (pt_<x>M/)
+        args += ["--points"] + [str(x) for x in t["points"]]
+    if t.get("etat_reprise"):                             # reprise exacte depuis un point de contrôle complet
+        er = t["etat_reprise"]
+        pt = f"pt_{er['point'] / 1e6:g}M"
+        src = sorted(glob.glob(f"/kaggle/input/**/{er['tache']}/{pt}/etat.pkl", recursive=True)
+                     + glob.glob(f"{W}/**/{er['tache']}/{pt}/etat.pkl", recursive=True))
+        if not src:
+            bilan.append(dict(id=t["id"], statut="etat_introuvable")); emettre(t["id"], d); continue
+        args += ["--etat_reprise", src[0]]
     rc = lancer(args, d / "log.txt")
     st = "entrainee" if rc == 0 else f"erreur_train_{rc}"
     if rc == 0 and t["budget_x"] > 0 and time.time() - T0 < LIMITE + 30 * 60:
@@ -170,7 +180,8 @@ for t in TACHES:
         rc = lancer(["exploit", "--cible", str(d / "final.pkl"), "--agent", str(rep), "--budget", str(t["budget_x"]), "--out", str(d / "X")], d / "log.txt")
         st = "finie" if rc == 0 else f"erreur_x_{rc}"
     if rc == 0 and time.time() - T0 < LIMITE + 45 * 60:
-        lancer(["eval", "--runs", str(d), "--out", str(d / "ancres.json")], d / "log.txt")
+        lancer(["eval", "--runs", str(d)] + sorted(str(x) for x in d.glob("pt_*")) + ["--out", str(d / "ancres.json")],
+               d / "log.txt")
     bilan.append(dict(id=t["id"], statut=st, minutes=(time.time() - t1) / 60, gpu=GPU))
     json.dump(bilan, open(W / "bilan.json", "w"), indent=1)
     emettre(t["id"], d)
@@ -194,7 +205,9 @@ def pousser(e, taches, acc="cpu"):
         is_private=True, enable_gpu=acc == "gpu", enable_tpu=False, enable_internet=True, dataset_sources=[DATASET],
         kernel_sources=sorted({f"{UTILISATEUR}/{t['reprise']['noyau']}" for t in taches if t.get("reprise")}
                               | {f"{UTILISATEUR}/{c['noyau']}" for t in taches for c in t.get("cibles", [])}
-                              | {f"{UTILISATEUR}/{t['suite_de']['noyau']}" for t in taches if t.get("suite_de")}),
+                              | {f"{UTILISATEUR}/{t['suite_de']['noyau']}" for t in taches if t.get("suite_de")}
+                              | {f"{UTILISATEUR}/{t['etat_reprise']['noyau']}" for t in taches
+                                 if t.get("etat_reprise", {}).get("noyau")}),
         competition_sources=[])))
     r = subprocess.run(["kaggle", "kernels", "push", "-p", str(d)] + (["--accelerator", "NvidiaTeslaT4"] if acc == "gpu" else []),
                        capture_output=True, text=True)
@@ -308,7 +321,7 @@ def cmd_suivre(a):
                 k["dernier"] = s
         ecrire(e)
         for acc, mx in (("cpu", a.max), ("gpu", a.max_gpu)):
-            for lot in lots(e["file"], a.lot, acc):
+            for lot in lots(e["file"], a.lot if acc == "cpu" else a.lot_gpu, acc):
                 if actifs[acc] >= mx:
                     break
                 if pousser(e, lot, acc):
@@ -343,6 +356,7 @@ if __name__ == "__main__":
     s = sp.add_parser("suivre"); s.add_argument("--max", type=int, default=5); s.add_argument("--pause", type=int, default=300)
     s.add_argument("--max_gpu", type=int, default=1)
     s.add_argument("--lot", type=float, default=LIMITE_MIN - 30)
+    s.add_argument("--lot_gpu", type=float, default=120)
     sp.add_parser("etat")
     a = ap.parse_args()
     dict(ajouter=cmd_ajouter, suivre=cmd_suivre, etat=cmd_etat)[a.cmd](a)

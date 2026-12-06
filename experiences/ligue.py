@@ -632,9 +632,14 @@ def match_reseaux(pa, pb, cle, n=CFG["parties_eval"]):
 
 
 # ----------------------------------------------------------------------------- entraînement
-def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True, var=None, reprise=None, depart=0):
+def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True, var=None, reprise=None, depart=0,
+              points=None, etat_reprise=None):
     """reprise : final.pkl d'un run de la même variante arrêté à `depart` coups ; l'entraînement reprend de ces poids
-    jusqu'à `budget` coups au total. Optimiseurs neufs, scores de ligue remis à 0,5, pool réamorcé avec les membres."""
+    jusqu'à `budget` coups au total. Optimiseurs neufs, scores de ligue remis à 0,5, pool réamorcé avec les membres.
+    points : budgets (en coups) où l'on sauvegarde un point de contrôle complet dans dossier/pt_<x>M/ :
+    final.pkl + resume.json (comme un run fini) et etat.pkl (tous les réseaux, aides compris, états Adam, pool,
+    scores de ligue, échéanciers, clés aléatoires, parties en cours).
+    etat_reprise : etat.pkl d'un point de contrôle ; l'entraînement reprend exactement là où il s'était arrêté."""
     os.makedirs(dossier, exist_ok=True)
     var = dict(var or VARIANTES[nom_var], budget=budget)
     rng = np.random.default_rng(graine)
@@ -714,6 +719,49 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
         for k in [k for k in lg.score if ident in k]:
             del lg.score[k]
 
+    roles = [a["role"] for a in var["apprenants"]]
+
+    def choisir_representant(params, k_rr):
+        """Le principal, ou le meilleur membre en round-robin interne (jamais les aides ni les ancres)."""
+        rr = {}
+        if cible is None and L > 1:
+            cands = [n for n in range(L) if roles[n] != "aide"]
+            tot = {n: [] for n in cands}
+            for i, a in enumerate(cands):
+                for b in cands[i + 1:]:
+                    k_rr, k = jax.random.split(k_rr)
+                    r = match_reseaux(params[a], params[b], k)
+                    rr[f"{a}|{b}"] = r
+                    tot[a].append(r["score"])
+                    tot[b].append(1 - r["score"])
+            return max(cands, key=lambda n: np.mean(tot[n]) if tot[n] else 0), rr
+        return 0, rr
+
+    points_restants = sorted(points or [])
+
+    def sauver_point(nominal, minutes):
+        dd = os.path.join(dossier, f"pt_{nominal / 1e6:g}M")
+        os.makedirs(dd, exist_ok=True)
+        params = [jax.device_get(p) for p in apprenants]
+        with open(os.path.join(dd, "final.pkl"), "wb") as f:
+            pickle.dump(params, f)
+        etat = dict(variante=nom_var, graine=graine, coups=coups, it=it, apprenants=params,
+                    opts=jax.device_get(opts), pool=None if pool is None else jax.device_get(pool),
+                    pool_rempli=list(lg.pool_rempli), pool_info=list(lg.pool_info), score=dict(lg.score),
+                    aimants=None if aimants is None else jax.device_get(aimants), decalage=dict(decalage),
+                    prochains_snaps=list(prochains_snaps), prochain_pbt=prochain_pbt,
+                    cle=jax.device_get(cle), rng=rng.bit_generator.state, etats=jax.device_get(etats))
+        with open(os.path.join(dd, "etat.pkl"), "wb") as f:
+            pickle.dump(etat, f)
+        # clé séparée : sauvegarder un point ne change pas la suite de l'entraînement
+        r, rr = choisir_representant(params, jax.random.fold_in(jax.random.PRNGKey(graine + 777), coups))
+        with open(os.path.join(dd, "resume.json"), "w") as f:
+            json.dump(dict(variante=nom_var, graine=graine, budget=nominal, coups=coups, minutes=minutes, roles=roles,
+                           representant=r, round_robin=rr), f, indent=1)
+        ecrire(dict(type="point", nominal=nominal, coups=coups, minutes=minutes, representant=r))
+        print(f"[{nom_var}] point de contrôle {nominal / 1e6:g} M ({coups:,} coups, {minutes:.1f} min), "
+              f"représentant {r}", flush=True)
+
     coups, it = 0, 0
     if reprise:                                              # recaler les échéanciers sur le point de reprise
         coups, it = int(depart), int(round(depart / (G * T)))
@@ -728,13 +776,30 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
                     decalage[a] += aides[1]
         while prochain_pbt is not None and prochain_pbt <= coups:
             prochain_pbt += pbt[0]
+    if etat_reprise:                                         # reprise exacte depuis un point de contrôle complet
+        E = charger(etat_reprise)
+        assert E["variante"] == nom_var and len(E["apprenants"]) == L, "point de contrôle d'une autre variante"
+        vers_jnp = lambda x: jax.tree_util.tree_map(jnp.asarray, x)
+        apprenants = tuple(vers_jnp(p) for p in E["apprenants"])
+        opts = vers_jnp(E["opts"])
+        pool = None if E["pool"] is None else vers_jnp(E["pool"])
+        lg.pool_rempli, lg.pool_info, lg.score = list(E["pool_rempli"]), list(E["pool_info"]), dict(E["score"])
+        aimants = None if E["aimants"] is None else vers_jnp(E["aimants"])
+        decalage, prochains_snaps, prochain_pbt = dict(E["decalage"]), list(E["prochains_snaps"]), E["prochain_pbt"]
+        coups, it = int(E["coups"]), int(E["it"])
+        cle = jnp.asarray(E["cle"])
+        rng.bit_generator.state = E["rng"]
+        etats = vers_jnp(E["etats"])
+        points_restants = [x for x in points_restants if x > coups]
+        print(f"[{nom_var}] reprise exacte à {coups:,} coups depuis {etat_reprise}", flush=True)
     ecrire(dict(type="config", variante=nom_var, desc=var.get("desc", ""), budget=budget, graine=graine,
                 reprise=dict(source=reprise, depart=depart) if reprise else None,
+                etat_reprise=dict(source=etat_reprise, coups=coups) if etat_reprise else None, points=points,
                 parts=parts, ents=ents, cfg=CFG,
                 stab={k: var.get(k) for k in ("taille_mb", "pbt", "moyenne", "aimant") if var.get(k)}))
     print(f"[{nom_var}] parts maximales {['%.3f' % p for p in parts]}", flush=True)
     debut, temps_eval = time.perf_counter(), 0.0
-    if journal_eval:
+    if journal_eval and not etat_reprise:
         evaluer(coups, 0.0)
     prochaine_eval = CFG["eval_tous_les"]
     while prochaine_eval <= coups:
@@ -809,6 +874,10 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
             evaluer(coups, minutes)
             temps_eval += time.perf_counter() - t0
             prochaine_eval += CFG["eval_tous_les"]
+        while points_restants and coups >= points_restants[0]:
+            t0 = time.perf_counter()
+            sauver_point(points_restants.pop(0), (time.perf_counter() - debut) / 60)
+            temps_eval += time.perf_counter() - t0
     minutes = (time.perf_counter() - debut) / 60
     if journal_eval:
         evaluer(coups, minutes)
@@ -816,21 +885,8 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
     with open(os.path.join(dossier, "final.pkl"), "wb") as f:
         pickle.dump(finaux, f)
     # agent représentant : le principal, ou le meilleur membre en round-robin interne (jamais les ancres)
-    roles = [a["role"] for a in var["apprenants"]]
-    rr = {}
-    if cible is None and L > 1:
-        cands = [n for n in range(L) if roles[n] != "aide"]
-        tot = {n: [] for n in cands}
-        for i, a in enumerate(cands):
-            for b in cands[i + 1:]:
-                cle, k = jax.random.split(cle)
-                r = match_reseaux(finaux[a], finaux[b], k)
-                rr[f"{a}|{b}"] = r
-                tot[a].append(r["score"])
-                tot[b].append(1 - r["score"])
-        rep = max(cands, key=lambda n: np.mean(tot[n]) if tot[n] else 0)
-    else:
-        rep = 0
+    cle, k_rr = jax.random.split(cle)
+    rep, rr = choisir_representant(finaux, k_rr)
     resume = dict(variante=nom_var, graine=graine, budget=budget, minutes=minutes, roles=roles, representant=rep,
                   round_robin=rr, debit=coups / (minutes * 60 - temps_eval))
     with open(os.path.join(dossier, "resume.json"), "w") as f:
@@ -913,6 +969,7 @@ if __name__ == "__main__":
     t = sp.add_parser("train"); t.add_argument("--var", required=True); t.add_argument("--budget", type=float, default=6e6)
     t.add_argument("--reprise", default=None); t.add_argument("--depart", type=float, default=0)
     t.add_argument("--out", required=True); t.add_argument("--graine", type=int, default=0)
+    t.add_argument("--points", type=float, nargs="*", default=None); t.add_argument("--etat_reprise", default=None)
     e = sp.add_parser("eval"); e.add_argument("--runs", nargs="+", required=True); e.add_argument("--out", required=True)
     e.add_argument("--parties", type=int, default=256); e.add_argument("--parties_croise", type=int, default=128)
     e.add_argument("--tous", action="store_true"); e.add_argument("--croise", action="store_true")
@@ -924,5 +981,6 @@ if __name__ == "__main__":
         for k, v in VARIANTES.items():
             print(f"{k:7s} {v['desc']}")
     else:
-        {"bench": cmd_bench, "train": lambda a: entrainer(a.var, a.budget, a.out, a.graine, reprise=a.reprise, depart=a.depart),
+        {"bench": cmd_bench, "train": lambda a: entrainer(a.var, a.budget, a.out, a.graine, reprise=a.reprise, depart=a.depart,
+                                     points=a.points, etat_reprise=a.etat_reprise),
          "eval": cmd_eval, "exploit": cmd_exploit}[args.cmd](args)

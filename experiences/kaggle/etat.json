@@ -1419,6 +1419,60 @@
    "budget_x": 2000000.0,
    "prio": 0,
    "statut": "attente"
+  },
+  {
+   "graine": 0,
+   "budget_x": 0,
+   "prio": -1,
+   "statut": "attente",
+   "acc": "gpu",
+   "id": "SMOKE_PRINC",
+   "var": "PRINC",
+   "budget": 200000.0,
+   "points": [
+    100000.0
+   ]
+  },
+  {
+   "graine": 0,
+   "budget_x": 0,
+   "prio": -1,
+   "statut": "attente",
+   "acc": "gpu",
+   "id": "SMOKE_PRINC_rep",
+   "var": "PRINC",
+   "budget": 300000.0,
+   "etat_reprise": {
+    "tache": "SMOKE_PRINC",
+    "point": 100000.0
+   }
+  },
+  {
+   "graine": 0,
+   "budget_x": 0,
+   "prio": -1,
+   "statut": "attente",
+   "acc": "gpu",
+   "id": "SMOKE_CSTAB",
+   "var": "C_STAB",
+   "budget": 200000.0,
+   "points": [
+    100000.0
+   ]
+  },
+  {
+   "graine": 0,
+   "budget_x": 0,
+   "prio": -1,
+   "statut": "attente",
+   "acc": "gpu",
+   "id": "SMOKE_CSTAB_rep",
+   "var": "C_STAB",
+   "budget": 300000.0,
+   "etat_reprise": {
+    "tache": "SMOKE_CSTAB",
+    "point": 100000.0
+   }
   }
  ],
  "noyaux": {
