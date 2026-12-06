@@ -1424,20 +1424,21 @@
    "graine": 0,
    "budget_x": 0,
    "prio": -1,
-   "statut": "attente",
+   "statut": "lancee",
    "acc": "gpu",
    "id": "SMOKE_PRINC",
    "var": "PRINC",
    "budget": 200000.0,
    "points": [
     100000.0
-   ]
+   ],
+   "noyau": "ligue-058"
   },
   {
    "graine": 0,
    "budget_x": 0,
    "prio": -1,
-   "statut": "attente",
+   "statut": "lancee",
    "acc": "gpu",
    "id": "SMOKE_PRINC_rep",
    "var": "PRINC",
@@ -1445,26 +1446,28 @@
    "etat_reprise": {
     "tache": "SMOKE_PRINC",
     "point": 100000.0
-   }
+   },
+   "noyau": "ligue-058"
   },
   {
    "graine": 0,
    "budget_x": 0,
    "prio": -1,
-   "statut": "attente",
+   "statut": "lancee",
    "acc": "gpu",
    "id": "SMOKE_CSTAB",
    "var": "C_STAB",
    "budget": 200000.0,
    "points": [
     100000.0
-   ]
+   ],
+   "noyau": "ligue-058"
   },
   {
    "graine": 0,
    "budget_x": 0,
    "prio": -1,
-   "statut": "attente",
+   "statut": "lancee",
    "acc": "gpu",
    "id": "SMOKE_CSTAB_rep",
    "var": "C_STAB",
@@ -1472,7 +1475,8 @@
    "etat_reprise": {
     "tache": "SMOKE_CSTAB",
     "point": 100000.0
-   }
+   },
+   "noyau": "ligue-058"
   }
  ],
  "noyaux": {
@@ -1996,7 +2000,8 @@
    ],
    "statut": "pousse",
    "pousse": 1796592979.7501082,
-   "acc": "cpu"
+   "acc": "cpu",
+   "dernier": "running"
   },
   "ligue-054": {
    "taches": [
@@ -2004,7 +2009,8 @@
    ],
    "statut": "pousse",
    "pousse": 1796592982.190516,
-   "acc": "cpu"
+   "acc": "cpu",
+   "dernier": "running"
   },
   "ligue-055": {
    "taches": [
@@ -2012,7 +2018,8 @@
    ],
    "statut": "pousse",
    "pousse": 1796592984.7738385,
-   "acc": "cpu"
+   "acc": "cpu",
+   "dernier": "running"
   },
   "ligue-056": {
    "taches": [
@@ -2020,7 +2027,8 @@
    ],
    "statut": "pousse",
    "pousse": 1796592987.2647738,
-   "acc": "cpu"
+   "acc": "cpu",
+   "dernier": "running"
   },
   "ligue-057": {
    "taches": [
@@ -2028,8 +2036,20 @@
    ],
    "statut": "pousse",
    "pousse": 1796592989.8016412,
-   "acc": "cpu"
+   "acc": "cpu",
+   "dernier": "running"
+  },
+  "ligue-058": {
+   "taches": [
+    "SMOKE_CSTAB",
+    "SMOKE_CSTAB_rep",
+    "SMOKE_PRINC",
+    "SMOKE_PRINC_rep"
+   ],
+   "statut": "pousse",
+   "pousse": 1796593499.4804232,
+   "acc": "gpu"
   }
  },
- "compteur": 57
+ "compteur": 58
 }
