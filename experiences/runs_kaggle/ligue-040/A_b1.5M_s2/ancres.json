@@ -1,0 +1,25 @@
+{
+ "ancres": {
+  "A_b1.5M_s2": {
+   "aleatoire": {
+    "defaites": 0.01171875,
+    "nulles": 0.296875,
+    "score": 0.83984375,
+    "victoires": 0.69140625
+   },
+   "glouton": {
+    "defaites": 0.19921875,
+    "nulles": 0.3515625,
+    "score": 0.625,
+    "victoires": 0.44921875
+   },
+   "pgx": {
+    "defaites": 0.6328125,
+    "nulles": 0.2890625,
+    "score": 0.22265625,
+    "victoires": 0.078125
+   }
+  }
+ },
+ "croise": {}
+}

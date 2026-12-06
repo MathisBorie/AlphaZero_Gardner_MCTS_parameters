@@ -1045,7 +1045,7 @@
    "budget": 1500000.0,
    "budget_x": 2000000.0,
    "prio": 1,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-040"
   },
   {
@@ -1055,7 +1055,7 @@
    "budget": 3000000.0,
    "budget_x": 2000000.0,
    "prio": 1,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-040"
   },
   {
@@ -1065,7 +1065,7 @@
    "budget": 3000000.0,
    "budget_x": 2000000.0,
    "prio": 1,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-040"
   },
   {
@@ -1075,7 +1075,7 @@
    "budget": 3000000.0,
    "budget_x": 2000000.0,
    "prio": 1,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-040"
   },
   {
@@ -1522,10 +1522,11 @@
     "A_b3M_s1",
     "A_b3M_s2"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796522176.993979,
    "acc": "cpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796548790.4963734
   },
   "ligue-041": {
    "taches": [
