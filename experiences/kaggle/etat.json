@@ -1113,33 +1113,6 @@
     "--parties_croise",
     "256"
    ]
-  },
-  {
-   "id": "B_b3M_s0",
-   "var": "B",
-   "graine": 0,
-   "budget": 3000000.0,
-   "budget_x": 0,
-   "prio": 1,
-   "statut": "attente"
-  },
-  {
-   "id": "C_MB_b3M_s0",
-   "var": "C_MB",
-   "graine": 0,
-   "budget": 3000000.0,
-   "budget_x": 0,
-   "prio": 1,
-   "statut": "attente"
-  },
-  {
-   "id": "C_ADAPT_b3M_s0",
-   "var": "C_ADAPT",
-   "graine": 0,
-   "budget": 3000000.0,
-   "budget_x": 0,
-   "prio": 1,
-   "statut": "attente"
   }
  ],
  "noyaux": {
