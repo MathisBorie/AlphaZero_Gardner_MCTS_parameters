@@ -879,7 +879,7 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 3,
-   "statut": "lancee",
+   "statut": "faite",
    "reprise": {
     "noyau": "ligue-015",
     "tache": "C_EMA_b6M_s0",
@@ -952,12 +952,13 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 3,
-   "statut": "attente",
+   "statut": "lancee",
    "reprise": {
     "noyau": "ligue-003",
     "tache": "LIGUE_b6M_s0",
     "depart": 6000000.0
-   }
+   },
+   "noyau": "ligue-048"
   },
   {
    "id": "A_b6M_s1_gpu",
@@ -1560,10 +1561,11 @@
    "taches": [
     "C_EMA_b12M_s0"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796530267.2681704,
    "acc": "cpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796547116.959899
   },
   "ligue-045": {
    "taches": [
@@ -1591,7 +1593,15 @@
    "pousse": 1796542025.9748948,
    "acc": "cpu",
    "dernier": "running"
+  },
+  "ligue-048": {
+   "taches": [
+    "LIGUE_b12M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796547122.9486365,
+   "acc": "cpu"
   }
  },
- "compteur": 47
+ "compteur": 48
 }
