@@ -662,6 +662,32 @@
   "pgx": 0.015625,
   "vs_exploiteur": 0.0
  },
+ "PFSP_b12M_s0": {
+  "id": "PFSP_b12M_s0",
+  "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-036/PFSP_b12M_s0",
+  "var": "PFSP",
+  "graine": 0,
+  "budget": 12000000.0,
+  "minutes": 189.65346210166666,
+  "debit": 1329.0967904126007,
+  "aleatoire": 0.64453125,
+  "glouton": 0.3046875,
+  "pgx": 0.0546875,
+  "vs_exploiteur": 0.0
+ },
+ "PRINCN_b12M_s0": {
+  "id": "PRINCN_b12M_s0",
+  "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-037/PRINCN_b12M_s0",
+  "var": "PRINCN",
+  "graine": 0,
+  "budget": 12000000.0,
+  "minutes": 191.9427357694,
+  "debit": 1281.5890844407477,
+  "aleatoire": 0.90625,
+  "glouton": 0.89453125,
+  "pgx": 0.265625,
+  "vs_exploiteur": 0.26953125
+ },
  "A_b6M_s0_gpu": {
   "id": "A_b6M_s0_gpu",
   "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-038/A_b6M_s0_gpu",

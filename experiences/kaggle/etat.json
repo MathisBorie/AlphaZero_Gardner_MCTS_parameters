@@ -745,7 +745,7 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "lancee",
+   "statut": "faite",
    "reprise": {
     "noyau": "ligue-010",
     "tache": "PRINCN_b6M_s0",
@@ -805,7 +805,7 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "lancee",
+   "statut": "faite",
    "reprise": {
     "noyau": "ligue-009",
     "tache": "PFSP_b6M_s0",
@@ -820,12 +820,13 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "attente",
+   "statut": "lancee",
    "reprise": {
     "noyau": "ligue-004",
     "tache": "PRINC_b6M_s0",
     "depart": 6000000.0
-   }
+   },
+   "noyau": "ligue-042"
   },
   {
    "id": "MIX2_b12M_s0",
@@ -904,12 +905,13 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 3,
-   "statut": "attente",
+   "statut": "lancee",
    "reprise": {
     "noyau": "ligue-007",
     "tache": "CENT_b6M_s0",
     "depart": 6000000.0
-   }
+   },
+   "noyau": "ligue-043"
   },
   {
    "id": "MIX_b12M_s0",
@@ -1468,19 +1470,21 @@
    "taches": [
     "PFSP_b12M_s0"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796511365.5879698,
    "acc": "cpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796526037.610951
   },
   "ligue-037": {
    "taches": [
     "PRINCN_b12M_s0"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796512585.0002153,
    "acc": "cpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796527253.8057342
   },
   "ligue-038": {
    "taches": [
@@ -1525,7 +1529,25 @@
    "pousse": 1796524223.0569544,
    "acc": "cpu",
    "dernier": "running"
+  },
+  "ligue-042": {
+   "taches": [
+    "PRINC_b12M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796526044.316969,
+   "acc": "cpu",
+   "dernier": "running"
+  },
+  "ligue-043": {
+   "taches": [
+    "CENT_b12M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796527260.5339198,
+   "acc": "cpu",
+   "dernier": "running"
   }
  },
- "compteur": 41
+ "compteur": 43
 }

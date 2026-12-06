@@ -1,0 +1,25 @@
+{
+ "ancres": {
+  "PFSP_b12M_s0": {
+   "aleatoire": {
+    "defaites": 0.0234375,
+    "nulles": 0.33203125,
+    "score": 0.810546875,
+    "victoires": 0.64453125
+   },
+   "glouton": {
+    "defaites": 0.19921875,
+    "nulles": 0.49609375,
+    "score": 0.552734375,
+    "victoires": 0.3046875
+   },
+   "pgx": {
+    "defaites": 0.44140625,
+    "nulles": 0.50390625,
+    "score": 0.306640625,
+    "victoires": 0.0546875
+   }
+  }
+ },
+ "croise": {}
+}
