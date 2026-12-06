@@ -45,7 +45,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(SORTIES, "*", "*", "resume.json"))):
         d = os.path.dirname(f)
         r = json.load(open(f))
-        if r["budget"] < 1e6 or not os.path.exists(os.path.join(d, "journal.jsonl")):
+        if r["budget"] < 1e6 or not os.path.exists(os.path.join(d, "journal.jsonl")) or d.endswith("_gpu"):   # tests GPU à part
             continue
         var, g, rep = r["variante"], r["graine"], r["representant"]
         run = f"{var} · {r['budget'] / 1e6:g} M · graine {g}"
