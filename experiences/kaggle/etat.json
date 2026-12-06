@@ -849,7 +849,7 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 3,
-   "statut": "lancee",
+   "statut": "faite",
    "reprise": {
     "noyau": "ligue-008",
     "tache": "HOF2_b6M_s0",
@@ -864,7 +864,7 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 3,
-   "statut": "lancee",
+   "statut": "faite",
    "reprise": {
     "noyau": "ligue-018",
     "tache": "C_PBT_b6M_s0",
@@ -1582,19 +1582,21 @@
    "taches": [
     "C_PBT_b12M_s0"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796540810.0015473,
    "acc": "cpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796556677.2440753
   },
   "ligue-047": {
    "taches": [
     "HOF2_b12M_s0"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796542025.9748948,
    "acc": "cpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796556072.4716506
   },
   "ligue-048": {
    "taches": [
