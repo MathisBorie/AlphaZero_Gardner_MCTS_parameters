@@ -843,5 +843,18 @@
   "glouton": 0.44921875,
   "pgx": 0.08984375,
   "vs_exploiteur": 0.0
+ },
+ "C_MOY_b12M_s0": {
+  "id": "C_MOY_b12M_s0",
+  "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-045/C_MOY_b12M_s0",
+  "var": "C_MOY",
+  "graine": 0,
+  "budget": 12000000.0,
+  "minutes": 232.59234494606667,
+  "debit": 1065.846359656231,
+  "aleatoire": 0.69140625,
+  "glouton": 0.11328125,
+  "pgx": 0.03515625,
+  "vs_exploiteur": 0.0
  }
 }

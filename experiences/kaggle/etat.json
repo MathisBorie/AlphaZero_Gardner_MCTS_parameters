@@ -894,7 +894,7 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 3,
-   "statut": "lancee",
+   "statut": "faite",
    "reprise": {
     "noyau": "ligue-017",
     "tache": "C_MOY_b6M_s0",
@@ -1572,10 +1572,11 @@
    "taches": [
     "C_MOY_b12M_s0"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796535722.725583,
    "acc": "cpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796553632.074844
   },
   "ligue-046": {
    "taches": [
