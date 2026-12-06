@@ -820,7 +820,7 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 2,
-   "statut": "lancee",
+   "statut": "faite",
    "reprise": {
     "noyau": "ligue-004",
     "tache": "PRINC_b6M_s0",
@@ -892,12 +892,13 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 3,
-   "statut": "attente",
+   "statut": "lancee",
    "reprise": {
     "noyau": "ligue-017",
     "tache": "C_MOY_b6M_s0",
     "depart": 6000000.0
-   }
+   },
+   "noyau": "ligue-045"
   },
   {
    "id": "CENT_b12M_s0",
@@ -1536,10 +1537,11 @@
    "taches": [
     "PRINC_b12M_s0"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796526044.316969,
    "acc": "cpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796535718.216056
   },
   "ligue-043": {
    "taches": [
@@ -1558,7 +1560,16 @@
    "pousse": 1796530267.2681704,
    "acc": "cpu",
    "dernier": "running"
+  },
+  "ligue-045": {
+   "taches": [
+    "C_MOY_b12M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796535722.725583,
+   "acc": "cpu",
+   "dernier": "running"
   }
  },
- "compteur": 44
+ "compteur": 45
 }
