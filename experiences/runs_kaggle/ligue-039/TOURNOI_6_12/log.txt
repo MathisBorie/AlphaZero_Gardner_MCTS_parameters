@@ -1,0 +1,18 @@
+modèle Pgx chargé
+8 agents
+A_b6M_s0 {'aleatoire': '83%', 'glouton': '85%', 'pgx': '46%'}
+A_b12M_s0 {'aleatoire': '84%', 'glouton': '91%', 'pgx': '59%'}
+B_b6M_s0 {'aleatoire': '85%', 'glouton': '88%', 'pgx': '50%'}
+B_b12M_s0 {'aleatoire': '87%', 'glouton': '92%', 'pgx': '53%'}
+C_MB_b6M_s0 {'aleatoire': '87%', 'glouton': '62%', 'pgx': '23%'}
+C_MB_b12M_s0 {'aleatoire': '90%', 'glouton': '77%', 'pgx': '41%'}
+C_ADAPT_b6M_s0 {'aleatoire': '89%', 'glouton': '77%', 'pgx': '12%'}
+C_ADAPT_b12M_s0 {'aleatoire': '83%', 'glouton': '53%', 'pgx': '21%'}
+croisé A_b6M_s0 fait
+croisé A_b12M_s0 fait
+croisé B_b6M_s0 fait
+croisé B_b12M_s0 fait
+croisé C_MB_b6M_s0 fait
+croisé C_MB_b12M_s0 fait
+croisé C_ADAPT_b6M_s0 fait
+croisé C_ADAPT_b12M_s0 fait

@@ -877,12 +877,13 @@
    "budget": 12000000.0,
    "budget_x": 2000000.0,
    "prio": 3,
-   "statut": "attente",
+   "statut": "lancee",
    "reprise": {
     "noyau": "ligue-015",
     "tache": "C_EMA_b6M_s0",
     "depart": 6000000.0
-   }
+   },
+   "noyau": "ligue-044"
   },
   {
    "id": "C_MOY_b12M_s0",
@@ -1020,7 +1021,7 @@
    "budget": 1500000.0,
    "budget_x": 2000000.0,
    "prio": 1,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-039"
   },
   {
@@ -1030,7 +1031,7 @@
    "budget": 1500000.0,
    "budget_x": 2000000.0,
    "prio": 1,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-039"
   },
   {
@@ -1080,7 +1081,7 @@
    "budget": 0,
    "budget_x": 0,
    "prio": 0,
-   "statut": "lancee",
+   "statut": "faite",
    "cibles": [
     {
      "noyau": "ligue-002",
@@ -1504,10 +1505,11 @@
     "A_b1.5M_s0",
     "A_b1.5M_s1"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796520354.9326267,
    "acc": "cpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796530260.20448
   },
   "ligue-040": {
    "taches": [
@@ -1547,7 +1549,16 @@
    "pousse": 1796527260.5339198,
    "acc": "cpu",
    "dernier": "running"
+  },
+  "ligue-044": {
+   "taches": [
+    "C_EMA_b12M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796530267.2681704,
+   "acc": "cpu",
+   "dernier": "running"
   }
  },
- "compteur": 43
+ "compteur": 44
 }

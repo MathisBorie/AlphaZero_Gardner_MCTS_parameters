@@ -713,5 +713,31 @@
   "glouton": 0.76171875,
   "pgx": 0.23046875,
   "vs_exploiteur": 0.0078125
+ },
+ "A_b1.5M_s0": {
+  "id": "A_b1.5M_s0",
+  "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-039/A_b1.5M_s0",
+  "var": "A",
+  "graine": 0,
+  "budget": 1500000.0,
+  "minutes": 32.33359994533333,
+  "debit": 808.3424673578687,
+  "aleatoire": 0.73828125,
+  "glouton": 0.59765625,
+  "pgx": 0.06640625,
+  "vs_exploiteur": 0.00390625
+ },
+ "A_b1.5M_s1": {
+  "id": "A_b1.5M_s1",
+  "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-039/A_b1.5M_s1",
+  "var": "A",
+  "graine": 1,
+  "budget": 1500000.0,
+  "minutes": 32.99736685766667,
+  "debit": 802.6653235640194,
+  "aleatoire": 0.69921875,
+  "glouton": 0.23828125,
+  "pgx": 0.1328125,
+  "vs_exploiteur": 0.0
  }
 }
