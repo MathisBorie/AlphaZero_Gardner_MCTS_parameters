@@ -416,186 +416,126 @@ def figure(f, largeur=17.2):
     return Image(f, width=largeur * cm, height=largeur * cm * h / w)
 
 
+EXPLIC = {
+    "A": "Référence : un seul apprenant joue contre lui-même (self-play).",
+    "B": "Self-play, plus 25 % des parties contre 16 anciennes versions figées de soi (instantanés), tirées au hasard.",
+    "B50": "Comme B, mais 50 % des parties contre les instantanés.",
+    "BPFSP": "Comme B, mais les instantanés sont tirés en priorité parmi ceux qui nous battent (PFSP).",
+    "AZ": "Self-play, plus 2 blocs de parties sur 16 contre le modèle AlphaZero de Pgx.",
+    "BAZ": "B, plus 2 blocs contre le modèle AlphaZero de Pgx.",
+    "PRINC": "Un agent principal et 3 aides qui s'entraînent à l'exploiter (recopiés du principal tous les 1 M coups), plus un pool d'anciennes versions.",
+    "PRINCN": "Comme PRINC, mais les aides repartent de zéro (poids aléatoires) tous les 1,5 M coups.",
+    "LIGUE": "Deux principaux qui jouent entre eux, en self-play et contre le pool, chacun avec un aide-exploiteur.",
+    "C": "Population naïve : 4 apprenants qui ne jouent qu'entre eux (jamais contre eux-mêmes).",
+    "CENT": "Comme C, avec un bonus d'entropie doublé.",
+    "HOF": "Population de 4 + « hall of fame » commun d'anciennes versions (1 bloc sur 4 contre ce pool).",
+    "HOF2": "Comme HOF avec 2 apprenants.",
+    "PFSP": "Population de 4 ; chaque membre joue aussi contre le pool, tiré en PFSP.",
+    "STYLES": "Hall of fame, avec des entropies différentes par membre (pour diversifier les styles).",
+    "MIX": "Population de 4 qui mélange self-play, parties entre membres et pool PFSP.",
+    "MIX2": "Comme MIX avec 2 apprenants.",
+    "SCHED": "Population de 4 qui passe progressivement du self-play (75 %) au tournoi entre membres.",
+    "C_MB": "Essai de stabilisation de C : mini-lots de 512, pour que chaque membre fasse autant de mises à jour que A.",
+    "C_PBT": "Essai de stabilisation de C : tous les 1 M coups, le membre le plus faible copie le meilleur (PBT).",
+    "C_ADAPT": "Essai de stabilisation de C : les membres qui perdent le plus reçoivent plus de self-play.",
+    "C_MOY": "Essai de stabilisation de C : moyenne douce des poids entre membres.",
+    "C_EMA": "Essai de stabilisation de C : chaque membre est rappelé vers sa propre moyenne glissante.",
+    "C_STAB": "Essai de stabilisation de C : combinaison de MB, PBT, ADAPT et de la moyenne douce.",
+    "C_STAB_SM": "Essai de stabilisation de C : C_STAB sans la moyenne douce des poids.",
+    "HOF_STAB": "Essai de stabilisation de HOF : mini-lots de 512, PBT et moyenne douce.",
+}
+
+
 def main():
     os.makedirs(DEST, exist_ok=True)
     rows, gpu = finaux()
     ag6, ag12 = agreger(rows, 6e6), agreger(rows, 12e6)
     c, m = courbes()
-    eq = experience_egale()
-    desc = desc_variantes()
     S = styles()
     F = dict(
         pgx=fig_barres(ag6, "pgx", "Victoires contre le modèle AlphaZero de Pgx à 6 M coups (barre : moyenne ; points : graines)", "pgx_6M"),
         glouton=fig_barres(ag6, "glouton", "Victoires contre le glouton à 6 M coups", "glouton_6M"),
         casse=fig_barres(ag6, "casse_M", "Robustesse : coups (M) qu'il faut à un exploiteur neuf pour atteindre 50 % contre l'agent",
                          "robustesse_6M", fmt=lambda x: f"{x:.2f} M", echelle=1, xmax=2.3, etiquette="M coups (plus long = plus robuste)"),
-        force=fig_force_robustesse(ag6),
         courbes=fig_courbes_variantes(c, ag6),
         entropie=fig_entropie(c),
         membres=fig_membres(m, 6, "membres_6M", "Victoires contre le glouton de chaque membre (%), trait épais : représentant"),
-        halteres=fig_halteres(ag6, ag12, rows),
         courbes12=fig_courbes_12(c),
-        membres12=fig_membres(m, 12, "membres_12M", "Populations prolongées : chaque membre de 0 à 12 M (%), pointillés : reprise"),
-        exp=fig_experience(eq),
-        gpu=fig_gpu(rows, gpu) if len(gpu) >= 3 else None,
+        membres12=fig_membres(m, 12, "membres_12M", "Populations à 12 M : chaque membre de 0 à 12 M (%)"),
     )
+    for f in glob.glob(os.path.join(FIG, "*.png")):                     # figures retirées du rapport
+        if f not in F.values():
+            os.remove(f)
 
     st = []
     st.append(Paragraph("Gardner : variantes de tournoi pour l'entraînement PPO", S["titre"]))
-    st.append(Paragraph(f"Campagne Kaggle (CPU, puis un test GPU), 4–6 décembre 2026. {len(rows)} runs terminés, "
-                        f"{len(ag6)} variantes à 6 M coups, {len(ag12)} prolongées à 12 M. Tous les chiffres sont des "
-                        "<b>taux de victoire</b> (plus haut = mieux).", S["sous"]))
+    st.append(Paragraph("Les versions testées, leurs scores et leurs courbes. Tous les chiffres sont des <b>taux de "
+                        "victoire</b> (plus haut = mieux).", S["sous"]))
 
-    st.append(Paragraph("1. La question et le protocole", S["h1"]))
+    st.append(Paragraph("1. Le cadre", S["h1"]))
     st.append(Paragraph(
-        "On entraîne au PPO un réseau acteur-critique (convolutions 32 canaux, 2 blocs résiduels) sur les échecs de Gardner "
-        "(5×5, implémentation Pgx). La question : <b>à budget de calcul égal, vaut-il mieux un apprenant unique en self-play "
-        "(A), ou une forme de tournoi</b> — anciennes versions de soi, populations de plusieurs apprenants, principal entouré "
-        "d'aides-exploiteurs, ligue ?", S["p"]))
+        "Un réseau acteur-critique (convolutions 32 canaux, 2 blocs résiduels) est entraîné au PPO sur les échecs de "
+        "Gardner (5×5, Pgx). Toutes les versions ont le même budget : 6 M demi-coups, comptés pour tous les joueurs "
+        "(certaines sont prolongées jusqu'à 12 M). Quand une version a plusieurs apprenants, ils se partagent ce budget. "
+        "On mesure un <i>représentant</i> : le principal, sinon le vainqueur d'un tournoi interne.", S["p"]))
     st.append(Paragraph(
-        "<b>Budget.</b> 6 M demi-coups <i>comptés pour tous les joueurs</i> (512 parties en parallèle, 32 pas par itération, "
-        "≈ 367 itérations). Une population de 4 apprenants partage donc ce budget : chaque membre joue ≈ 1,5 M demi-coups. "
-        "<b>Mesures.</b> (1) victoires contre trois adversaires fixes : aléatoire, glouton (prend la meilleure pièce), et le "
-        "modèle AlphaZero fourni par Pgx (le plus fort ; 256 parties chacun, ≈ ±3 points) ; (2) pendant l'entraînement, "
-        "victoires contre glouton et aléatoire tous les 1 M coups (128 parties, ≈ ±9 points) ; (3) <b>robustesse</b> : un PPO "
-        "neuf s'entraîne 2 M coups pour battre l'agent figé ; on note ses victoires et les coups qu'il lui faut pour "
-        "atteindre 50 %. Pour les variantes à plusieurs agents, on mesure un <i>représentant</i> (le principal, sinon le "
-        "vainqueur d'un tournoi interne).", S["p"]))
+        "<b>Mesures.</b> Victoires contre trois adversaires fixes : aléatoire, glouton (prend la meilleure pièce) et le "
+        "modèle AlphaZero de Pgx, le plus fort (256 parties chacun). Pendant l'entraînement : contre glouton et aléatoire "
+        "tous les 1 M coups (128 parties). <b>Robustesse</b> : un PPO neuf s'entraîne 2 M coups pour battre l'agent figé ; "
+        "on note les victoires de l'agent contre lui, et les coups qu'il faut à l'exploiteur pour atteindre 50 %.", S["p"]))
 
-    st.append(Paragraph("2. Les idées testées", S["h1"]))
-    st.append(Paragraph(
-        "Trois familles. <b>Un apprenant</b> : self-play pur ou mêlé de parties contre des copies figées de soi (instantanés), "
-        "tirées uniformément ou en <i>PFSP</i> (priorité aux adversaires qui nous battent). <b>Principal + aides</b> : un "
-        "agent principal, et des aides entraînés à l'exploiter (idée de la ligue d'AlphaStar). <b>Populations</b> : 4 (ou 2) "
-        "apprenants qui jouent entre eux (dérangements = appariements sans self-play), avec ou sans hall of fame, puis une "
-        "série de <b>stabilisations</b> pour éviter l'effondrement observé sur C.", S["p"]))
-    lignes = []
-    for g in ORDRE_GROUPE:
-        for v in sorted([v for v in desc if groupe(v) == g], key=lambda v: (v not in STAB, v)):
-            lignes.append([v, g, desc[v]])
-    st.append(tableau(["Variante", "Famille", "Description"], lignes, S, [2.3 * cm, 2.8 * cm, 12.1 * cm]))
-    st.append(Paragraph("Stabilisations essayées (variantes C_*) : <b>MB</b> mini-lots de 512 (autant de mises à jour par "
-                        "membre que A) ; <b>PBT</b> le plus faible copie le meilleur tous les 1 M ; <b>ADAPT</b> plus de "
-                        "self-play aux membres qui perdent ; <b>MOY</b> moyenne douce des poids entre membres ; <b>EMA</b> "
-                        "rappel vers sa propre moyenne glissante ; <b>STAB</b> = MB + PBT + ADAPT + MOY.", S["note"]))
+    st.append(Paragraph("2. Les versions testées", S["h1"]))
+    familles = [("Un apprenant", ["A", "B", "B50", "BPFSP", "AZ", "BAZ"]),
+                ("Un principal et des aides", ["PRINC", "PRINCN", "LIGUE"]),
+                ("Populations de plusieurs apprenants", ["C", "CENT", "HOF", "HOF2", "PFSP", "STYLES", "MIX", "MIX2", "SCHED"]),
+                ("Essais de stabilisation d'une population", ["C_MB", "C_PBT", "C_ADAPT", "C_MOY", "C_EMA", "C_STAB",
+                                                            "C_STAB_SM", "HOF_STAB"])]
+    for titre, vs in familles:
+        st.append(Paragraph(titre, S["h2"]))
+        if titre.startswith("Essais"):
+            st.append(Paragraph("La population naïve C s'effondre (ses membres s'adaptent les uns aux autres et perdent leur "
+                                "niveau). Chaque version ci-dessous est un essai pour la stabiliser.", S["p"]))
+        st.append(tableau(["Version", "Principe"], [[v, EXPLIC[v]] for v in vs], S, [2.4 * cm, 14.8 * cm]))
 
     st.append(PageBreak())
-    st.append(Paragraph("3. Résultats à 6 M coups (budget égal)", S["h1"]))
+    st.append(Paragraph("3. Scores à 6 M coups", S["h1"]))
     st.append(figure(F["pgx"]))
-    st.append(Paragraph("* AZ et BAZ jouent une partie de leur entraînement contre le modèle Pgx lui-même : leur score n'est "
-                        "pas comparable.", S["note"]))
+    st.append(Paragraph("* AZ et BAZ jouent une partie de leur entraînement contre le modèle Pgx lui-même.", S["note"]))
     st.append(figure(F["glouton"]))
     st.append(PageBreak())
     st.append(figure(F["casse"]))
-    st.append(Paragraph("Mesure ajoutée en cours de campagne : les tout premiers runs n'en ont pas.", S["note"]))
-    st.append(figure(F["force"], 15))
-    st.append(Paragraph(
-        "<b>Lecture.</b> Les meilleurs à budget égal sont des apprenants uniques : B (instantanés) et BPFSP. BPFSP est aussi "
-        "le plus robuste. Les populations naïves (C, HOF, PFSP, MIX…) sont nettement en dessous et cèdent en quelques "
-        "centaines de milliers de coups face à un exploiteur. Parmi les populations, seule C_STAB rejoint A.", S["p"]))
-
-    st.append(PageBreak())
     lignes = []
     for v in ordre_vars(ag6, "pgx"):
         d = ag6[v]
         lignes.append([v + (" *" if v in ("AZ", "BAZ") else ""), d["groupe"], d["n"], pc(d["aleatoire"], d["aleatoire_sd"]),
                        pc(d["glouton"], d["glouton_sd"]), pc(d["pgx"], d["pgx_sd"]), pc(d["vs_exploiteur"], d["vs_exploiteur_sd"]),
-                       "—" if d["casse_M"] is None else f"{d['casse_M']:.2f}", f"{d['minutes']:.0f}"])
-    st.append(Paragraph("Tableau complet à 6 M (moyenne ± écart-type sur les graines, %)", S["h2"]))
-    st.append(tableau(["Variante", "Famille", "graines", "aléatoire", "glouton", "Pgx", "vs exploiteur", "tient (M)", "min CPU"],
-                      lignes, S, [2.2 * cm, 2.6 * cm, 1.3 * cm, 1.8 * cm, 1.8 * cm, 1.8 * cm, 1.9 * cm, 1.6 * cm, 1.5 * cm],
-                      num_cols=range(2, 9)))
-    st.append(Paragraph("« vs exploiteur » : victoires de l'agent contre un PPO neuf entraîné 2 M coups pour le battre. "
-                        "« tient » : coups dont l'exploiteur a besoin pour atteindre 50 %. « min CPU » : minutes "
-                        "d'entraînement sur un CPU Kaggle à 4 cœurs.", S["note"]))
+                       "—" if d["casse_M"] is None else f"{d['casse_M']:.2f}"])
+    st.append(Paragraph("Tableau des scores à 6 M (moyenne ± écart-type sur les graines, %)", S["h2"]))
+    st.append(tableau(["Version", "Famille", "graines", "aléatoire", "glouton", "Pgx", "contre son exploiteur", "tient (M coups)"],
+                      lignes, S, [2.3 * cm, 2.8 * cm, 1.4 * cm, 2.0 * cm, 2.0 * cm, 2.0 * cm, 2.5 * cm, 2.2 * cm],
+                      num_cols=range(2, 8)))
+
+    if ag12:
+        st.append(Paragraph("Scores à 12 M (versions prolongées, graine 0, %)", S["h2"]))
+        lignes = [[v, d["groupe"], pc(d["aleatoire"]), pc(d["glouton"]), pc(d["pgx"]), pc(d["vs_exploiteur"]),
+                   "—" if d["casse_M"] is None else f"{d['casse_M']:.2f}"]
+                  for v, d in sorted(ag12.items(), key=lambda kv: -(kv[1]["pgx"] or 0))]
+        st.append(tableau(["Version", "Famille", "aléatoire", "glouton", "Pgx", "contre son exploiteur", "tient (M coups)"],
+                          lignes, S, [2.3 * cm, 2.8 * cm, 2.2 * cm, 2.2 * cm, 2.2 * cm, 3.0 * cm, 2.5 * cm], num_cols=range(2, 7)))
+    st.append(Paragraph("« Contre son exploiteur » : victoires de l'agent contre un PPO neuf entraîné 2 M coups pour le "
+                        "battre. « Tient » : coups dont l'exploiteur a besoin pour atteindre 50 %.", S["note"]))
 
     st.append(PageBreak())
-    st.append(Paragraph("4. Dynamique d'apprentissage", S["h1"]))
+    st.append(Paragraph("4. Courbes", S["h1"]))
     st.append(figure(F["courbes"]))
     st.append(figure(F["entropie"]))
-    st.append(Paragraph(
-        "La population naïve C perd vite son entropie et son niveau : ses membres s'adaptent les uns aux autres et "
-        "oublient comment battre des adversaires simples. Les stabilisations ralentissent cet effondrement.", S["p"]))
-
     st.append(PageBreak())
-    st.append(Paragraph("5. Stabiliser les populations", S["h1"]))
     st.append(figure(F["membres"]))
-    st.append(Paragraph(
-        "Une population stable garde ses membres groupés et en hausse ; une population instable les voit s'effondrer ou "
-        "s'écarter. C s'effondre ; PBT, EMA et MOY seuls n'y changent presque rien ; les mini-lots (MB) stabilisent sans "
-        "rendre plus fort ; ADAPT donne un style étroit ; seule la combinaison C_STAB (et HOF_STAB) garde 4 membres "
-        "groupés autour de 55–65 % contre le glouton. Retirer la moyenne douce des poids (C_STAB_SM) fait perdre une "
-        "partie du gain.", S["p"]))
-
-    st.append(PageBreak())
-    st.append(Paragraph("6. Prolongation à 12 M coups", S["h1"]))
-    st.append(Paragraph(
-        "Les runs de graine 0 ont été repris à 6 M (poids finaux, nouvel optimiseur Adam, scores de ligue remis à zéro) et "
-        "entraînés jusqu'à 12 M. Les autres prolongations (C_STAB, C, HOF, PFSP, PRINCN…) sont encore en cours.", S["p"]))
-    st.append(figure(F["halteres"]))
-    st.append(figure(F["courbes12"]))
-    def pgx6(v, g):
-        r = next((r for r in rows if r["var"] == v and r["graine"] == g and abs(r["budget"] - 6e6) < 1), None)
-        return pc(r.get("pgx")) if r else "—"
-    lignes = [[v, d["groupe"], pgx6(v, d["runs"][0]["graine"]), pc(d["pgx"]), pc(d["glouton"]), pc(d["vs_exploiteur"]),
-               "—" if d["casse_M"] is None else f"{d['casse_M']:.2f}"] for v, d in sorted(ag12.items(), key=lambda kv: -(kv[1]["pgx"] or 0))]
-    st.append(tableau(["Variante", "Famille", "Pgx à 6 M (même graine)", "Pgx à 12 M", "glouton 12 M", "vs exploiteur 12 M", "tient (M)"],
-                      lignes, S, [2.2 * cm, 2.8 * cm, 2.4 * cm, 2.0 * cm, 2.2 * cm, 2.8 * cm, 1.8 * cm], num_cols=range(2, 7)))
-    st.append(Paragraph(
-        "<b>Lecture.</b> À 6 M, A et B n'avaient pas fini d'apprendre : contre Pgx, A passe de 20 à 44 %, B de 34 à 43 %. Les "
-        "populations prolongées progressent aussi (C_MB 5 → 16 %), mais l'écart avec A se creuse contre Pgx. C_MB "
-        "accélère nettement contre le glouton après 6 M — possiblement un effet du redémarrage (optimiseur et ligue "
-        "remis à zéro).", S["p"]))
-    if any(r["budget_M"] == 12 for r in m):
-        st.append(figure(F["membres12"], 13))
-
-    st.append(PageBreak())
-    st.append(Paragraph("7. À expérience égale par agent", S["h1"]))
-    st.append(Paragraph(
-        "Dans une population de 4, chaque membre ne joue qu'un quart du budget. On compare donc chaque membre à A <i>au "
-        "même nombre de demi-coups joués par l'agent lui-même</i> (compté dans les journaux), en interpolant la courbe de "
-        "A (moyenne de ses graines). Mesure : victoires contre le glouton (seule mesure disponible à chaque point).", S["p"]))
-    st.append(figure(F["exp"]))
-    lignes = [[d["var"], f"{d['budget']:.0f} M", f"{d['exp']:.2f} M", f"{d['membres'] * 100:.0f}", f"{d['a'] * 100:.0f}",
-               f"{(d['membres'] - d['a']) * 100:+.0f}", f"{d['rep'] * 100:.0f} ({d['rep_exp']:.2f} M)", f"{d['rep_a'] * 100:.0f}"]
-              for d in eq]
-    st.append(tableau(["Variante", "budget total", "coups / membre", "membres (%)", "A même exp. (%)", "écart",
-                       "représentant (exp.)", "A même exp."], lignes, S,
-                      [2.2 * cm, 1.8 * cm, 2.0 * cm, 1.9 * cm, 2.2 * cm, 1.4 * cm, 3.0 * cm, 2.1 * cm], num_cols=range(1, 8)))
-    st.append(Paragraph(
-        "<b>Lecture.</b> Les populations stabilisées (C_STAB, HOF_STAB, C_MB à 12 M) font <b>mieux que A par coup joué</b> "
-        "(+6 à +9 points) : avoir plusieurs adversaires qui progressent est un meilleur entraînement par coup. Mais il "
-        "faut payer 4 membres pour en obtenir un : à coût total égal, l'avantage disparaît. Les populations non "
-        "stabilisées sont mauvaises même à expérience égale. Pour PRINC/PRINCN/LIGUE, le principal joue bien plus que "
-        "les aides : la moyenne des membres n'a pas de sens, voir la colonne représentant.", S["p"]))
-
-    if F["gpu"]:
+    if ag12:
         st.append(PageBreak())
-        st.append(Paragraph("8. CPU ou GPU ?", S["h1"]))
-        st.append(figure(F["gpu"]))
-        st.append(Paragraph(
-            "Sur un GPU T4 (Kaggle), A à 6 M s'entraîne en ≈ 5,7 min contre ≈ 118 min sur CPU (≈ 21×) ; un run complet "
-            "(entraînement, exploiteur, ancres) en ≈ 8,6 min contre ≈ 158 min. Réévaluer sur GPU des agents entraînés sur "
-            "CPU donne les mêmes chiffres (A graine 0 : 20 % → 20 % ; graine 1 : 19 % → 20 % contre Pgx) : les runs sont "
-            "comparables. L'écart entre graines est en revanche plus grand qu'on ne le croyait (14 à 38 % contre Pgx).",
-            S["p"]))
-
-    st.append(Paragraph("9. Conclusions provisoires et limites", S["h1"]))
-    for t in [
-        "<b>À budget total égal, un apprenant unique gagne</b> : B (instantanés) et BPFSP sont en tête à 6 M ; A et B se "
-        "rejoignent autour de 43–44 % contre Pgx à 12 M.",
-        "<b>La diversité gratuite aide</b> : jouer contre des copies figées de soi (B, BPFSP) améliore force et "
-        "robustesse sans coût d'entraînement supplémentaire.",
-        "<b>Les populations naïves s'effondrent</b> ; il faut combiner plusieurs stabilisations (C_STAB) pour revenir au "
-        "niveau de A.",
-        "<b>Par coup joué, les populations stabilisées apprennent mieux</b>, mais on le paie 4 fois.",
-        "<b>Limites</b> : 1 à 3 graines par variante (écart entre graines ≈ ±10 points contre Pgx) ; budgets modestes ; "
-        "représentant d'une population parfois mal choisi par le tournoi interne ; prolongation 12 M avec redémarrage "
-        "de l'optimiseur ; Gardner est un petit jeu, où les cycles entre stratégies sont peut-être faibles.",
-        "<b>En cours</b> : C_STAB, C, HOF, PFSP, PRINCN à 12 M ; A à 1,5 M et 3 M (comparaison à expérience égale contre "
-        "Pgx) ; tournoi croisé A/B/C_MB/C_ADAPT à 6 et 12 M.",
-    ]:
-        st.append(Paragraph("• " + t, S["p"]))
+        st.append(figure(F["courbes12"]))
+        if any(r["budget_M"] == 12 for r in m):
+            st.append(figure(F["membres12"], 13))
 
     def pied(canvas, doc):
         canvas.saveState()
