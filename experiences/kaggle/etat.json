@@ -1410,7 +1410,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 0,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-062"
   },
   {
    "id": "PRINC_SP_b6M_s1",
@@ -1419,7 +1420,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 0,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-063"
   },
   {
    "graine": 0,
@@ -2656,7 +2658,23 @@
    "pousse": 1796602713.2517564,
    "acc": "cpu",
    "dernier": "running"
+  },
+  "ligue-062": {
+   "taches": [
+    "PRINC_SP_b6M_s0"
+   ],
+   "statut": "pousse",
+   "pousse": 1796608181.631385,
+   "acc": "cpu"
+  },
+  "ligue-063": {
+   "taches": [
+    "PRINC_SP_b6M_s1"
+   ],
+   "statut": "pousse",
+   "pousse": 1796608184.1380515,
+   "acc": "cpu"
   }
  },
- "compteur": 61
+ "compteur": 63
 }
