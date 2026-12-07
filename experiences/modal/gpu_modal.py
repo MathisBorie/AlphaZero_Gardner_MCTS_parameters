@@ -88,6 +88,17 @@ def lire(ids: list) -> str:
     return base64.b64encode(gzip.compress(json.dumps(res).encode())).decode()
 
 
+@app.function(volumes={"/runs": vol}, timeout=600)
+def lister() -> dict:
+    """Runs présents dans le volume (pour le tournoi) + petits fichiers du tournoi."""
+    vol.reload()
+    r = pathlib.Path("/runs")
+    out = dict(runs={d.name: sorted(x.name for x in d.iterdir()) for d in r.iterdir() if d.is_dir()})
+    t = r / "tournoi"
+    out["tournoi"] = {x.name: x.read_text() for x in t.glob("*.json") if x.name != "resultats.json"} if t.exists() else {}
+    return out
+
+
 # ----------------------------------------------------------------------------- tournoi Elo
 ENV_GPU = dict(JAX_PLATFORMS="cuda,cpu", XLA_PYTHON_CLIENT_PREALLOCATE="false", DOSSIER_PGX="/root/code/baselines")
 _MOTEUR = {}
@@ -111,13 +122,13 @@ def tournoi_travail(morceau) -> list:
 
 
 @app.function(gpu="T4", timeout=3600, volumes={"/runs": vol})
-def tournoi_essai() -> dict:
+def tournoi_essai(types: list = None) -> dict:
     """Temps d'un lot de chaque type (compilation comprise / à chaud)."""
     import time
     noms, N, jouer = _moteur()
     import tournoi_elo as TE
     out = dict(joueurs=len(noms), reseaux=N)
-    for t in ["nn"] + TE.BASES + ["bb"]:
+    for t in types or (["nn"] + TE.BASES + ["bb"]):
         if t == "nn":
             e = [(0, N - 1)] * TE.LOT[t]
         elif t == "bb":

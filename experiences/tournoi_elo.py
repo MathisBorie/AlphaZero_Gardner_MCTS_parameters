@@ -25,9 +25,11 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 PARTIES_UNITE = 8                       # une « unité » = 8 parties entre deux joueurs
-BASES = ["aleatoire", "glouton", "minimax2", "minimax3", "pgx", "pgx_mcts8"]
+BASES = ["aleatoire", "glouton", "minimax2", "pgx", "pgx_mcts8"]   # minimax3 retiré : ~48x plus lent que minimax2
 POINTS = [("pt_1M", "1M"), ("pt_2M", "2M"), ("pt_4M", "4M"), ("", "8M")]
 LOT = {"nn": 64, "aleatoire": 64, "glouton": 64, "minimax2": 32, "minimax3": 8, "pgx": 64, "pgx_mcts8": 32, "bb": 1}
+LOTS_PAR_MORCEAU = {"minimax2": 1, "minimax3": 1}              # types lents : un lot par morceau (répartis sur 10 GPU)
+PLAFOND_TOUR = {"minimax2": 150}                                 # unités de 8 parties max. par tour de phase 2 (coût)
 
 
 # ----------------------------------------------------------------------------- joueurs
@@ -65,7 +67,17 @@ def phase2(noms, R, parties, rng):
     w = w[iu]
     u = parties / PARTIES_UNITE * w / w.sum()
     k = np.floor(u + rng.random(u.shape)).astype(int)
-    return [(int(i), int(j), int(n)) for i, j, n in zip(iu[0], iu[1], k) if n > 0]
+    paires = [(int(i), int(j), int(n)) for i, j, n in zip(iu[0], iu[1], k) if n > 0]
+    for b, plafond in PLAFOND_TOUR.items():                    # limiter les baselines coûteuses
+        if b not in noms:
+            continue
+        ib = noms.index(b)
+        tot = sum(n for i, j, n in paires if ib in (i, j))
+        if tot > plafond:
+            f = plafond / tot
+            paires = [(i, j, int(np.floor(n * f + rng.random())) if ib in (i, j) else n) for i, j, n in paires]
+            paires = [x for x in paires if x[2] > 0]
+    return paires
 
 
 def type_paire(noms, i, j):
@@ -85,7 +97,7 @@ def decouper(noms, paires, lots_par_morceau=12):
         par_type.setdefault(t, []).extend([(i, j)] * n)
     morceaux = []
     for t, l in sorted(par_type.items()):
-        taille = LOT[t] * (lots_par_morceau if t != "bb" else 64)
+        taille = LOT[t] * (LOTS_PAR_MORCEAU.get(t, lots_par_morceau) if t != "bb" else 64)
         for k in range(0, len(l), taille):
             morceaux.append((t, l[k:k + taille]))
     return morceaux
@@ -200,7 +212,6 @@ def moteur(racine):
 
     pols = dict(L.ANCRES)
     pols["minimax2"] = coup_minimax(2)
-    pols["minimax3"] = coup_minimax(3)
     pols["pgx_mcts8"] = pol_mcts(8)
     n = PARTIES_UNITE
 
