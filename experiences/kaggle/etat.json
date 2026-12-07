@@ -2204,8 +2204,9 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
-   "acc": "modal"
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINC_AIDES_b8M_s1_gpu",
@@ -2220,8 +2221,9 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
-   "acc": "modal"
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINC_AIDES_b8M_s2_gpu",
@@ -2236,8 +2238,9 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
-   "acc": "modal"
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINC_AIDES_b8M_s3_gpu",
@@ -2252,8 +2255,9 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
-   "acc": "modal"
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINC_AIDES_b8M_s4_gpu",
@@ -2268,8 +2272,9 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
-   "acc": "modal"
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
   }
  ],
  "noyaux": {
