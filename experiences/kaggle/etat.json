@@ -295,7 +295,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 0,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-068"
   },
   {
    "id": "LIGUE_b6M_s1",
@@ -2757,7 +2758,15 @@
    "pousse": 1796613946.6643987,
    "acc": "gpu",
    "dernier": "queued"
+  },
+  "ligue-068": {
+   "taches": [
+    "PRINC_b6M_s2"
+   ],
+   "statut": "pousse",
+   "pousse": 1796615549.425248,
+   "acc": "cpu"
   }
  },
- "compteur": 67
+ "compteur": 68
 }
