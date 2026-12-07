@@ -5,7 +5,7 @@ complets (pt_<x>M/ : final.pkl + etat.pkl), exploiteur, mesures contre les ancre
 Tout le dossier de run (poids compris) est gardé dans le volume Modal « gardner-runs » (reprise à 16 M possible) ;
 les petits fichiers sont rapatriés dans experiences/runs_kaggle/modal/<tâche>/ pour bilan.py.
 
-    python3 gpu_modal.py lancer [--ids A_b8M_s2_gpu ...] [--essai]   # pousse les tâches (détaché)
+    python3 gpu_modal.py lancer [--ids A_b8M_s2_gpu ...] [--essai]   # déploie l'app et lance les tâches (spawn)
     python3 gpu_modal.py rapatrier                                   # copie les résultats finis du volume
 """
 import argparse
@@ -82,9 +82,13 @@ def cmd_lancer(a):
     print(len(taches), "tâches :", [t["id"] for t in taches], flush=True)
     if not taches:
         return
-    with modal.enable_output(), app.run(detach=True):
-        for b in executer.map(taches, return_exceptions=True):
-            print("@@MODAL", json.dumps(b if isinstance(b, dict) else dict(erreur=repr(b))), flush=True)
+    # app déployée (modal deploy) + spawn : les appels tournent côté Modal sans connexion longue depuis ici
+    import subprocess
+    subprocess.run([sys.executable, "-m", "modal", "deploy", str(pathlib.Path(__file__).resolve())], check=True)
+    f = modal.Function.from_name("gardner-ligue", "executer")
+    for t in taches:
+        c = f.spawn(t)
+        print("@@SPAWN", t["id"], c.object_id, flush=True)
 
 
 def cmd_rapatrier(a):
