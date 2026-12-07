@@ -1,0 +1,14 @@
+{
+ "variante": "PRINC2",
+ "graine": 0,
+ "budget": 6000000.0,
+ "minutes": 201.03348385423337,
+ "roles": [
+  "principal",
+  "aide",
+  "aide"
+ ],
+ "representant": 0,
+ "round_robin": {},
+ "debit": 567.4197083555975
+}
