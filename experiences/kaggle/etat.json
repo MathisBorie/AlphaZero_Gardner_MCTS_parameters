@@ -304,7 +304,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 0,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-053"
   },
   {
@@ -2060,8 +2060,9 @@
     500000.0
    ],
    "prio": -1,
-   "statut": "attente",
-   "acc": "tpu"
+   "statut": "lancee",
+   "acc": "tpu",
+   "noyau": "ligue-065"
   },
   {
    "id": "SMOKE_TPU_CSTAB",
@@ -2073,8 +2074,9 @@
     500000.0
    ],
    "prio": -1,
-   "statut": "attente",
-   "acc": "tpu"
+   "statut": "lancee",
+   "acc": "tpu",
+   "noyau": "ligue-065"
   }
  ],
  "noyaux": {
@@ -2596,10 +2598,11 @@
    "taches": [
     "LIGUE_b6M_s1"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796592979.7501082,
    "acc": "cpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796609763.0774634
   },
   "ligue-054": {
    "taches": [
@@ -2713,7 +2716,16 @@
    "pousse": 1796608496.8542745,
    "acc": "cpu",
    "dernier": "running"
+  },
+  "ligue-065": {
+   "taches": [
+    "SMOKE_TPU_CSTAB",
+    "SMOKE_TPU_PRINC"
+   ],
+   "statut": "pousse",
+   "pousse": 1796609772.5886867,
+   "acc": "tpu"
   }
  },
- "compteur": 64
+ "compteur": 65
 }
