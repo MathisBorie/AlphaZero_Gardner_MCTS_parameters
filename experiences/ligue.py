@@ -512,6 +512,10 @@ VARIANTES = {
     "PRINC_SP": dict(desc="PRINC sans blocs contre le pool : 6 blocs contre les aides, 10 de self-play",
                      apprenants=[membre(role="principal")] + [membre(role="aide")] * 3, pool=True,
                      snap=[([0], 5e5)], aides=([1, 2, 3], 1e6, 0), apparier=fabriquer_ap_principal(3, 2, 0)),
+    "PRINC_AIDES": dict(desc="1 principal + 4 aides-exploiteurs (copiés du principal tous les 1 M), 16 blocs contre les aides, "
+                             "ni self-play ni pool",
+                        apprenants=[membre(role="principal")] + [membre(role="aide")] * 4, pool=True,
+                        snap=[([0], 5e5)], aides=([1, 2, 3, 4], 1e6, 0), apparier=fabriquer_ap_principal(4, 4, 0)),
     "LIGUE": dict(desc="2 principaux (jouent entre eux, self-play, pool PFSP) + 1 aide-exploiteur chacun",
                   apprenants=[membre(role="principal")] * 2 + [membre(role="aide")] * 2, pool=True,
                   snap=[([0, 1], 5e5)], aides=([2, 3], 1e6, "propre"), apparier=fabriquer_ap_principaux(2, 2)),
