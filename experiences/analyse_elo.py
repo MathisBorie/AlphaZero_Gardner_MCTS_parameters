@@ -88,6 +88,7 @@ def figures(agents, bases, dossier):
     ax.set_title("Agents à 8 M (bleu) et baselines (rouge)")
     fig.tight_layout(); fig.savefig(dossier / "elo_classement_8M.png", dpi=150); plt.close(fig)
     echelle(agents, bases, dossier)
+    echelle_moyenne(agents, bases, dossier)
     print("\nfigures :", dossier / "elo_budget.png", dossier / "elo_classement_8M.png", dossier / "elo_echelle.png")
 
 
@@ -120,6 +121,40 @@ def echelle(agents, bases, dossier):
     ax.legend([Line2D([], [], marker="o", ls="", ms=10, color=teintes[b]) for b in BUDGETS], BUDGETS,
               title="budget (chiffre = graine, trait = moyenne)", loc="upper left", ncol=4, fontsize=10)
     ax.set_title("Échelle d'Elo — les 160 agents (8 versions × 5 graines × 4 budgets) et les baselines", fontsize=14)
+    fig.tight_layout(); fig.savefig(pathlib.Path(dossier) / "elo_echelle_graines.png", dpi=150); plt.close(fig)
+
+
+def echelle_moyenne(agents, bases, dossier):
+    """Échelle d'Elo : graines fusionnées, point = moyenne sur 5 graines, barre = ± 1 écart-type."""
+    import matplotlib.pyplot as plt
+    teintes = {"1M": "#c6dbef", "2M": "#6baed6", "4M": "#2171b5", "8M": "#08306b"}
+    fig, ax = plt.subplots(figsize=(16, 10))
+    for b, x in bases.items():
+        ax.axhline(x["elo"], color="#c0392b", lw=1, ls="--", zorder=0)
+        ax.text(len(VERSIONS) - .45, x["elo"], f"{NOM_BASE.get(b, b)}  {x['elo']:.0f}", color="#c0392b",
+                va="center", fontsize=10, fontweight="bold", bbox=dict(fc="white", ec="none", pad=1))
+    for k, v in enumerate(VERSIONS):
+        if k % 2:
+            ax.axvspan(k - .5, k + .5, color="#f3f3f3", zorder=-1)
+        xs, ms = [], []
+        for ib, b in enumerate(BUDGETS):
+            xb = k - .33 + ib * .22
+            ys = np.array([agents[(v, s, b)]["elo"] for s in range(5) if (v, s, b) in agents])
+            m, sd = ys.mean(), ys.std(ddof=1)
+            ax.errorbar(xb, m, yerr=sd, fmt="o", ms=9, color=teintes[b], mec="white", mew=1.2,
+                        ecolor=teintes[b], elinewidth=2.2, capsize=4, capthick=2, zorder=3)
+            xs.append(xb); ms.append(m)
+            if b == "8M":
+                ax.text(xb + .07, m, f"{m:.0f} ± {sd:.0f}", fontsize=8.5, va="center", color="#08306b",
+                        fontweight="bold", zorder=4, bbox=dict(fc="white", ec="none", pad=.5, alpha=.8))
+        ax.plot(xs, ms, color="#9ab", lw=1, zorder=2)
+    ax.set_xticks(range(len(VERSIONS)), VERSIONS, fontsize=12)
+    ax.set_xlim(-.6, len(VERSIONS) + .9)
+    ax.set_ylabel("Elo (aléatoire = 0)", fontsize=12); ax.grid(axis="y", alpha=.25)
+    from matplotlib.lines import Line2D
+    ax.legend([Line2D([], [], marker="o", ls="", ms=10, color=teintes[b]) for b in BUDGETS], BUDGETS,
+              title="budget (point = moyenne des 5 graines, barre = ± 1 écart-type)", loc="upper left", ncol=4, fontsize=10)
+    ax.set_title("Échelle d'Elo — 8 versions × 4 budgets (5 graines fusionnées) et baselines", fontsize=14)
     fig.tight_layout(); fig.savefig(pathlib.Path(dossier) / "elo_echelle.png", dpi=150); plt.close(fig)
 
 
