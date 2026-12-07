@@ -259,7 +259,8 @@ def tournoi_complement(parties_phase2: int = 30000, tours: int = 2) -> str:
 def cmd_lancer(a):
     e = json.loads(ETAT.read_text())
     if a.essai:
-        taches = [dict(id="SMOKE_MODAL_A", var="A", graine=0, budget=2e5, budget_x=0, points=[1e5])]
+        taches = [dict(id=f"SMOKE_MODAL_{v}", var=v, graine=0, budget=1e5, budget_x=0, points=[1e5])
+                  for v in (a.essai_vars or ["A"])]
     else:
         taches = [t for t in e["file"] if t.get("acc") == "modal" and t["statut"] == "attente"
                   and (not a.ids or t["id"] in a.ids)]
@@ -300,7 +301,7 @@ def cmd_rapatrier(a):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
-    x = sp.add_parser("lancer"); x.add_argument("--ids", nargs="*"); x.add_argument("--essai", action="store_true")
+    x = sp.add_parser("lancer"); x.add_argument("--ids", nargs="*"); x.add_argument("--essai", action="store_true"); x.add_argument("--essai_vars", nargs="*")
     r = sp.add_parser("rapatrier"); r.add_argument("--ids", nargs="*")
     a = ap.parse_args()
     dict(lancer=cmd_lancer, rapatrier=cmd_rapatrier)[a.cmd](a)

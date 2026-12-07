@@ -162,6 +162,65 @@ def rollout(banque, sieges, etats, cle, meme_reseau, idx_az, nb_blocs_az):
     return etats, traj, boot
 
 
+def rollout_az(banque, sieges, etats, cle, meme_reseau, nb_sims):
+    """Comme rollout, mais chaque coup est choisi par une recherche Gumbel MuZero (mctx) de nb_sims simulations,
+    guidée par le réseau du joueur au trait (chacun cherche avec son propre réseau, sans connaître celui d'en face).
+    Enregistre la politique améliorée par la recherche (cible de la politique, comme AlphaZero)."""
+    import mctx
+    if meme_reseau:
+        p = prendre(banque, 0)
+        avant = lambda obs, qui: reseau.apply(p, obs)
+    else:
+        p0, p1 = prendre(banque, sieges[:, 0]), prendre(banque, sieges[:, 1])
+
+        def avant(obs, qui):                                   # qui : joueur dont on utilise le réseau
+            l0, v0 = avant_blocs(p0, obs)
+            l1, v1 = avant_blocs(p1, obs)
+            c = qui == 0
+            return jnp.where(c[:, None], l0, l1), jnp.where(c, v0, v1)
+
+    def un_pas(c, _):
+        etats, cle = c
+        cle, km, kr = jax.random.split(cle, 3)
+        cur = etats.current_player
+
+        def rec(params, rng, action, state):                   # nœud fils : évalué par le réseau du joueur à la racine
+            cp = state.current_player
+            state = step_lot(state, action)
+            logits, value = avant(state.observation, cur)
+            logits = masquer(logits - logits.max(-1, keepdims=True), state.legal_action_mask)
+            reward = state.rewards[jnp.arange(G), cp]
+            fin = state.terminated | state.truncated
+            value = jnp.where(fin, 0.0, value)
+            discount = jnp.where(fin, 0.0, -jnp.ones_like(value))
+            return mctx.RecurrentFnOutput(reward=reward, discount=discount, prior_logits=logits, value=value), state
+
+        logits, valeur = avant(etats.observation, cur)
+        racine = mctx.RootFnOutput(prior_logits=masquer(logits - logits.max(-1, keepdims=True), etats.legal_action_mask),
+                                   value=valeur, embedding=etats)
+        fini0 = etats.terminated | etats.truncated
+        out = mctx.gumbel_muzero_policy(params=None, rng_key=km, root=racine, recurrent_fn=rec, num_simulations=nb_sims,
+                                        invalid_actions=~etats.legal_action_mask & ~fini0[:, None],
+                                        qtransform=mctx.qtransform_completed_by_mix_value, gumbel_scale=1.0)
+        action = out.action
+        suivants = step_lot(etats, action)
+        fini = suivants.terminated | suivants.truncated
+        trans = dict(obs=etats.observation, masque=etats.legal_action_mask, pi=out.action_weights, action=action,
+                     valeur=valeur, joueur=cur, rec=suivants.rewards, fini=fini)
+        return (reinit_si_fini(suivants, kr), cle), trans
+
+    (etats, cle), traj = jax.lax.scan(un_pas, (etats, cle), None, T)
+    cur = etats.current_player
+    if meme_reseau:
+        _, v = reseau.apply(p, etats.observation)
+        v0 = v1 = v
+    else:
+        _, v0 = avant_blocs(p0, etats.observation)
+        _, v1 = avant_blocs(p1, etats.observation)
+    boot = jnp.stack([jnp.where(cur == 0, v0, -v0), jnp.where(cur == 1, v1, -v1)])
+    return etats, traj, boot
+
+
 def gae_par_siege(traj, boot):
     g, lam = CFG["gamma"], CFG["lam"]
     sorties = []
@@ -208,6 +267,23 @@ def perte_ppo(params, mb, coef_ent):
     return total, dict(perte_val=perte_val, entropie=entropie, kl=moy((ratio - 1) - jnp.log(ratio)))
 
 
+def perte_az(params, mb, coef_ent):
+    """AlphaZero : entropie croisée vers la politique de la recherche + erreur quadratique de la valeur
+    (cible : retour λ, comme le critique de PPO, car les parties continuent d'une itération à l'autre)."""
+    logits, valeur = reseau.apply(params, mb["obs"])
+    logp_tous = jax.nn.log_softmax(masquer(logits, mb["masque"]))
+    w = mb["w"]
+    ws = w.sum() + 1e-8
+    moy = lambda x: (x * w).sum() / ws
+    pi = mb["pi"]
+    ce = -(pi * jnp.where(mb["masque"], logp_tous, 0.0)).sum(-1)
+    h_pi = -(pi * jnp.log(jnp.where(pi > 0, pi, 1.0))).sum(-1)
+    perte_pol = moy(ce)
+    perte_val = 0.5 * moy((valeur - mb["ret"]) ** 2)
+    entropie = moy(-jnp.where(mb["masque"], jnp.exp(logp_tous) * logp_tous, 0.0).sum(-1))
+    return perte_pol + perte_val, dict(perte_val=perte_val, entropie=entropie, kl=moy(ce - h_pi))
+
+
 def tailles(part, taille_mb=None):
     n = T * G * part
     nmb = max(1, round(n / (taille_mb or CFG["taille_mb"])))
@@ -216,9 +292,12 @@ def tailles(part, taille_mb=None):
     return nmb, m
 
 
-def faire_iteration(parts, ents, meme_reseau, idx_az=-1, nb_blocs_az=0, taille_mb=None):
+def faire_iteration(parts, ents, meme_reseau, idx_az=-1, nb_blocs_az=0, taille_mb=None, mcts=0):
     """parts[n] : part maximale des coups jouée par l'apprenant n (fixe la taille de son échantillon).
-    taille_mb : taille des mini-lots (par défaut CFG) ; plus petite = plus de mises à jour par échantillon."""
+    taille_mb : taille des mini-lots (par défaut CFG) ; plus petite = plus de mises à jour par échantillon.
+    mcts : 0 = PPO ; > 0 = AlphaZero (recherche Gumbel de mcts simulations, perte perte_az)."""
+    assert not (mcts and nb_blocs_az), "AlphaZero : pas de blocs contre le modèle Pgx"
+    perte = perte_az if mcts else perte_ppo
     L = len(parts)
     dims = [tailles(p, taille_mb) for p in parts]
 
@@ -228,11 +307,14 @@ def faire_iteration(parts, ents, meme_reseau, idx_az=-1, nb_blocs_az=0, taille_m
         if pool is not None:
             banque = jax.tree_util.tree_map(lambda a, b: jnp.concatenate([a, b]), banque, pool)
         cle, kr = jax.random.split(cle)
-        etats, traj, boot = rollout(banque, sieges, etats, kr, meme_reseau, idx_az, nb_blocs_az)
+        if mcts:
+            etats, traj, boot = rollout_az(banque, sieges, etats, kr, meme_reseau, mcts)
+        else:
+            etats, traj, boot = rollout(banque, sieges, etats, kr, meme_reseau, idx_az, nb_blocs_az)
         adv, ret = gae_par_siege(traj, boot)
         agent = sieges[BLOC_DE[None, :], traj["joueur"]]
         plat = lambda x: x.reshape((T * G,) + x.shape[2:])
-        donnees = {k: plat(traj[k]) for k in ("obs", "masque", "action", "logp")}
+        donnees = {k: plat(traj[k]) for k in (("obs", "masque", "pi") if mcts else ("obs", "masque", "action", "logp"))}
         donnees.update(adv=plat(adv), ret=plat(ret))
         agent = plat(agent)
         nouv_p, nouv_o, infos = [], [], []
@@ -251,7 +333,7 @@ def faire_iteration(parts, ents, meme_reseau, idx_az=-1, nb_blocs_az=0, taille_m
                 perm = jax.random.permutation(kp, m)
                 for b in range(nmb):
                     mb = {k: v[perm[b * tmb:(b + 1) * tmb]] for k, v in d.items()}
-                    (_, inf), gr = jax.value_and_grad(perte_ppo, has_aux=True)(p, mb, ents[n])
+                    (_, inf), gr = jax.value_and_grad(perte, has_aux=True)(p, mb, ents[n])
                     up, o = optimiseur.update(gr, o, p)
                     p = optax.apply_updates(p, up)
                     inf_n.append(inf)
@@ -521,6 +603,11 @@ VARIANTES = {
                   snap=[([0, 1], 5e5)], aides=([2, 3], 1e6, "propre"), apparier=fabriquer_ap_principaux(2, 2)),
 }
 
+# AlphaZero (Gumbel, 8 simulations) avec les mêmes appariements que la variante PPO correspondante
+for _v in ("A", "B", "C_STAB", "PRINC_SP"):
+    VARIANTES[_v + "_AZ"] = dict(VARIANTES[_v], mcts=8,
+                                 desc="AlphaZero Gumbel (8 simulations) ; appariements de " + _v + " : " + VARIANTES[_v]["desc"])
+
 
 @jax.jit
 def moyenner(apprenants, tau):
@@ -660,7 +747,8 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
     if cible is not None:
         lg.P, lg.idx_az = 1, 2
         lg.pool_rempli, lg.pool_info = [True], [("cible", 0)]
-    iteration = faire_iteration(parts, ents, var.get("meme_reseau", False), lg.idx_az, nb_az, var.get("taille_mb"))
+    iteration = faire_iteration(parts, ents, var.get("meme_reseau", False), lg.idx_az, nb_az, var.get("taille_mb"),
+                                var.get("mcts", 0))
     cle = jax.random.PRNGKey(graine)
     cle, ke = jax.random.split(cle)
     etats = init_lot(jax.random.split(ke, G))
@@ -695,7 +783,7 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
         for k, a in enumerate(aides[0]):
             decalage[a] = aides[1] * (1 + k / len(aides[0]))
 
-    f_journal = open(os.path.join(dossier, "journal.jsonl"), "w")
+    f_journal = open(os.path.join(dossier, "journal.jsonl"), "a" if etat_reprise else "w")
 
     def ecrire(d):
         f_journal.write(json.dumps(d) + "\n")
@@ -800,7 +888,7 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
                 reprise=dict(source=reprise, depart=depart) if reprise else None,
                 etat_reprise=dict(source=etat_reprise, coups=coups) if etat_reprise else None, points=points,
                 parts=parts, ents=ents, cfg=CFG,
-                stab={k: var.get(k) for k in ("taille_mb", "pbt", "moyenne", "aimant") if var.get(k)}))
+                stab={k: var.get(k) for k in ("taille_mb", "pbt", "moyenne", "aimant", "mcts") if var.get(k)}))
     print(f"[{nom_var}] parts maximales {['%.3f' % p for p in parts]}", flush=True)
     debut, temps_eval = time.perf_counter(), 0.0
     if journal_eval and not etat_reprise:
