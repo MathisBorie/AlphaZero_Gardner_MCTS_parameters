@@ -1,0 +1,32 @@
+[A_AZ] parts maximales ['1.000']
+[A_AZ   0.0 min |  0.00 M] agent 0 : aléatoire 49%  glouton 9%
+[A_AZ] compilation + 1re itération : 57.1 s
+   it 62 | entropie [0.51] | KL 0.1940 | débit 4,613 coups/s
+[A_AZ   3.7 min |  1.02 M] agent 0 : aléatoire 70%  glouton 43%
+[A_AZ] point de contrôle 1 M (1,015,808 coups, 3.7 min), représentant 0
+   it 123 | entropie [0.14] | KL 0.0363 | débit 5,229 coups/s
+[A_AZ   6.5 min |  2.02 M] agent 0 : aléatoire 76%  glouton 45%
+[A_AZ] point de contrôle 2 M (2,015,232 coups, 6.6 min), représentant 0
+   it 184 | entropie [0.3] | KL 0.0980 | débit 5,479 coups/s
+[A_AZ   9.3 min |  3.01 M] agent 0 : aléatoire 84%  glouton 64%
+   it 245 | entropie [0.45] | KL 0.1686 | débit 5,614 coups/s
+[A_AZ  12.1 min |  4.01 M] agent 0 : aléatoire 80%  glouton 55%
+[A_AZ] point de contrôle 4 M (4,014,080 coups, 12.2 min), représentant 0
+   it 306 | entropie [0.34] | KL 0.0973 | débit 5,698 coups/s
+[A_AZ  14.9 min |  5.01 M] agent 0 : aléatoire 82%  glouton 60%
+   it 367 | entropie [0.36] | KL 0.1044 | débit 5,758 coups/s
+[A_AZ  17.7 min |  6.01 M] agent 0 : aléatoire 82%  glouton 60%
+   it 428 | entropie [0.51] | KL 0.1914 | débit 5,808 coups/s
+[A_AZ  20.5 min |  7.01 M] agent 0 : aléatoire 89%  glouton 72%
+   it 489 | entropie [0.4] | KL 0.1311 | débit 5,838 coups/s
+[A_AZ  23.3 min |  8.01 M] agent 0 : aléatoire 86%  glouton 78%
+[A_AZ] point de contrôle 8 M (8,011,776 coups, 23.3 min), représentant 0
+[A_AZ  23.3 min |  8.01 M] agent 0 : aléatoire 85%  glouton 76%
+[A_AZ] fini en 23.3 min, représentant : agent 0
+modèle Pgx chargé
+5 agents
+A_AZ_b8M_s0_gpu {'aleatoire': '84%', 'glouton': '77%', 'pgx': '29%'}
+pt_1M {'aleatoire': '74%', 'glouton': '43%', 'pgx': '14%'}
+pt_2M {'aleatoire': '71%', 'glouton': '42%', 'pgx': '27%'}
+pt_4M {'aleatoire': '80%', 'glouton': '54%', 'pgx': '25%'}
+pt_8M {'aleatoire': '87%', 'glouton': '75%', 'pgx': '26%'}
