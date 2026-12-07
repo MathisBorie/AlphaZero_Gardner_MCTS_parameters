@@ -2851,7 +2851,7 @@
    "statut": "supprime",
    "pousse": 1796613633.7188091,
    "acc": "gpu",
-   "dernier": "inconnu:om/v1/kernels.kernelsapiservice/getkernelsessionstatus\n\nyou have been rate limited. wait a little while before retrying."
+   "dernier": "inconnu:otebook url (kaggle.com/code/owner/kernel-slug), not from the leaderboard. it can also occur if the notebook is private."
   },
   "ligue-067": {
    "taches": [
@@ -2862,7 +2862,7 @@
    "statut": "supprime",
    "pousse": 1796613946.6643987,
    "acc": "gpu",
-   "dernier": "inconnu:om/v1/kernels.kernelsapiservice/getkernelsessionstatus\n\nyou have been rate limited. wait a little while before retrying."
+   "dernier": "inconnu:otebook url (kaggle.com/code/owner/kernel-slug), not from the leaderboard. it can also occur if the notebook is private."
   },
   "ligue-068": {
    "taches": [
@@ -2895,7 +2895,7 @@
    "statut": "pousse",
    "pousse": 1796617319.527471,
    "acc": "gpu",
-   "dernier": "inconnu:om/v1/kernels.kernelsapiservice/getkernelsessionstatus\n\nyou have been rate limited. wait a little while before retrying."
+   "dernier": "queued"
   },
   "ligue-070": {
    "taches": [
@@ -2915,7 +2915,7 @@
    "statut": "pousse",
    "pousse": 1796617322.1437714,
    "acc": "gpu",
-   "dernier": "inconnu:om/v1/kernels.kernelsapiservice/getkernelsessionstatus\n\nyou have been rate limited. wait a little while before retrying."
+   "dernier": "queued"
   }
  },
  "compteur": 70
