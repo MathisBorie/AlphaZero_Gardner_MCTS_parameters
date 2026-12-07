@@ -72,6 +72,21 @@ def executer(t: dict) -> dict:
     return b
 
 
+@app.function(volumes={"/runs": vol}, timeout=600)
+def lire(ids: list) -> str:
+    """Petits fichiers des tâches finies, lus dans le volume (le téléchargement direct du volume est bloqué ici)."""
+    import base64
+    import gzip
+    vol.reload()
+    res = {}
+    for i in ids:
+        d = pathlib.Path("/runs") / i
+        if not (d / "bilan.json").exists():
+            continue
+        res[i] = {nom: (d / nom).read_text() for nom in PETITS if (d / nom).exists()}
+    return base64.b64encode(gzip.compress(json.dumps(res).encode())).decode()
+
+
 def cmd_lancer(a):
     e = json.loads(ETAT.read_text())
     if a.essai:
@@ -92,35 +107,31 @@ def cmd_lancer(a):
 
 
 def cmd_rapatrier(a):
+    import base64
+    import gzip
     e = json.loads(ETAT.read_text())
-    faits = 0
-    for t in e["file"]:
-        if t.get("acc") != "modal" or t["statut"] == "faite":
-            continue
-        try:
-            b = json.loads(b"".join(vol.read_file(f"{t['id']}/bilan.json")))[0]
-        except Exception:
-            continue
-        d = SORTIES / t["id"]
-        for nom in PETITS:
-            try:
-                contenu = b"".join(vol.read_file(f"{t['id']}/{nom}"))
-            except Exception:
-                continue
+    ids = [t["id"] for t in e["file"] if t.get("acc") == "modal" and t["statut"] == "lancee"] + (a.ids or [])
+    f = modal.Function.from_name("gardner-ligue", "lire")
+    res = json.loads(gzip.decompress(base64.b64decode(f.remote(ids))))
+    for tid, fichiers in res.items():
+        d = SORTIES / tid
+        for nom, contenu in fichiers.items():
             (d / nom).parent.mkdir(parents=True, exist_ok=True)
-            (d / nom).write_bytes(contenu)
-        t["statut"] = "faite" if b["statut"] in ("finie", "entrainee") else "attente"
-        t["noyau"] = "modal"
-        faits += 1
-        print(t["id"], b["statut"], f"{b.get('minutes', 0):.1f} min", flush=True)
+            (d / nom).write_text(contenu)
+        b = json.loads(fichiers["bilan.json"])[0]
+        for t in e["file"]:
+            if t["id"] == tid:
+                t["statut"] = "faite" if b["statut"] in ("finie", "entrainee") else "attente"
+                t["noyau"] = "modal"
+        print(tid, b["statut"], f"{b.get('minutes', 0):.1f} min", flush=True)
     ETAT.write_text(json.dumps(e, indent=1, ensure_ascii=False))
-    print(faits, "rapatriées")
+    print(len(res), "rapatriées sur", len(ids), "demandées")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
     x = sp.add_parser("lancer"); x.add_argument("--ids", nargs="*"); x.add_argument("--essai", action="store_true")
-    sp.add_parser("rapatrier")
+    r = sp.add_parser("rapatrier"); r.add_argument("--ids", nargs="*")
     a = ap.parse_args()
     dict(lancer=cmd_lancer, rapatrier=cmd_rapatrier)[a.cmd](a)

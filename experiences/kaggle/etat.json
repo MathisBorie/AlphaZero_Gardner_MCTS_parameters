@@ -1633,8 +1633,8 @@
    ],
    "prio": 11,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-069"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "C_STAB_b8M_s1_gpu",
@@ -1650,8 +1650,8 @@
    ],
    "prio": 11,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-070"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINC_b8M_s1_gpu",
@@ -1667,8 +1667,8 @@
    ],
    "prio": 11,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-070"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINCN_b8M_s1_gpu",
@@ -1684,8 +1684,8 @@
    ],
    "prio": 11,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-069"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "A_b8M_s2_gpu",
@@ -1701,8 +1701,8 @@
    ],
    "prio": 12,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-069"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "B_b8M_s2_gpu",
@@ -1718,8 +1718,8 @@
    ],
    "prio": 12,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-069"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "C_b8M_s2_gpu",
@@ -1735,8 +1735,8 @@
    ],
    "prio": 12,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-069"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "C_STAB_b8M_s2_gpu",
@@ -1752,8 +1752,8 @@
    ],
    "prio": 12,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-070"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINC_b8M_s2_gpu",
@@ -1769,8 +1769,8 @@
    ],
    "prio": 12,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-069"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINCN_b8M_s2_gpu",
@@ -1786,8 +1786,8 @@
    ],
    "prio": 12,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-070"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "A_b8M_s3_gpu",
@@ -1803,8 +1803,8 @@
    ],
    "prio": 13,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-070"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "B_b8M_s3_gpu",
@@ -1820,8 +1820,8 @@
    ],
    "prio": 13,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-070"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "C_b8M_s3_gpu",
@@ -1837,8 +1837,8 @@
    ],
    "prio": 13,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-070"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "C_STAB_b8M_s3_gpu",
@@ -1854,8 +1854,8 @@
    ],
    "prio": 13,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-069"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINC_b8M_s3_gpu",
@@ -1871,8 +1871,8 @@
    ],
    "prio": 13,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-070"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINCN_b8M_s3_gpu",
@@ -1888,8 +1888,8 @@
    ],
    "prio": 13,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-069"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "A_b8M_s4_gpu",
@@ -1905,8 +1905,8 @@
    ],
    "prio": 14,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-069"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "B_b8M_s4_gpu",
@@ -1922,8 +1922,8 @@
    ],
    "prio": 14,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-069"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "C_b8M_s4_gpu",
@@ -1939,8 +1939,8 @@
    ],
    "prio": 14,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-069"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "C_STAB_b8M_s4_gpu",
@@ -1956,8 +1956,8 @@
    ],
    "prio": 14,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-070"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINC_b8M_s4_gpu",
@@ -1973,8 +1973,8 @@
    ],
    "prio": 14,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-069"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINCN_b8M_s4_gpu",
@@ -1990,8 +1990,8 @@
    ],
    "prio": 14,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-070"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINC2_b8M_s0_gpu",
@@ -2007,8 +2007,8 @@
    ],
    "prio": 10,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-069"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINC2_b8M_s1_gpu",
@@ -2024,8 +2024,8 @@
    ],
    "prio": 11,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-070"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINC2_b8M_s2_gpu",
@@ -2041,8 +2041,8 @@
    ],
    "prio": 12,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-069"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINC2_b8M_s3_gpu",
@@ -2058,8 +2058,8 @@
    ],
    "prio": 13,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-070"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINC2_b8M_s4_gpu",
@@ -2075,8 +2075,8 @@
    ],
    "prio": 14,
    "statut": "lancee",
-   "acc": "gpu",
-   "noyau": "ligue-069"
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "SMOKE_TPU_PRINC",
@@ -2119,8 +2119,9 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "attente",
-   "acc": "gpu"
+   "statut": "lancee",
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINC_SP_b8M_s1_gpu",
@@ -2135,8 +2136,9 @@
     8000000.0
    ],
    "prio": 11,
-   "statut": "attente",
-   "acc": "gpu"
+   "statut": "lancee",
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINC_SP_b8M_s2_gpu",
@@ -2151,8 +2153,9 @@
     8000000.0
    ],
    "prio": 12,
-   "statut": "attente",
-   "acc": "gpu"
+   "statut": "lancee",
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINC_SP_b8M_s3_gpu",
@@ -2167,8 +2170,9 @@
     8000000.0
    ],
    "prio": 13,
-   "statut": "attente",
-   "acc": "gpu"
+   "statut": "lancee",
+   "acc": "modal",
+   "noyau": "modal"
   },
   {
    "id": "PRINC_SP_b8M_s4_gpu",
@@ -2183,8 +2187,9 @@
     8000000.0
    ],
    "prio": 14,
-   "statut": "attente",
-   "acc": "gpu"
+   "statut": "lancee",
+   "acc": "modal",
+   "noyau": "modal"
   }
  ],
  "noyaux": {
@@ -2892,7 +2897,7 @@
     "PRINC2_b8M_s4_gpu",
     "PRINC_b8M_s4_gpu"
    ],
-   "statut": "pousse",
+   "statut": "supprime",
    "pousse": 1796617319.527471,
    "acc": "gpu",
    "dernier": "queued"
@@ -2912,7 +2917,7 @@
     "C_STAB_b8M_s4_gpu",
     "PRINCN_b8M_s4_gpu"
    ],
-   "statut": "pousse",
+   "statut": "supprime",
    "pousse": 1796617322.1437714,
    "acc": "gpu",
    "dernier": "queued"
