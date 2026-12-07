@@ -1422,7 +1422,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 0,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-063"
   },
   {
@@ -2734,10 +2734,11 @@
    "taches": [
     "PRINC_SP_b6M_s1"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796608184.1380515,
    "acc": "cpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796618883.90533
   },
   "ligue-064": {
    "taches": [
