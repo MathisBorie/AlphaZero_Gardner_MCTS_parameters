@@ -123,7 +123,7 @@ def echelle(agents, bases, dossier):
     from matplotlib.lines import Line2D
     ax.legend([Line2D([], [], marker="o", ls="", ms=10, color=teintes[b]) for b in BUDGETS], BUDGETS,
               title="budget (chiffre = graine, trait = moyenne)", loc="upper left", ncol=4, fontsize=10)
-    ax.set_title("Échelle d'Elo — les 160 agents (8 versions × 5 graines × 4 budgets) et les baselines", fontsize=14)
+    ax.set_title(f"Échelle d'Elo — les {len(agents)} agents ({len(VERSIONS)} versions × 5 graines × 4 budgets) et les baselines", fontsize=14)
     fig.tight_layout(); fig.savefig(pathlib.Path(dossier) / "elo_echelle_graines.png", dpi=150); plt.close(fig)
 
 
@@ -157,7 +157,7 @@ def echelle_moyenne(agents, bases, dossier):
     from matplotlib.lines import Line2D
     ax.legend([Line2D([], [], marker="o", ls="", ms=10, color=teintes[b]) for b in BUDGETS], BUDGETS,
               title="budget (point = moyenne des 5 graines, barre = ± 1 écart-type)", loc="upper left", ncol=4, fontsize=10)
-    ax.set_title("Échelle d'Elo — 8 versions × 4 budgets (5 graines fusionnées) et baselines", fontsize=14)
+    ax.set_title(f"Échelle d'Elo — {len(VERSIONS)} versions × 4 budgets (5 graines fusionnées) et baselines", fontsize=14)
     fig.tight_layout(); fig.savefig(pathlib.Path(dossier) / "elo_echelle.png", dpi=150); plt.close(fig)
 
 
