@@ -173,9 +173,9 @@ LEXIQUE = [
     ("Apprenant", "Un réseau qui s'entraîne : ses poids changent au fil des parties. Une version en a de 1 à 5. "
      "<b>Chaque apprenant n'apprend que des coups qu'il a joués lui-même.</b>"),
     ("Self-play", "L'apprenant joue contre lui-même : il tient les deux camps, donc il apprend de tous les coups de la partie."),
-    ("Itération, bloc", "À chaque itération, 512 parties sont jouées en parallèle, réparties en 16 blocs de 32. Chaque bloc "
-     "oppose deux joueurs (le camp blanc est tiré au hasard). Une version se définit surtout par « qui joue contre qui » "
-     "dans ces 16 blocs."),
+    ("Itération, bloc", "512 parties tournent en parallèle, réparties en 16 blocs de 32. Une itération = chaque partie "
+     "avance de 32 coups (512 × 32 = 16 384 coups), puis PPO met à jour les poids. On recommence <b>489 fois</b> pour "
+     "atteindre 8 M coups. À chaque itération, on retire « qui joue contre qui » dans les 16 blocs."),
     ("Instantané, pool", "Un instantané est une copie figée d'un apprenant (il n'apprend plus), prise à intervalles "
      "réguliers. Le pool garde les 16 derniers : ce sont des adversaires « du passé »."),
     ("PFSP", "Façon de tirer un adversaire dans le pool : plus souvent ceux contre qui on a un mauvais score "
@@ -229,6 +229,22 @@ def main():
         "Comme chaque apprenant n'apprend que de ses propres coups, <b>la surface bleu foncé est la part des parties "
         "qui entraîne réellement l'agent évalué</b>. En self-play (carré tout bleu), il apprend des deux camps ; contre "
         "un aide ou un instantané, d'un seul. Cette part est donnée sous chaque schéma.", S["p"]))
+    st.append(Paragraph("Combien de fois ce schéma est-il répété ?", S["h2"]))
+    st.append(tableau(["", "Valeur"], [
+        ["Parties en parallèle", "512 (16 blocs × 32)"],
+        ["Une itération", "chaque partie avance de 32 coups : 512 × 32 = 16 384 coups, puis mise à jour des poids"],
+        ["Nombre d'itérations", "<b>489</b> (8 M ÷ 16 384), identique pour toutes les versions"],
+        ["Tirage de « qui joue contre qui »", "refait à chaque itération : les pourcentages des schémas sont des moyennes "
+         "sur les 489 itérations (aides, instantanés et membres changent d'une fois à l'autre)"],
+        ["Longueur d'une partie", "environ 70 coups au début de l'entraînement, 45 à 55 à la fin : une partie dure donc "
+         "2 à 3 itérations"],
+        ["Parties jouées par run", "environ 180 000 (de 163 000 à 216 000 selon la version et la graine)"],
+    ], S, [4.6 * cm, 12.8 * cm]))
+    st.append(Paragraph(
+        "Détail d'implémentation : une partie n'est pas arrêtée à la fin d'une itération, elle continue à la suivante. "
+        "Comme l'appariement est retiré entre-temps, une partie commencée par exemple contre un aide peut se terminer "
+        "contre un instantané. Cela ne change rien pour A (toujours du self-play) et touche toutes les autres versions de "
+        "la même façon ; les proportions des schémas restent exactes en nombre de coups.", S["note"]))
 
     for k, v in enumerate(ORDRE):
         d = VERSIONS[v]
