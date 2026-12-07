@@ -1,0 +1,50 @@
+{
+ "A_s0@8M": {
+  "fichier": "A_s0_8M.pkl.gz",
+  "elo": 591
+ },
+ "B_s2@8M": {
+  "fichier": "B_s2_8M.pkl.gz",
+  "elo": 604
+ },
+ "C_STAB_s3@8M": {
+  "fichier": "C_STAB_s3_8M.pkl.gz",
+  "elo": 550
+ },
+ "C_s0@8M": {
+  "fichier": "C_s0_8M.pkl.gz",
+  "elo": 306
+ },
+ "PRINC2_s2@8M": {
+  "fichier": "PRINC2_s2_8M.pkl.gz",
+  "elo": 563
+ },
+ "PRINCN_s1@8M": {
+  "fichier": "PRINCN_s1_8M.pkl.gz",
+  "elo": 582
+ },
+ "PRINC_AIDES_s2@8M": {
+  "fichier": "PRINC_AIDES_s2_8M.pkl.gz",
+  "elo": 440
+ },
+ "PRINC_SP_s2@8M": {
+  "fichier": "PRINC_SP_s2_8M.pkl.gz",
+  "elo": 568
+ },
+ "PRINC_s1@8M": {
+  "fichier": "PRINC_s1_8M.pkl.gz",
+  "elo": 590
+ },
+ "B_s2@1M": {
+  "fichier": "B_s2_1M.pkl.gz",
+  "elo": 289
+ },
+ "B_s2@2M": {
+  "fichier": "B_s2_2M.pkl.gz",
+  "elo": 370
+ },
+ "B_s2@4M": {
+  "fichier": "B_s2_4M.pkl.gz",
+  "elo": 448
+ }
+}

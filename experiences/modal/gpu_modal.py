@@ -99,6 +99,22 @@ def lister() -> dict:
     return out
 
 
+@app.function(volumes={"/runs": vol}, timeout=600)
+def poids_morceau(dossier: str, k: int = 0, taille: int = 700_000) -> dict:
+    """Poids du représentant d'un run (dossier relatif à /runs), en numpy float16 picklé + gzip, découpé en morceaux
+    (les gros résultats passent par un hôte de téléchargement bloqué ici)."""
+    import base64, gzip, pickle
+    import numpy as np
+    import jax
+    d = pathlib.Path("/runs") / dossier
+    rep = json.loads((d / "resume.json").read_text()).get("representant", 0)
+    p = pickle.load(open(d / "final.pkl", "rb"))
+    p = jax.tree_util.tree_map(lambda x: np.asarray(x).astype(np.float16), p[rep])   # final.pkl : liste par apprenant
+    b = base64.b64encode(gzip.compress(pickle.dumps(p))).decode()
+    n = (len(b) + taille - 1) // taille
+    return dict(n=n, morceau=b[k * taille:(k + 1) * taille], representant=rep)
+
+
 # ----------------------------------------------------------------------------- tournoi Elo
 ENV_GPU = dict(JAX_PLATFORMS="cuda,cpu", XLA_PYTHON_CLIENT_PREALLOCATE="false", DOSSIER_PGX="/root/code/baselines")
 _MOTEUR = {}

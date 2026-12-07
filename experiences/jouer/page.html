@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Gardner 5×5 — jouer contre nos agents</title>
+<style>
+  :root { --clair:#eed9b6; --fonce:#b58863; --sel:#f6e05e; --cible:rgba(40,90,170,.45); --dernier:rgba(255,215,0,.35); }
+  * { box-sizing:border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin:0; background:#f4f2ee; color:#222; }
+  header { padding:14px 24px; background:#1f2a3a; color:#fff; }
+  header h1 { margin:0; font-size:19px; font-weight:600; }
+  main { display:flex; gap:28px; padding:24px; flex-wrap:wrap; }
+  .commandes { display:flex; gap:10px; flex-wrap:wrap; align-items:end; margin-bottom:14px; }
+  label { font-size:12px; color:#555; display:flex; flex-direction:column; gap:3px; }
+  select, button { font-size:14px; padding:6px 10px; border-radius:6px; border:1px solid #bbb; background:#fff; }
+  button { cursor:pointer; }
+  button.primaire { background:#1f5aa6; color:#fff; border-color:#1f5aa6; }
+  #plateau { display:grid; grid-template-columns: 24px repeat(5, 84px); grid-template-rows: repeat(5, 84px) 24px; }
+  .case { display:flex; align-items:center; justify-content:center; font-size:60px; line-height:1; cursor:pointer;
+          user-select:none; position:relative; }
+  .case.clair { background:var(--clair); } .case.fonce { background:var(--fonce); }
+  .case.dernier::before { content:""; position:absolute; inset:0; background:var(--dernier); }
+  .case.sel::before { content:""; position:absolute; inset:0; background:var(--sel); opacity:.75; }
+  .case.cible::after { content:""; position:absolute; width:26px; height:26px; border-radius:50%; background:var(--cible); }
+  .case.cible.prise::after { width:76px; height:76px; background:none; border:5px solid var(--cible); }
+  .piece { position:relative; z-index:1; }
+  .piece.b { color:#fff; text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 1px #000; }
+  .piece.n { color:#111; }
+  .coord { font-size:12px; color:#666; display:flex; align-items:center; justify-content:center; }
+  #statut { margin:12px 0 0; font-size:16px; font-weight:600; min-height:22px; }
+  .panneau { background:#fff; border-radius:10px; padding:14px 18px; box-shadow:0 1px 3px rgba(0,0,0,.08); min-width:300px; }
+  .panneau h2 { font-size:14px; margin:0 0 8px; color:#1f2a3a; }
+  #journal { font-family: ui-monospace, Menlo, monospace; font-size:13px; max-height:260px; overflow:auto; }
+  #journal div { padding:2px 0; }
+  .barre { height:8px; background:#1f5aa6; border-radius:4px; }
+  .ligne-top { display:grid; grid-template-columns: 80px 1fr 44px; gap:8px; align-items:center; font-size:13px; margin:3px 0; }
+  #promo { display:none; gap:6px; margin-top:10px; }
+  .note { font-size:12px; color:#666; margin-top:10px; max-width:470px; }
+</style>
+</head>
+<body>
+<header><h1>Échecs de Gardner 5×5 — joue contre nos agents</h1></header>
+<main>
+  <section style="max-width:470px">
+    <div class="commandes">
+      <label>Adversaire <select id="agent"></select></label>
+      <label>Tu joues <select id="couleur"><option value="blancs">les blancs</option><option value="noirs">les noirs</option></select></label>
+      <label>Style de l'IA
+        <select id="temperature">
+          <option value="0.5">comme au tournoi (T = 0,5)</option>
+          <option value="0">toujours son meilleur coup (T = 0)</option>
+          <option value="1">plus varié (T = 1)</option>
+        </select></label>
+      <button class="primaire" id="nouvelle">Nouvelle partie</button>
+      <button id="annuler">Annuler mon coup</button>
+    </div>
+    <div id="plateau"></div>
+    <div id="promo">Promotion :
+      <button data-p="D">Dame</button><button data-p="T">Tour</button><button data-p="F">Fou</button><button data-p="C">Cavalier</button>
+    </div>
+    <div id="statut"></div>
+    <div class="note">Clique sur une de tes pièces puis sur sa case d'arrivée. Pas de roque ni de prise en passant ; un pion avance d'une seule case ;
+      partie nulle après 256 demi-coups, par répétition, matériel insuffisant ou pat.</div>
+  </section>
+  <section style="display:flex; flex-direction:column; gap:16px; width:380px;">
+    <div class="panneau"><h2>Ce que pense l'IA (son dernier coup)</h2><div id="analyse">—</div></div>
+    <div class="panneau"><h2>Coups joués</h2><div id="journal"></div></div>
+  </section>
+</main>
+<script>
+const SYMB = {1:"♟", 2:"♞", 3:"♝", 4:"♜", 5:"♛", 6:"♚"};
+let vue = null, choisie = null, enAttentePromo = null;
+
+async function api(chemin, corps) {
+  const r = await fetch(chemin, corps === undefined ? {} :
+    {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(corps)});
+  return r.json();
+}
+
+function nomCase(x) { return "abcde"[Math.floor(x / 5)] + (x % 5 + 1); }
+
+function dessiner() {
+  const pl = document.getElementById("plateau");
+  pl.innerHTML = "";
+  const noirEnBas = vue.humain === 1;
+  const rangs = noirEnBas ? [0,1,2,3,4] : [4,3,2,1,0];
+  const cols = noirEnBas ? [4,3,2,1,0] : [0,1,2,3,4];
+  const dernier = vue.journal.length ? vue.journal[vue.journal.length - 1] : null;
+  const cibles = choisie === null ? [] : vue.coups.filter(c => c.de === choisie).map(c => c.vers);
+  for (const r of rangs) {
+    const lab = document.createElement("div"); lab.className = "coord"; lab.textContent = r + 1; pl.appendChild(lab);
+    for (const c of cols) {
+      const x = c * 5 + r, v = vue.plateau[x];
+      const d = document.createElement("div");
+      d.className = "case " + ((c + r) % 2 === 0 ? "fonce" : "clair");
+      if (dernier && (x === dernier.de || x === dernier.vers)) d.classList.add("dernier");
+      if (x === choisie) d.classList.add("sel");
+      if (cibles.includes(x)) { d.classList.add("cible"); if (v !== 0) d.classList.add("prise"); }
+      if (v !== 0) {
+        const s = document.createElement("span");
+        s.className = "piece " + (v > 0 ? "b" : "n"); s.textContent = SYMB[Math.abs(v)]; d.appendChild(s);
+      }
+      d.onclick = () => clic(x);
+      pl.appendChild(d);
+    }
+  }
+  pl.appendChild(document.createElement("div"));
+  for (const c of cols) { const l = document.createElement("div"); l.className = "coord"; l.textContent = "abcde"[c]; pl.appendChild(l); }
+
+  const st = document.getElementById("statut");
+  if (vue.fini) st.textContent = vue.resultat;
+  else st.textContent = (vue.trait === vue.humain ? "À toi de jouer" : "L'IA réfléchit…") +
+                        (vue.trait === 0 ? " (blancs)" : " (noirs)");
+
+  document.getElementById("journal").innerHTML = vue.journal.map((j, i) =>
+    `<div>${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${j.coup} <span style="color:#888">(${j.auteur === "ia" ? "IA" : "toi"})</span></div>`).join("");
+  const jr = document.getElementById("journal"); jr.scrollTop = jr.scrollHeight;
+
+  const an = document.getElementById("analyse");
+  if (!vue.analyse) an.textContent = "—";
+  else {
+    const v = vue.analyse.valeur;
+    an.innerHTML = `<div style="margin-bottom:8px">Évaluation de la position (de son point de vue) :
+      <b>${v >= 0 ? "+" : ""}${v.toFixed(2)}</b> <span style="color:#777">(−1 perdu, +1 gagné)</span></div>` +
+      vue.analyse.top.map(t => `<div class="ligne-top"><span>${t.coup}</span>
+        <div class="barre" style="width:${Math.max(2, 100 * t.p)}%"></div><span>${Math.round(100 * t.p)} %</span></div>`).join("");
+  }
+}
+
+function clic(x) {
+  if (vue.fini || vue.trait !== vue.humain) return;
+  if (choisie !== null) {
+    const possibles = vue.coups.filter(c => c.de === choisie && c.vers === x);
+    if (possibles.length === 1) { jouer(possibles[0].action); return; }
+    if (possibles.length > 1) { enAttentePromo = possibles; document.getElementById("promo").style.display = "flex"; return; }
+  }
+  choisie = vue.coups.some(c => c.de === x) ? x : null;
+  dessiner();
+}
+
+async function jouer(action) {
+  choisie = null; enAttentePromo = null; document.getElementById("promo").style.display = "none";
+  vue.trait = 1 - vue.humain; dessiner();
+  vue = await api("/api/jouer", {action}); dessiner();
+}
+
+document.querySelectorAll("#promo button").forEach(b => b.onclick = () => {
+  const c = enAttentePromo && enAttentePromo.find(c => c.promo === b.dataset.p);
+  if (c) jouer(c.action);
+});
+
+document.getElementById("nouvelle").onclick = async () => {
+  choisie = null;
+  document.getElementById("statut").textContent = "Chargement de l'agent…";
+  vue = await api("/api/nouvelle", {agent: document.getElementById("agent").value,
+    couleur: document.getElementById("couleur").value, temperature: +document.getElementById("temperature").value});
+  dessiner();
+};
+document.getElementById("annuler").onclick = async () => { choisie = null; vue = await api("/api/annuler", {}); dessiner(); };
+
+(async () => {
+  const agents = await api("/api/agents");
+  document.getElementById("agent").innerHTML = agents.map(a =>
+    `<option value="${a.nom}">${a.nom === "pgx" ? "Pgx (modèle AlphaZero de référence)" : a.nom.replace("@", " à ") + " — Elo " + a.elo}</option>`).join("");
+  vue = await api("/api/etat");
+  document.getElementById("agent").value = vue.agent;
+  dessiner();
+})();
+</script>
+</body>
+</html>

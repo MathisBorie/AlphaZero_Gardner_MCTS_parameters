@@ -38,6 +38,18 @@ def queue_logs(ids: list, n: int = 5) -> dict:
     return out
 
 
+@app.function(volumes={"/runs": vol}, timeout=600)
+def fichiers(chemins: list) -> dict:
+    """Octets bruts (base64) de fichiers du volume, chemins relatifs à /runs (ex. poids pour jouer contre un agent)."""
+    vol.reload()
+    out = {}
+    for c in chemins:
+        f = pathlib.Path("/runs") / c
+        if f.exists():
+            out[c] = base64.b64encode(f.read_bytes()).decode()
+    return out
+
+
 if __name__ == "__main__":
     subprocess.run([sys.executable, "-m", "modal", "deploy", str(pathlib.Path(__file__).resolve())], check=True,
                    stdout=subprocess.DEVNULL)
