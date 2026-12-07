@@ -1,0 +1,10 @@
+[A] parts maximales ['1.000']
+[A   0.0 min |  0.00 M] agent 0 : aléatoire 49%  glouton 9%
+[A] compilation + 1re itération : 69.2 s
+[A] point de contrôle 0.1 M (114,688 coups, 1.2 min), représentant 0
+[A   1.3 min |  0.21 M] agent 0 : aléatoire 78%  glouton 19%
+[A] fini en 1.3 min, représentant : agent 0
+modèle Pgx chargé
+2 agents
+SMOKE_MODAL_A {'aleatoire': '71%', 'glouton': '24%', 'pgx': '18%'}
+pt_0.1M {'aleatoire': '61%', 'glouton': '12%', 'pgx': '14%'}
