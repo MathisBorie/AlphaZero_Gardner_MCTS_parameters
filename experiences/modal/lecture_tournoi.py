@@ -27,6 +27,17 @@ def lire_tournoi() -> str:
     return base64.b64encode(gzip.compress(json.dumps(res).encode())).decode()
 
 
+@app.function(volumes={"/runs": vol}, timeout=300)
+def queue_logs(ids: list, n: int = 5) -> dict:
+    """Dernières lignes de log.txt des runs (suivi des entraînements en cours)."""
+    vol.reload()
+    out = {}
+    for i in ids:
+        f = pathlib.Path("/runs") / i / "log.txt"
+        out[i] = f.read_text().splitlines()[-n:] if f.exists() else ["(pas encore de log.txt)"]
+    return out
+
+
 if __name__ == "__main__":
     subprocess.run([sys.executable, "-m", "modal", "deploy", str(pathlib.Path(__file__).resolve())], check=True,
                    stdout=subprocess.DEVNULL)
