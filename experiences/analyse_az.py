@@ -103,6 +103,7 @@ def tableaux(e, A, M, B):
 
 def figures(A, M, B, dossier):
     import matplotlib
+    import matplotlib.ticker
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     dossier = pathlib.Path(dossier)
@@ -151,6 +152,7 @@ def figures(A, M, B, dossier):
         for b, x in B.items():
             ax.axhline(x["elo"], color=GRIS, lw=.8, ls="--")
         ax.set_xscale("log")
+        ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
         ax.set_title(v)
         ax.set_xlabel("minutes de T4 (échelle log)")
         ax.grid(alpha=.2, which="both")
