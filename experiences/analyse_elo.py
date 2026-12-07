@@ -87,7 +87,40 @@ def figures(agents, bases, dossier):
     ax.set_xlabel("Elo (IC 95 % bootstrap)"); ax.grid(axis="x", alpha=.2)
     ax.set_title("Agents à 8 M (bleu) et baselines (rouge)")
     fig.tight_layout(); fig.savefig(dossier / "elo_classement_8M.png", dpi=150); plt.close(fig)
-    print("\nfigures :", dossier / "elo_budget.png", dossier / "elo_classement_8M.png")
+    echelle(agents, bases, dossier)
+    print("\nfigures :", dossier / "elo_budget.png", dossier / "elo_classement_8M.png", dossier / "elo_echelle.png")
+
+
+def echelle(agents, bases, dossier):
+    """Échelle d'Elo : une colonne par version, 4 sous-colonnes (budgets), chaque graine = un point numéroté."""
+    import matplotlib.pyplot as plt
+    teintes = {"1M": "#c6dbef", "2M": "#6baed6", "4M": "#2171b5", "8M": "#08306b"}   # séquentiel : budget croissant
+    fig, ax = plt.subplots(figsize=(16, 11))
+    for b, x in bases.items():
+        ax.axhline(x["elo"], color="#c0392b", lw=1, ls="--", zorder=0)
+        ax.text(len(VERSIONS) - .45, x["elo"], f"{NOM_BASE.get(b, b)}  {x['elo']:.0f}", color="#c0392b",
+                va="center", fontsize=10, fontweight="bold", bbox=dict(fc="white", ec="none", pad=1))
+    for k, v in enumerate(VERSIONS):
+        if k % 2:
+            ax.axvspan(k - .5, k + .5, color="#f3f3f3", zorder=-1)
+        for ib, b in enumerate(BUDGETS):
+            xb = k - .33 + ib * .22
+            ys = [agents[(v, s, b)]["elo"] for s in range(5) if (v, s, b) in agents]
+            ax.plot([xb - .08, xb + .08], [np.mean(ys)] * 2, color=teintes[b], lw=3, zorder=2)
+            for s in range(5):
+                if (v, s, b) in agents:
+                    y = agents[(v, s, b)]["elo"]
+                    ax.scatter(xb, y, s=95, color=teintes[b], edgecolor="white", lw=1.2, zorder=3)
+                    ax.text(xb, y, str(s), ha="center", va="center", fontsize=6.5, zorder=4,
+                            color="white" if b in ("4M", "8M") else "#08306b")
+    ax.set_xticks(range(len(VERSIONS)), VERSIONS, fontsize=12)
+    ax.set_xlim(-.6, len(VERSIONS) + .9)
+    ax.set_ylabel("Elo (aléatoire = 0)", fontsize=12); ax.grid(axis="y", alpha=.25)
+    from matplotlib.lines import Line2D
+    ax.legend([Line2D([], [], marker="o", ls="", ms=10, color=teintes[b]) for b in BUDGETS], BUDGETS,
+              title="budget (chiffre = graine, trait = moyenne)", loc="upper left", ncol=4, fontsize=10)
+    ax.set_title("Échelle d'Elo — les 160 agents (8 versions × 5 graines × 4 budgets) et les baselines", fontsize=14)
+    fig.tight_layout(); fig.savefig(pathlib.Path(dossier) / "elo_echelle.png", dpi=150); plt.close(fig)
 
 
 if __name__ == "__main__":
