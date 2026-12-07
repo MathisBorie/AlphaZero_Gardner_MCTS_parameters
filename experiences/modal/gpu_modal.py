@@ -22,8 +22,9 @@ SORTIES = EXP / "runs_kaggle" / "modal"
 BASELINE = ICI / "baselines"                      # gardner_chess_v0.ckpt (non versionné, copié du jeu Kaggle)
 
 image = (modal.Image.debian_slim(python_version="3.11")
-         .pip_install("jax[cuda12]", "pgx==2.6.0", "flax", "optax", "dm-haiku")
+         .pip_install("jax[cuda12]", "pgx==2.6.0", "flax", "optax", "dm-haiku", "mctx")
          .add_local_file(EXP / "ligue.py", "/root/code/ligue.py")
+         .add_local_file(EXP / "tournoi_elo.py", "/root/code/tournoi_elo.py")
          .add_local_dir(BASELINE, "/root/code/baselines"))
 vol = modal.Volume.from_name("gardner-runs", create_if_missing=True)
 app = modal.App("gardner-ligue", image=image)
@@ -85,6 +86,102 @@ def lire(ids: list) -> str:
             continue
         res[i] = {nom: (d / nom).read_text() for nom in PETITS if (d / nom).exists()}
     return base64.b64encode(gzip.compress(json.dumps(res).encode())).decode()
+
+
+# ----------------------------------------------------------------------------- tournoi Elo
+ENV_GPU = dict(JAX_PLATFORMS="cuda,cpu", XLA_PYTHON_CLIENT_PREALLOCATE="false", DOSSIER_PGX="/root/code/baselines")
+_MOTEUR = {}
+
+
+def _moteur():
+    import os
+    os.environ.update(ENV_GPU)
+    sys.path.insert(0, "/root/code")
+    if "m" not in _MOTEUR:
+        import tournoi_elo as TE
+        _MOTEUR["m"] = TE.moteur("/runs")
+    return _MOTEUR["m"]
+
+
+@app.function(gpu="T4", timeout=3 * 3600, volumes={"/runs": vol}, max_containers=10)
+def tournoi_travail(morceau) -> list:
+    t, entrees = morceau
+    _, _, jouer = _moteur()
+    return jouer(t, [tuple(e) for e in entrees])
+
+
+@app.function(gpu="T4", timeout=3600, volumes={"/runs": vol})
+def tournoi_essai() -> dict:
+    """Temps d'un lot de chaque type (compilation comprise / à chaud)."""
+    import time
+    noms, N, jouer = _moteur()
+    import tournoi_elo as TE
+    out = dict(joueurs=len(noms), reseaux=N)
+    for t in ["nn"] + TE.BASES + ["bb"]:
+        if t == "nn":
+            e = [(0, N - 1)] * TE.LOT[t]
+        elif t == "bb":
+            e = [(noms.index("aleatoire"), noms.index("glouton"))]
+        else:
+            e = [(N - 1, noms.index(t))] * TE.LOT[t]
+        t0 = time.time(); r1 = jouer(t, e); t1 = time.time(); jouer(t, e); t2 = time.time()
+        out[t] = dict(premier=round(t1 - t0, 1), chaud=round(t2 - t1, 1), parties=len(e) * TE.PARTIES_UNITE,
+                      vnd=[sum(x[k] for x in r1) for k in (2, 3, 4)])
+        print(t, out[t], flush=True)
+    return out
+
+
+@app.function(timeout=12 * 3600, volumes={"/runs": vol})
+def tournoi_chef(parties_phase2: int = 100000, tours: int = 3) -> str:
+    """Orchestration côté Modal : phase 1 (toutes les paires), puis tours de phase 2 au prorata de p(1-p)."""
+    import os
+    import numpy as np
+    sys.path.insert(0, "/root/code")
+    import tournoi_elo as TE
+    vol.reload()
+    noms = TE.joueurs("/runs")
+    M, ref = len(noms), noms.index("aleatoire")
+    d = pathlib.Path("/runs/tournoi"); d.mkdir(exist_ok=True)
+    fres = d / "resultats.json"
+    resultats = json.loads(fres.read_text())["resultats"] if fres.exists() else []
+    etat = json.loads((d / "etat.json").read_text()) if (d / "etat.json").exists() else dict(fait=0)
+    rng = np.random.default_rng(etat["fait"])
+
+    def sauver(phase):
+        S, n = TE.agreger(resultats, M)
+        R = TE.bradley_terry(S, n, ref)
+        fres.write_text(json.dumps(dict(noms=noms, resultats=resultats)))
+        (d / "elo.json").write_text(json.dumps(dict(noms=noms, elo=R.tolist(), parties=n.sum(1).tolist(), phase=phase)))
+        (d / "etat.json").write_text(json.dumps(dict(fait=phase)))
+        vol.commit()
+        print("phase", phase, "parties", int(n.sum() / 2), flush=True)
+        return R
+
+    plans = [("phase1", None)] + [("phase2", k) for k in range(tours)]
+    R = None
+    for k, (nom, _) in enumerate(plans):
+        if k < etat["fait"]:
+            continue
+        if nom == "phase1":
+            paires = TE.phase1(noms)
+        else:
+            if R is None:
+                R = TE.bradley_terry(*TE.agreger(resultats, M), ref)
+            paires = TE.phase2(noms, R, parties_phase2 / tours, rng)
+        morceaux = TE.decouper(noms, paires)
+        print(nom, len(paires), "paires,", len(morceaux), "morceaux", flush=True)
+        for r in tournoi_travail.map(morceaux, return_exceptions=True):
+            if isinstance(r, Exception):
+                print("ERREUR", repr(r)[:300], flush=True)
+                continue
+            resultats.extend(r)
+        R = sauver(k + 1)
+    lo, hi = TE.bootstrap(resultats, M, ref)
+    S, n = TE.agreger(resultats, M)
+    (d / "elo.json").write_text(json.dumps(dict(noms=noms, elo=R.tolist(), bas=lo.tolist(), haut=hi.tolist(),
+                                                parties=n.sum(1).tolist(), phase="fini")))
+    vol.commit()
+    return "fini"
 
 
 def cmd_lancer(a):
