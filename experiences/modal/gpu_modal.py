@@ -144,13 +144,20 @@ def tournoi_essai(types: list = None) -> dict:
     noms, N, jouer = _moteur()
     import tournoi_elo as TE
     out = dict(joueurs=len(noms), reseaux=N)
+    mc = [k for k, n in enumerate(noms) if TE.genre(n) == "m"]
     for t in types or (["nn"] + TE.BASES + ["bb"]):
         if t == "nn":
-            e = [(0, N - 1)] * TE.LOT[t]
+            e = [(0, N - 1)] * TE.lot_de(t)
+        elif t == "nm":
+            e = [(mc[0], N - 1)] * TE.lot_de(t)
+        elif t == "mm":
+            e = [(mc[0], mc[-1])] * TE.lot_de(t)
         elif t == "bb":
             e = [(noms.index("aleatoire"), noms.index("glouton"))]
+        elif t.startswith("m:"):
+            e = [(mc[-1], noms.index(t[2:]))] * TE.lot_de(t)
         else:
-            e = [(N - 1, noms.index(t))] * TE.LOT[t]
+            e = [(N - 1, noms.index(t))] * TE.lot_de(t)
         t0 = time.time(); r1 = jouer(t, e); t1 = time.time(); jouer(t, e); t2 = time.time()
         out[t] = dict(premier=round(t1 - t0, 1), chaud=round(t2 - t1, 1), parties=len(e) * TE.PARTIES_UNITE,
                       vnd=[sum(x[k] for x in r1) for k in (2, 3, 4)])
@@ -212,7 +219,7 @@ def tournoi_chef(parties_phase2: int = 100000, tours: int = 3) -> str:
 
 
 @app.function(timeout=12 * 3600, volumes={"/runs": vol})
-def tournoi_complement(parties_phase2: int = 30000, tours: int = 2) -> str:
+def tournoi_complement(parties_phase2: int = 30000, tours: int = 2, partenaires_mcts: int = None) -> str:
     """Ajoute au tournoi les joueurs nouveaux du volume : leurs paires contre tout le monde (1 unité), puis des tours
     au prorata de p(1-p) restreints aux paires qui les touchent. Les anciens résultats sont gardés (réindexés par nom)."""
     import numpy as np
@@ -233,7 +240,7 @@ def tournoi_complement(parties_phase2: int = 30000, tours: int = 2) -> str:
     R = None
     for k in range(tours + 1):
         if k == 0:
-            paires = TE.phase1(noms, sous=nouveaux)
+            paires = TE.phase1(noms, sous=nouveaux, rng=rng, partenaires_mcts=partenaires_mcts)
         else:
             R = TE.bradley_terry(*TE.agreger(resultats, M), ref)
             paires = TE.phase2(noms, R, parties_phase2 / tours, rng, sous=nouveaux)
