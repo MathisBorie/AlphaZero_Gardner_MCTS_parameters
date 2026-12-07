@@ -1402,7 +1402,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 0,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-061"
   },
   {
@@ -2694,10 +2694,11 @@
    "taches": [
     "PRINCMIX_b6M_s1"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796602713.2517564,
    "acc": "cpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796616860.4686108
   },
   "ligue-062": {
    "taches": [
