@@ -285,7 +285,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 0,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-064"
   },
   {
@@ -1412,7 +1412,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 0,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-062"
   },
   {
@@ -2725,10 +2725,11 @@
    "taches": [
     "PRINC_SP_b6M_s0"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796608181.631385,
    "acc": "cpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796623814.264131
   },
   "ligue-063": {
    "taches": [
@@ -2744,10 +2745,11 @@
    "taches": [
     "PRINC_b6M_s1"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796608496.8542745,
    "acc": "cpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796622889.865951
   },
   "ligue-065": {
    "taches": [
