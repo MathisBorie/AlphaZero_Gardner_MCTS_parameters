@@ -51,20 +51,25 @@ def joueurs(racine):
 
 
 # ----------------------------------------------------------------------------- appariements
-def phase1(noms):
-    return [(i, j, 1) for i in range(len(noms)) for j in range(i + 1, len(noms))]
+def phase1(noms, sous=None):
+    """Toutes les paires (1 unité) ; avec sous : seulement celles qui touchent un joueur de sous (tournoi complémentaire)."""
+    return [(i, j, 1) for i in range(len(noms)) for j in range(i + 1, len(noms))
+            if sous is None or i in sous or j in sous]
 
 
 def proba(R):
     return 1 / (1 + 10 ** (-(R[:, None] - R[None, :]) / 400))
 
 
-def phase2(noms, R, parties, rng):
-    """Unités en plus, au prorata de p(1-p), arrondi stochastique."""
+def phase2(noms, R, parties, rng, sous=None):
+    """Unités en plus, au prorata de p(1-p), arrondi stochastique (avec sous : paires touchant sous uniquement)."""
     p = proba(np.asarray(R))
     w = p * (1 - p)
     iu = np.triu_indices(len(noms), 1)
     w = w[iu]
+    if sous is not None:
+        garde = np.isin(iu[0], list(sous)) | np.isin(iu[1], list(sous))
+        w = np.where(garde, w, 0.0)
     u = parties / PARTIES_UNITE * w / w.sum()
     k = np.floor(u + rng.random(u.shape)).astype(int)
     paires = [(int(i), int(j), int(n)) for i, j, n in zip(iu[0], iu[1], k) if n > 0]

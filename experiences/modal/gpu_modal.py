@@ -195,6 +195,51 @@ def tournoi_chef(parties_phase2: int = 100000, tours: int = 3) -> str:
     return "fini"
 
 
+@app.function(timeout=12 * 3600, volumes={"/runs": vol})
+def tournoi_complement(parties_phase2: int = 30000, tours: int = 2) -> str:
+    """Ajoute au tournoi les joueurs nouveaux du volume : leurs paires contre tout le monde (1 unité), puis des tours
+    au prorata de p(1-p) restreints aux paires qui les touchent. Les anciens résultats sont gardés (réindexés par nom)."""
+    import numpy as np
+    sys.path.insert(0, "/root/code")
+    import tournoi_elo as TE
+    vol.reload()
+    d = pathlib.Path("/runs/tournoi")
+    old = json.loads((d / "resultats.json").read_text())
+    noms = TE.joueurs("/runs")
+    idx = {n: k for k, n in enumerate(noms)}
+    resultats = [(idx[old["noms"][i]], idx[old["noms"][j]], v, nu, dd) for i, j, v, nu, dd in old["resultats"]]
+    nouveaux = {k for k, n in enumerate(noms) if n not in set(old["noms"])}
+    print(len(noms), "joueurs dont", len(nouveaux), "nouveaux :", sorted(noms[k] for k in nouveaux), flush=True)
+    if not nouveaux:
+        return "rien de nouveau"
+    M, ref = len(noms), noms.index("aleatoire")
+    rng = np.random.default_rng(len(resultats))
+    R = None
+    for k in range(tours + 1):
+        if k == 0:
+            paires = TE.phase1(noms, sous=nouveaux)
+        else:
+            R = TE.bradley_terry(*TE.agreger(resultats, M), ref)
+            paires = TE.phase2(noms, R, parties_phase2 / tours, rng, sous=nouveaux)
+        morceaux = TE.decouper(noms, paires)
+        print("complément", k, len(paires), "paires,", len(morceaux), "morceaux", flush=True)
+        for r in tournoi_travail.map(morceaux, return_exceptions=True):
+            if isinstance(r, Exception):
+                print("ERREUR", repr(r)[:300], flush=True)
+                continue
+            resultats.extend(r)
+        (d / "resultats.json").write_text(json.dumps(dict(noms=noms, resultats=resultats)))
+        vol.commit()
+        print("complément", k, "fini, parties", sum(v + nu + dd for _, _, v, nu, dd in resultats), flush=True)
+    S, n = TE.agreger(resultats, M)
+    R = TE.bradley_terry(S, n, ref)
+    lo, hi = TE.bootstrap(resultats, M, ref)
+    (d / "elo.json").write_text(json.dumps(dict(noms=noms, elo=R.tolist(), bas=lo.tolist(), haut=hi.tolist(),
+                                                parties=n.sum(1).tolist(), phase="fini+complement")))
+    vol.commit()
+    return "fini"
+
+
 def cmd_lancer(a):
     e = json.loads(ETAT.read_text())
     if a.essai:

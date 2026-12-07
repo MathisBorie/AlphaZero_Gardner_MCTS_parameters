@@ -9,7 +9,7 @@ import re
 
 import numpy as np
 
-VERSIONS = ["A", "B", "C", "C_STAB", "PRINC", "PRINCN", "PRINC2", "PRINC_SP"]
+VERSIONS = ["A", "B", "C", "C_STAB", "PRINC", "PRINCN", "PRINC2", "PRINC_SP", "PRINC_AIDES"]   # réduit aux présentes au chargement
 BUDGETS = ["1M", "2M", "4M", "8M"]
 NOM_BASE = dict(aleatoire="Aléatoire", glouton="Glouton 1", minimax2="Minimax 2", pgx="Pgx seul", pgx_mcts8="Pgx + MCTS 8")
 
@@ -57,8 +57,11 @@ def figures(agents, bases, dossier):
     dossier = pathlib.Path(dossier); dossier.mkdir(parents=True, exist_ok=True)
     gris = "#8a8a8a"
     # 1) Elo en fonction du budget, petits multiples par version, baselines en lignes horizontales
-    fig, axs = plt.subplots(2, 4, figsize=(15, 7), sharex=True, sharey=True)
+    nl = (len(VERSIONS) + 3) // 4
+    fig, axs = plt.subplots(nl, 4, figsize=(15, 3.6 * nl), sharex=True, sharey=True)
     xs = np.arange(len(BUDGETS))
+    for ax in axs.flat[len(VERSIONS):]:
+        ax.set_visible(False)
     for ax, v in zip(axs.flat, VERSIONS):
         for s in range(5):
             y = [agents.get((v, s, b), {}).get("elo", np.nan) for b in BUDGETS]
@@ -163,6 +166,7 @@ if __name__ == "__main__":
     ap.add_argument("elo"); ap.add_argument("--fig")
     a = ap.parse_args()
     e, agents, bases = charger(a.elo)
+    VERSIONS[:] = [v for v in VERSIONS if any(k[0] == v for k in agents)]
     print("phase :", e.get("phase"), "| joueurs :", len(e["noms"]), "| parties :", int(sum(e["parties"]) / 2))
     tableaux(agents, bases)
     if a.fig:

@@ -13,7 +13,7 @@ import pathlib
 
 import numpy as np
 
-VERSIONS = ["A", "B", "C", "C_STAB", "PRINC", "PRINCN", "PRINC2", "PRINC_SP"]
+VERSIONS = ["A", "B", "C", "C_STAB", "PRINC", "PRINCN", "PRINC2", "PRINC_SP", "PRINC_AIDES"]   # réduit aux présentes au chargement
 BUDGETS = ["1M", "2M", "4M", "8M"]
 BASES = ["aleatoire", "glouton", "minimax2", "pgx", "pgx_mcts8"]
 NOM_BASE = dict(aleatoire="Aléatoire", glouton="Glouton 1", minimax2="Minimax 2", pgx="Pgx seul", pgx_mcts8="Pgx + MCTS 8")
@@ -43,6 +43,7 @@ def main(a):
     e = json.loads((d / "elo.json").read_text())
     noms, M = r["noms"], len(r["noms"])
     elo = dict(zip(e["noms"], e["elo"]))
+    VERSIONS[:] = [v for v in VERSIONS if any(n.startswith(v + "_s") for n in noms)]
     S, n = matrices(r["resultats"], M)
     with np.errstate(invalid="ignore", divide="ignore"):
         P = S / n
