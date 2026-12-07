@@ -1,0 +1,45 @@
+{
+ "ancres": {
+  "SMOKE_TPU_CSTAB": {
+   "aleatoire": {
+    "defaites": 0.0234375,
+    "nulles": 0.3125,
+    "score": 0.8203125,
+    "victoires": 0.6640625
+   },
+   "glouton": {
+    "defaites": 0.30859375,
+    "nulles": 0.16796875,
+    "score": 0.607421875,
+    "victoires": 0.5234375
+   },
+   "pgx": {
+    "defaites": 0.640625,
+    "nulles": 0.3515625,
+    "score": 0.18359375,
+    "victoires": 0.0078125
+   }
+  },
+  "pt_0.5M": {
+   "aleatoire": {
+    "defaites": 0.046875,
+    "nulles": 0.53515625,
+    "score": 0.685546875,
+    "victoires": 0.41796875
+   },
+   "glouton": {
+    "defaites": 0.65234375,
+    "nulles": 0.2421875,
+    "score": 0.2265625,
+    "victoires": 0.10546875
+   },
+   "pgx": {
+    "defaites": 0.68359375,
+    "nulles": 0.3046875,
+    "score": 0.1640625,
+    "victoires": 0.01171875
+   }
+  }
+ },
+ "croise": {}
+}

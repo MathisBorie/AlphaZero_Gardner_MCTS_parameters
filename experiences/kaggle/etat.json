@@ -2066,7 +2066,7 @@
     500000.0
    ],
    "prio": -1,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "tpu",
    "noyau": "ligue-065"
   },
@@ -2080,7 +2080,7 @@
     500000.0
    ],
    "prio": -1,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "tpu",
    "noyau": "ligue-065"
   }
@@ -2730,10 +2730,11 @@
     "SMOKE_TPU_CSTAB",
     "SMOKE_TPU_PRINC"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796609772.5886867,
    "acc": "tpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796615488.6900847
   },
   "ligue-066": {
    "taches": [
