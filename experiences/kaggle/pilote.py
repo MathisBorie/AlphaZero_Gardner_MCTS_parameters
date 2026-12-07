@@ -52,10 +52,10 @@ def estimer(t):
     if t.get("cibles"):                                   # réévaluation (ancres) et éventuel tournoi croisé
         n = len(t["cibles"])
         m = 10 * n + (3.5 * n * (n - 1) / 2 if "--croise" in t.get("args_eval", []) else 0)
-        return m / (FACTEUR_GPU if t.get("acc") == "gpu" else 1)
+        return m / (FACTEUR_GPU if t.get("acc") in ("gpu", "tpu") else 1)
     entr = t["budget"] - (t.get("reprise") or {}).get("depart", 0)      # une reprise ne refait que la fin
     m = MIN_6M.get(t["var"], 100) * entr / 6e6 + MIN_X_2M * t["budget_x"] / 2e6 + MIN_ANCRES
-    return m / FACTEUR_GPU if t.get("acc") == "gpu" else m
+    return m / FACTEUR_GPU if t.get("acc") in ("gpu", "tpu") else m
 
 
 FACTEUR_GPU = 8.0          # accélération GPU (T4) / CPU : mesurée ~12x sur A 6M (ligue-031, 8,8 min tout compris), gardée prudente
@@ -92,6 +92,7 @@ def ok():
     except Exception:
         return False
 GPU = __GPU__
+TPU = __TPU__
 if not ok():
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pgx==2.6.0", "flax", "optax", "dm-haiku"], check=False)
 def plateforme():
@@ -109,7 +110,17 @@ if GPU:
         pl, v = plateforme()
         print("plateforme après", extra, pl, v, flush=True)
     GPU = pl == "gpu"
-env = dict(os.environ, JAX_PLATFORMS="cuda,cpu" if GPU else "cpu", XLA_PYTHON_CLIENT_PREALLOCATE="false",
+if TPU:
+    pl, v = plateforme()
+    print("plateforme avant", pl, v, flush=True)
+    if pl != "tpu":
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", f"jax[tpu]=={v}", "-f",
+                        "https://storage.googleapis.com/jax-releases/libtpu_releases.html"], check=False)
+        pl, v = plateforme()
+        print("plateforme après tpu", pl, v, flush=True)
+    TPU = pl == "tpu"
+    GPU = TPU                                             # ligue.py n'a pas de cas TPU : « GPU » = accélérateur
+env = dict(os.environ, JAX_PLATFORMS=("tpu,cpu" if TPU else "cuda,cpu") if GPU else "cpu", XLA_PYTHON_CLIENT_PREALLOCATE="false",
            DOSSIER_PGX=str(code / "baselines"), PYTHONUNBUFFERED="1")
 subprocess.run([sys.executable, "-c", "import os, jax, pgx, flax; print('jax', jax.__version__, 'pgx', pgx.__version__, jax.devices(), os.cpu_count())"], env=env)
 bilan = []
@@ -198,18 +209,18 @@ def pousser(e, taches, acc="cpu"):
     charge = [dict(t, estime=estimer(t)) for t in taches]
     s = (SCRIPT.replace("__TACHES__", base64.b64encode(json.dumps(charge).encode()).decode())
          .replace("__CODE__", base64.b64encode((RACINE / "ligue.py").read_bytes()).decode())
-         .replace("__LIMITE__", str(LIMITE_MIN)).replace("__GPU__", str(acc == "gpu")))
+         .replace("__LIMITE__", str(LIMITE_MIN)).replace("__GPU__", str(acc == "gpu")).replace("__TPU__", str(acc == "tpu")))
     (d / f"{slug}.py").write_text(s)
     (d / "kernel-metadata.json").write_text(json.dumps(dict(
         id=f"{UTILISATEUR}/{slug}", title=slug, code_file=f"{slug}.py", language="python", kernel_type="script",
-        is_private=True, enable_gpu=acc == "gpu", enable_tpu=False, enable_internet=True, dataset_sources=[DATASET],
+        is_private=True, enable_gpu=acc == "gpu", enable_tpu=acc == "tpu", enable_internet=True, dataset_sources=[DATASET],
         kernel_sources=sorted({f"{UTILISATEUR}/{t['reprise']['noyau']}" for t in taches if t.get("reprise")}
                               | {f"{UTILISATEUR}/{c['noyau']}" for t in taches for c in t.get("cibles", [])}
                               | {f"{UTILISATEUR}/{t['suite_de']['noyau']}" for t in taches if t.get("suite_de")}
                               | {f"{UTILISATEUR}/{t['etat_reprise']['noyau']}" for t in taches
                                  if t.get("etat_reprise", {}).get("noyau")}),
         competition_sources=[])))
-    r = subprocess.run(["kaggle", "kernels", "push", "-p", str(d)] + (["--accelerator", "NvidiaTeslaT4"] if acc == "gpu" else []),
+    r = subprocess.run(["kaggle", "kernels", "push", "-p", str(d)] + (["--accelerator", {"gpu": "NvidiaTeslaT4", "tpu": "TpuV5E8"}[acc]] if acc != "cpu" else []),
                        capture_output=True, text=True)
     print(r.stdout.strip()[-300:], r.stderr.strip()[-300:], flush=True)
     if r.returncode != 0 or "error" in (r.stdout + r.stderr).lower():
@@ -292,7 +303,7 @@ def lots(file, budget_min=LIMITE_MIN - 30, acc="cpu"):
 def cmd_suivre(a):
     while True:
         e = lire()
-        actifs = dict(cpu=0, gpu=0)
+        actifs = dict(cpu=0, gpu=0, tpu=0)
         for slug, k in e["noyaux"].items():
             if k["statut"] in ("fini", "rate"):
                 continue
@@ -320,7 +331,7 @@ def cmd_suivre(a):
                 actifs[k.get("acc", "cpu")] += 1
                 k["dernier"] = s
         ecrire(e)
-        for acc, mx in (("cpu", a.max), ("gpu", a.max_gpu)):
+        for acc, mx in (("cpu", a.max), ("gpu", a.max_gpu), ("tpu", a.max_tpu)):
             for lot in lots(e["file"], a.lot if acc == "cpu" else a.lot_gpu, acc):
                 if actifs[acc] >= mx:
                     break
@@ -352,9 +363,9 @@ if __name__ == "__main__":
     sp = ap.add_subparsers(dest="cmd", required=True)
     x = sp.add_parser("ajouter"); x.add_argument("--var", required=True); x.add_argument("--graines", type=int, nargs="+")
     x.add_argument("--budget", type=float, default=6e6); x.add_argument("--budget_x", type=float, default=2e6)
-    x.add_argument("--prio", type=int, default=1); x.add_argument("--acc", default="cpu", choices=["cpu", "gpu"])
+    x.add_argument("--prio", type=int, default=1); x.add_argument("--acc", default="cpu", choices=["cpu", "gpu", "tpu"])
     s = sp.add_parser("suivre"); s.add_argument("--max", type=int, default=5); s.add_argument("--pause", type=int, default=300)
-    s.add_argument("--max_gpu", type=int, default=1)
+    s.add_argument("--max_gpu", type=int, default=1); s.add_argument("--max_tpu", type=int, default=0)
     s.add_argument("--lot", type=float, default=LIMITE_MIN - 30)
     s.add_argument("--lot_gpu", type=float, default=120)
     sp.add_parser("etat")

@@ -285,7 +285,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 0,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-064"
   },
   {
    "id": "PRINC_b6M_s2",
@@ -313,7 +314,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 0,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-054"
   },
   {
@@ -2048,6 +2049,32 @@
    "prio": 14,
    "statut": "attente",
    "acc": "gpu"
+  },
+  {
+   "id": "SMOKE_TPU_PRINC",
+   "var": "PRINC",
+   "graine": 0,
+   "budget": 1000000.0,
+   "budget_x": 0,
+   "points": [
+    500000.0
+   ],
+   "prio": -1,
+   "statut": "attente",
+   "acc": "tpu"
+  },
+  {
+   "id": "SMOKE_TPU_CSTAB",
+   "var": "C_STAB",
+   "graine": 0,
+   "budget": 1000000.0,
+   "budget_x": 0,
+   "points": [
+    500000.0
+   ],
+   "prio": -1,
+   "statut": "attente",
+   "acc": "tpu"
   }
  ],
  "noyaux": {
@@ -2578,10 +2605,11 @@
    "taches": [
     "LIGUE_b6M_s2"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796592982.190516,
    "acc": "cpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796608488.9129763
   },
   "ligue-055": {
    "taches": [
@@ -2665,7 +2693,8 @@
    ],
    "statut": "pousse",
    "pousse": 1796608181.631385,
-   "acc": "cpu"
+   "acc": "cpu",
+   "dernier": "running"
   },
   "ligue-063": {
    "taches": [
@@ -2673,8 +2702,18 @@
    ],
    "statut": "pousse",
    "pousse": 1796608184.1380515,
-   "acc": "cpu"
+   "acc": "cpu",
+   "dernier": "running"
+  },
+  "ligue-064": {
+   "taches": [
+    "PRINC_b6M_s1"
+   ],
+   "statut": "pousse",
+   "pousse": 1796608496.8542745,
+   "acc": "cpu",
+   "dernier": "running"
   }
  },
- "compteur": 63
+ "compteur": 64
 }
