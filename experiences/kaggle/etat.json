@@ -1495,7 +1495,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "gpu",
    "noyau": "ligue-059"
   },
@@ -1512,7 +1512,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "gpu",
    "noyau": "ligue-059"
   },
@@ -1529,7 +1529,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "gpu",
    "noyau": "ligue-059"
   },
@@ -1546,7 +1546,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "gpu",
    "noyau": "ligue-059"
   },
@@ -1665,8 +1665,9 @@
     8000000.0
    ],
    "prio": 11,
-   "statut": "attente",
-   "acc": "gpu"
+   "statut": "lancee",
+   "acc": "gpu",
+   "noyau": "ligue-067"
   },
   {
    "id": "PRINCN_b8M_s1_gpu",
@@ -1681,8 +1682,9 @@
     8000000.0
    ],
    "prio": 11,
-   "statut": "attente",
-   "acc": "gpu"
+   "statut": "lancee",
+   "acc": "gpu",
+   "noyau": "ligue-067"
   },
   {
    "id": "A_b8M_s2_gpu",
@@ -2002,8 +2004,9 @@
     8000000.0
    ],
    "prio": 11,
-   "statut": "attente",
-   "acc": "gpu"
+   "statut": "lancee",
+   "acc": "gpu",
+   "noyau": "ligue-067"
   },
   {
    "id": "PRINC2_b8M_s2_gpu",
@@ -2667,10 +2670,11 @@
     "C_STAB_b8M_s0_gpu",
     "C_b8M_s0_gpu"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796597151.3045475,
    "acc": "gpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796613937.4747581
   },
   "ligue-060": {
    "taches": [
@@ -2739,8 +2743,19 @@
    ],
    "statut": "pousse",
    "pousse": 1796613633.7188091,
+   "acc": "gpu",
+   "dernier": "queued"
+  },
+  "ligue-067": {
+   "taches": [
+    "PRINC2_b8M_s1_gpu",
+    "PRINCN_b8M_s1_gpu",
+    "PRINC_b8M_s1_gpu"
+   ],
+   "statut": "pousse",
+   "pousse": 1796613946.6643987,
    "acc": "gpu"
   }
  },
- "compteur": 66
+ "compteur": 67
 }
