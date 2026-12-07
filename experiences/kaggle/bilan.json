@@ -895,5 +895,18 @@
   "glouton": 0.57421875,
   "pgx": 0.09375,
   "vs_exploiteur": 0.0
+ },
+ "PRINCMIX_b6M_s0": {
+  "id": "PRINCMIX_b6M_s0",
+  "dossier": "/home/user/AlphaZero_Gardner_MCTS_parameters/experiences/kaggle/../runs_kaggle/ligue-057/PRINCMIX_b6M_s0",
+  "var": "PRINCMIX",
+  "graine": 0,
+  "budget": 6000000.0,
+  "minutes": 125.77687097636665,
+  "debit": 977.2274086527324,
+  "aleatoire": 0.81640625,
+  "glouton": 0.6328125,
+  "pgx": 0.05078125,
+  "vs_exploiteur": 0.0
  }
 }

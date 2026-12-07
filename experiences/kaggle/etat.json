@@ -1390,7 +1390,7 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 0,
-   "statut": "lancee",
+   "statut": "faite",
    "noyau": "ligue-057"
   },
   {
@@ -1400,7 +1400,8 @@
    "budget": 6000000.0,
    "budget_x": 2000000.0,
    "prio": 0,
-   "statut": "attente"
+   "statut": "lancee",
+   "noyau": "ligue-061"
   },
   {
    "id": "PRINC_SP_b6M_s0",
@@ -2522,10 +2523,11 @@
    "taches": [
     "PRINCMIX_b6M_s0"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796592989.8016412,
    "acc": "cpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1796602708.456686
   },
   "ligue-058": {
    "taches": [
@@ -2549,7 +2551,8 @@
    ],
    "statut": "pousse",
    "pousse": 1796597151.3045475,
-   "acc": "gpu"
+   "acc": "gpu",
+   "dernier": "queued"
   },
   "ligue-060": {
    "taches": [
@@ -2560,8 +2563,18 @@
    ],
    "statut": "pousse",
    "pousse": 1796597153.862555,
-   "acc": "gpu"
+   "acc": "gpu",
+   "dernier": "queued"
+  },
+  "ligue-061": {
+   "taches": [
+    "PRINCMIX_b6M_s1"
+   ],
+   "statut": "pousse",
+   "pousse": 1796602713.2517564,
+   "acc": "cpu",
+   "dernier": "running"
   }
  },
- "compteur": 60
+ "compteur": 61
 }

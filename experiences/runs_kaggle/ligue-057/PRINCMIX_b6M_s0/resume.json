@@ -1,0 +1,15 @@
+{
+ "variante": "PRINCMIX",
+ "graine": 0,
+ "budget": 6000000.0,
+ "minutes": 125.77687097636665,
+ "roles": [
+  "principal",
+  "aide",
+  "aide",
+  "aide"
+ ],
+ "representant": 0,
+ "round_robin": {},
+ "debit": 977.2274086527324
+}
