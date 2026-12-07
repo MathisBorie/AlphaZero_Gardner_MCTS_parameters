@@ -2105,6 +2105,86 @@
    "statut": "faite",
    "acc": "tpu",
    "noyau": "ligue-065"
+  },
+  {
+   "id": "PRINC_SP_b8M_s0_gpu",
+   "var": "PRINC_SP",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "PRINC_SP_b8M_s1_gpu",
+   "var": "PRINC_SP",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 11,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "PRINC_SP_b8M_s2_gpu",
+   "var": "PRINC_SP",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 12,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "PRINC_SP_b8M_s3_gpu",
+   "var": "PRINC_SP",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 13,
+   "statut": "attente",
+   "acc": "gpu"
+  },
+  {
+   "id": "PRINC_SP_b8M_s4_gpu",
+   "var": "PRINC_SP",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "attente",
+   "acc": "gpu"
   }
  ],
  "noyaux": {
