@@ -1,0 +1,20 @@
+{
+ "nb_parties": 362896,
+ "nb_joueurs": 266,
+ "nb_parties_az": 493064,
+ "nb_joueurs_az": 294,
+ "base_aleatoire": 0,
+ "base_glouton": 232,
+ "base_minimax2": 612,
+ "base_pgx": 558,
+ "base_pgx_mcts8": 751,
+ "base_pgx_mcts32": 840,
+ "az_A_ppo": 530,
+ "az_A_az": 356,
+ "az_B_ppo": 557,
+ "az_B_az": 349,
+ "az_C_STAB_ppo": 499,
+ "az_C_STAB_az": 481,
+ "az_PRINC_SP_ppo": 541,
+ "az_PRINC_SP_az": 384
+}
