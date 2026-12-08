@@ -26,22 +26,22 @@ Le navigateur s'ouvre sur http://localhost:8000 (sinon, ouvre l'adresse à la ma
 
 ## Les agents
 
-`agents/catalogue.json` : la meilleure graine à 8M de chaque version (Elo du tournoi), plus B s2 à 1M, 2M et 4M
+`agents/catalogue.json` : pour chaque version à 8M, les graines qui sont les meilleures pour au moins un réglage de réflexion (Elo du dernier tournoi), plus B s2 à 1M, 2M et 4M
 pour avoir une échelle de difficulté. Poids en float16 (≈ 2 Mo par agent).
 
 « Réflexion de l'IA » : recherche MCTS (Gumbel MuZero, `mctx`) avant chaque coup, comme dans le dernier tournoi.
 n = simulations (positions regardées), m = coups candidats à la racine.
 
-| Réflexion | A s0 | B s2 | C_STAB s3 | PRINC_SP s2 | Pgx |
+| Réflexion | A | B | C_STAB | PRINC_SP | Pgx |
 |---|---|---|---|---|---|
-| aucune (réseau seul) | 602 | 607 | 539 | 566 | 558 |
-| n=8, m=8 | 665 | 649 | 585 | 607 | 751 |
-| n=16, m=8 | 818 | 750 | 699 | 729 | — |
-| n=32, m=16 | 853 | 799 | 756 | 755 | 840 |
-| n=32, m=8 | **908** | 819 | 769 | 777 | — |
+| aucune (réseau seul) | 602 (s0) | 607 (s2) | 539 (s3) | 566 (s0) | 558 |
+| n=8, m=8 | 665 (s0) | 651 (s1) | 633 (s2) | 669 (s0) | 751 |
+| n=16, m=8 | 818 (s0) | 775 (s3) | 744 (s2) | 766 (s3) | — |
+| n=32, m=16 | 853 (s0) | 831 (s1) | 770 (s2) | 820 (s0) | 840 |
+| n=32, m=8 | **908** (s0) | 852 (s1) | 814 (s2) | 858 (s3) | — |
 
-(Elo du tournoi, aléatoire = 0 ; Minimax 2 = 612.) Le menu ne propose, pour chaque réglage, que les agents
-dont l'Elo a été mesuré au tournoi. Avec réflexion, l'IA joue
+(Elo du tournoi, aléatoire = 0 ; Minimax 2 = 612.) Pour chaque réglage, le menu ne propose que les agents
+dont l'Elo a été mesuré au tournoi, et pour chaque version sa meilleure graine avec ce réglage (entre parenthèses). Avec réflexion, l'IA joue
 le coup choisi par la recherche (déterministe) ; la température ne sert plus. Sur CPU, 32 simulations prennent environ une seconde par coup
 (le premier coup est plus long : compilation).
 

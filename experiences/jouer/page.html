@@ -178,9 +178,16 @@ function majElo() {
   const sel = document.getElementById("agent"), courant = sel.value;
   // seulement les agents dont l'Elo a été mesuré au tournoi pour ce réglage, du plus fort au plus faible
   const eloDe = a => r ? a.elo_mcts[r] : a.elo;
-  const dispo = AGENTS.filter(a => eloDe(a) !== undefined).sort((x, y) => eloDe(y) - eloDe(x));
+  // et, pour chaque version (même point d'entraînement), seulement sa meilleure graine pour ce réglage
+  const meilleure = {};
+  for (const a of AGENTS.filter(a => eloDe(a) !== undefined)) {
+    const g = a.nom.replace(/_s\d@/, "@");
+    if (!meilleure[g] || eloDe(a) > eloDe(meilleure[g])) meilleure[g] = a;
+  }
+  const dispo = Object.values(meilleure).sort((x, y) => eloDe(y) - eloDe(x));
   sel.innerHTML = dispo.map(a => `<option value="${a.nom}">${nomAgent(a)} — Elo ${eloDe(a)}</option>`).join("");
-  if (dispo.some(a => a.nom === courant)) sel.value = courant;
+  const memeVersion = dispo.find(a => a.nom.replace(/_s\d@/, "@") === (courant || "").replace(/_s\d@/, "@"));
+  if (memeVersion) sel.value = memeVersion.nom;
   document.getElementById("style").style.display = r ? "none" : "";
   const a = AGENTS.find(x => x.nom === sel.value);
   const e = a && (r ? a.elo_mcts[r] : a.elo);
