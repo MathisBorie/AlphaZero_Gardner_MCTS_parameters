@@ -12,6 +12,7 @@ Le réseau joue avec le même tirage que dans le tournoi (température 0,5) ; te
 Recherche : le réseau peut aussi réfléchir avant de jouer (MCTS Gumbel de mctx, n simulations, m coups considérés),
 comme dans le tournoi des réglages MCTS ; la température ne sert alors plus.
 """
+import sys
 import argparse
 import gzip
 import json
@@ -85,12 +86,25 @@ def joueur(nom):
     return _cache[nom]
 
 
+_MCTX = None
+
+
+def mctx_erreur():
+    """'' si mctx s'importe, sinon le message d'erreur (affiché dans le terminal et sur la page)."""
+    global _MCTX
+    if _MCTX is None:
+        try:
+            import mctx  # noqa: F401
+            _MCTX = ""
+        except Exception as e:  # pas installé dans CE python, ou version incompatible de jax/chex
+            _MCTX = f"{type(e).__name__}: {e}"
+            print(f"[réflexion désactivée] import mctx impossible avec {sys.executable} : {_MCTX}\n"
+                  f"  -> {sys.executable} -m pip install mctx", flush=True)
+    return _MCTX
+
+
 def mctx_disponible():
-    try:
-        import mctx  # noqa: F401
-        return True
-    except ImportError:
-        return False
+    return mctx_erreur() == ""
 
 
 _cache_mcts = {}
@@ -298,7 +312,8 @@ class Gestion(BaseHTTPRequestHandler):
             ag = [dict(nom=n, elo=c["elo"], elo_mcts=c.get("elo_mcts", {}))
                   for n, c in sorted(CATALOGUE.items(), key=lambda kv: -kv[1]["elo"])
                   if n != "pgx" or pgx_disponible()]
-            self._json(dict(agents=ag, mctx=mctx_disponible(), recherches=RECHERCHES))
+            self._json(dict(agents=ag, mctx=mctx_disponible(), mctx_erreur=mctx_erreur(),
+                            python=sys.executable, recherches=RECHERCHES))
         elif self.path == "/api/etat":
             with PARTIE.verrou:
                 self._json(PARTIE.vue())
@@ -324,6 +339,7 @@ if __name__ == "__main__":
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--sans_navigateur", action="store_true")
     a = ap.parse_args()
+    mctx_erreur()
     print(f"Échiquier : http://localhost:{a.port}  (Ctrl+C pour arrêter)", flush=True)
     if not a.sans_navigateur:
         threading.Timer(1.0, lambda: webbrowser.open(f"http://localhost:{a.port}")).start()

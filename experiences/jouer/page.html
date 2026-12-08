@@ -194,7 +194,12 @@ document.getElementById("agent").onchange = majElo;
   AGENTS = info.agents;
   if (!info.mctx) {
     const r = document.getElementById("recherche");
-    r.disabled = true; r.title = "pip install mctx pour activer la réflexion";
+    r.disabled = true;
+    const m = document.createElement("div");
+    m.style.cssText = "font-size:12px;color:#a33;margin-top:4px;max-width:420px";
+    m.textContent = `Réflexion indisponible : ce Python n'arrive pas à importer mctx (${info.mctx_erreur}). ` +
+      `Arrête le serveur et lance : ${info.python} -m pip install mctx`;
+    r.parentElement.appendChild(m);
   }
   vue = await api("/api/etat");
   majElo();
