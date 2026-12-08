@@ -33,7 +33,7 @@
   #journal { font-family: ui-monospace, Menlo, monospace; font-size:13px; max-height:260px; overflow:auto; }
   #journal div { padding:2px 0; }
   .barre { height:8px; background:#1f5aa6; border-radius:4px; }
-  .ligne-top { display:grid; grid-template-columns: 80px 1fr 44px; gap:8px; align-items:center; font-size:13px; margin:3px 0; }
+  .ligne-top { display:grid; grid-template-columns: 80px 1fr 76px; gap:8px; align-items:center; font-size:13px; margin:3px 0; }
   #promo { display:none; gap:6px; margin-top:10px; }
   .note { font-size:12px; color:#666; margin-top:10px; max-width:470px; }
 </style>
@@ -45,7 +45,15 @@
     <div class="commandes">
       <label>Adversaire <select id="agent"></select></label>
       <label>Tu joues <select id="couleur"><option value="blancs">les blancs</option><option value="noirs">les noirs</option></select></label>
-      <label>Style de l'IA
+      <label>Réflexion de l'IA
+        <select id="recherche">
+          <option value="">aucune : réseau seul</option>
+          <option value="8x8">8 simulations, 8 coups</option>
+          <option value="16x8">16 simulations, 8 coups</option>
+          <option value="32x16">32 simulations, 16 coups</option>
+          <option value="32x8">32 simulations, 8 coups (la plus forte)</option>
+        </select></label>
+      <label id="style">Style de l'IA
         <select id="temperature">
           <option value="0.5">comme au tournoi (T = 0,5)</option>
           <option value="0">toujours son meilleur coup (T = 0)</option>
@@ -63,7 +71,7 @@
       partie nulle après 256 demi-coups, par répétition, matériel insuffisant ou pat.</div>
   </section>
   <section style="display:flex; flex-direction:column; gap:16px; width:380px;">
-    <div class="panneau"><h2>Ce que pense l'IA (son dernier coup)</h2><div id="analyse">—</div></div>
+    <div class="panneau"><h2>Ce que pense l'IA (son dernier coup)</h2><div id="elo" style="font-size:13px;color:#555;margin-bottom:8px"></div><div id="analyse">—</div></div>
     <div class="panneau"><h2>Coups joués</h2><div id="journal"></div></div>
   </section>
 </main>
@@ -122,8 +130,12 @@ function dessiner() {
     const v = vue.analyse.valeur;
     an.innerHTML = `<div style="margin-bottom:8px">Évaluation de la position (de son point de vue) :
       <b>${v >= 0 ? "+" : ""}${v.toFixed(2)}</b> <span style="color:#777">(−1 perdu, +1 gagné)</span></div>` +
+      (vue.analyse.recherche ? `<div style="font-size:12px;color:#777;margin-bottom:4px">Après réflexion
+        (${vue.analyse.simulations} positions regardées) : politique améliorée π′ et nombre de visites</div>`
+        : `<div style="font-size:12px;color:#777;margin-bottom:4px">Intuition du réseau (sans réflexion)</div>`) +
       vue.analyse.top.map(t => `<div class="ligne-top"><span>${t.coup}</span>
-        <div class="barre" style="width:${Math.max(2, 100 * t.p)}%"></div><span>${Math.round(100 * t.p)} %</span></div>`).join("");
+        <div class="barre" style="width:${Math.max(2, 100 * t.p)}%"></div><span>${Math.round(100 * t.p)} %${
+        t.visites !== undefined ? ` · ${t.visites} v.` : ""}</span></div>`).join("");
   }
 }
 
@@ -153,17 +165,42 @@ document.getElementById("nouvelle").onclick = async () => {
   choisie = null;
   document.getElementById("statut").textContent = "Chargement de l'agent…";
   vue = await api("/api/nouvelle", {agent: document.getElementById("agent").value,
-    couleur: document.getElementById("couleur").value, temperature: +document.getElementById("temperature").value});
+    couleur: document.getElementById("couleur").value, temperature: +document.getElementById("temperature").value,
+    recherche: document.getElementById("recherche").value});
   dessiner();
 };
 document.getElementById("annuler").onclick = async () => { choisie = null; vue = await api("/api/annuler", {}); dessiner(); };
 
+let AGENTS = [];
+function nomAgent(a) { return a.nom === "pgx" ? "Pgx (modèle AlphaZero de référence)" : a.nom.replace("@", " à "); }
+function majElo() {
+  const r = document.getElementById("recherche").value;
+  const sel = document.getElementById("agent"), courant = sel.value;
+  sel.innerHTML = AGENTS.map(a => {
+    const e = r ? a.elo_mcts[r] : a.elo;
+    return `<option value="${a.nom}">${nomAgent(a)}${e !== undefined ? " — Elo " + e : " — Elo non mesuré"}</option>`;
+  }).join("");
+  if (courant) sel.value = courant;
+  document.getElementById("style").style.display = r ? "none" : "";
+  const a = AGENTS.find(x => x.nom === sel.value);
+  const e = a && (r ? a.elo_mcts[r] : a.elo);
+  document.getElementById("elo").textContent = a ? `${nomAgent(a)}, ${r ? "avec réflexion " + r.replace("x", " simulations / ") + " coups" : "réseau seul"} : Elo du tournoi ${e !== undefined ? e : "non mesuré"} (aléatoire = 0)` : "";
+}
+document.getElementById("recherche").onchange = majElo;
+document.getElementById("agent").onchange = majElo;
+
 (async () => {
-  const agents = await api("/api/agents");
-  document.getElementById("agent").innerHTML = agents.map(a =>
-    `<option value="${a.nom}">${a.nom === "pgx" ? "Pgx (modèle AlphaZero de référence)" : a.nom.replace("@", " à ") + " — Elo " + a.elo}</option>`).join("");
+  const info = await api("/api/agents");
+  AGENTS = info.agents;
+  if (!info.mctx) {
+    const r = document.getElementById("recherche");
+    r.disabled = true; r.title = "pip install mctx pour activer la réflexion";
+  }
   vue = await api("/api/etat");
+  majElo();
   document.getElementById("agent").value = vue.agent;
+  document.getElementById("recherche").value = vue.recherche || "";
+  majElo();
   dessiner();
 })();
 </script>

@@ -1,7 +1,7 @@
 """Jouer soi-même contre nos agents (échecs de Gardner 5×5), dans le navigateur.
 
 Installation (une fois) :
-    pip install "jax[cpu]" flax pgx==2.6.0
+    pip install "jax[cpu]" flax pgx==2.6.0 mctx
     pip install dm-haiku          # facultatif : pour jouer aussi contre le modèle Pgx
 
 Lancement :
@@ -9,6 +9,8 @@ Lancement :
 
 Les agents disponibles sont dans agents/ (catalogue.json : nom -> fichier, Elo du tournoi).
 Le réseau joue avec le même tirage que dans le tournoi (température 0,5) ; température 0 = toujours son coup préféré.
+Recherche : le réseau peut aussi réfléchir avant de jouer (MCTS Gumbel de mctx, n simulations, m coups considérés),
+comme dans le tournoi des réglages MCTS ; la température ne sert alors plus.
 """
 import argparse
 import gzip
@@ -65,6 +67,7 @@ class ActeurCritique(nn.Module):
 
 
 reseau = ActeurCritique(32, 2, NB_ACTIONS)
+RECHERCHES = ["", "8x8", "16x8", "32x16", "32x8"]           # "" = réseau seul ; "<n>x<m>"
 appliquer = jax.jit(reseau.apply)
 _cache = {}
 
@@ -80,6 +83,54 @@ def joueur(nom):
             p = jax.tree_util.tree_map(lambda x: jnp.asarray(x, jnp.float32), p)
             _cache[nom] = lambda obs, p=p: appliquer(p, obs)
     return _cache[nom]
+
+
+def mctx_disponible():
+    try:
+        import mctx  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+_cache_mcts = {}
+
+
+def chercher(nom, recherche, etat, cle):
+    """Recherche Gumbel MuZero (mêmes réglages que le tournoi : gumbel_scale 1, valeur mixte) depuis etat.
+    Renvoie (coup choisi, politique améliorée π', nombre de visites par coup, valeur du réseau à la racine)."""
+    import mctx
+    n_sim, m = (int(x) for x in recherche.split("x"))
+    evaluer = joueur(nom)
+    cle_cache = (nom, recherche)
+    if cle_cache not in _cache_mcts:
+        step_lot = jax.vmap(env.step)
+
+        def rec(params, rng, action, state):
+            cp = state.current_player
+            state = step_lot(state, action)
+            logits, value = evaluer(state.observation)
+            logits = logits - logits.max(-1, keepdims=True)
+            logits = jnp.where(state.legal_action_mask, logits, jnp.finfo(logits.dtype).min)
+            reward = state.rewards[jnp.arange(cp.shape[0]), cp]
+            value = jnp.where(state.terminated, 0.0, value)
+            discount = jnp.where(state.terminated, 0.0, -1.0 * jnp.ones_like(value))
+            return mctx.RecurrentFnOutput(reward=reward, discount=discount, prior_logits=logits, value=value), state
+
+        @jax.jit
+        def f(etats, cle):
+            logits, value = evaluer(etats.observation)
+            racine = mctx.RootFnOutput(prior_logits=logits, value=value, embedding=etats)
+            out = mctx.gumbel_muzero_policy(params=None, rng_key=cle, root=racine, recurrent_fn=rec,
+                                            num_simulations=n_sim, max_num_considered_actions=m,
+                                            invalid_actions=~etats.legal_action_mask,
+                                            qtransform=mctx.qtransform_completed_by_mix_value, gumbel_scale=1.0)
+            visites = out.search_tree.summary().visit_counts
+            return out.action[0], out.action_weights[0], visites[0], value[0]
+        _cache_mcts[cle_cache] = f
+    etats = jax.tree_util.tree_map(lambda x: x[None], etat)
+    a, pi, visites, v = _cache_mcts[cle_cache](etats, cle)
+    return int(a), np.asarray(pi, np.float64), np.asarray(visites), float(v)
 
 
 def pgx_disponible():
@@ -132,10 +183,11 @@ class Partie:
     def __init__(self):
         self.verrou = threading.Lock()
         self.cle = jax.random.PRNGKey(np.random.randint(1 << 30))
-        self.nouvelle("B_s2@8M", "blancs", 0.5)
+        self.nouvelle("A_s0@8M", "blancs", 0.5, "")
 
-    def nouvelle(self, agent, couleur, temperature):
+    def nouvelle(self, agent, couleur, temperature, recherche=""):
         self.agent, self.temperature = agent, float(temperature)
+        self.recherche = recherche if recherche in RECHERCHES and mctx_disponible() else ""
         self.humain = 0 if couleur == "blancs" else 1
         self.cle, k = jax.random.split(self.cle)
         self.etat = env.init(k)
@@ -159,20 +211,27 @@ class Partie:
     def _jouer_ia_si_besoin(self):
         if self.fini() or self.couleur_au_trait() == self.humain:
             return
-        logits, v = joueur(self.agent)(self.etat.observation[None])
-        logits = np.asarray(logits[0], np.float64)
-        masque = np.asarray(self.etat.legal_action_mask)
-        logits = np.where(masque, logits, -np.inf)
-        if self.temperature <= 0:
-            a = int(np.argmax(logits))
-        else:
-            z = logits / self.temperature
-            pr = np.exp(z - z.max()); pr /= pr.sum()
-            a = int(np.random.choice(len(pr), p=pr))
-        pr = np.exp(logits - logits[masque].max()); pr = np.where(masque, pr, 0); pr /= pr.sum()
         legaux = {c["action"]: texte_coup(c) for c in coups_legaux(self.etat)}
-        top = sorted(((pr[k], legaux[k]) for k in legaux), reverse=True)[:5]
-        self.analyse = dict(valeur=float(v[0]), top=[dict(coup=c, p=round(float(q), 3)) for q, c in top])
+        if self.recherche:
+            self.cle, k = jax.random.split(self.cle)
+            a, pr, visites, v = chercher(self.agent, self.recherche, self.etat, k)
+            top = sorted(((pr[c], legaux[c], int(visites[c])) for c in legaux), reverse=True)[:5]
+            self.analyse = dict(valeur=v, recherche=self.recherche, simulations=int(visites.sum()),
+                                top=[dict(coup=c, p=round(float(q), 3), visites=n) for q, c, n in top])
+        else:
+            logits, v = joueur(self.agent)(self.etat.observation[None])
+            logits = np.asarray(logits[0], np.float64)
+            masque = np.asarray(self.etat.legal_action_mask)
+            logits = np.where(masque, logits, -np.inf)
+            if self.temperature <= 0:
+                a = int(np.argmax(logits))
+            else:
+                z = logits / self.temperature
+                pr = np.exp(z - z.max()); pr /= pr.sum()
+                a = int(np.random.choice(len(pr), p=pr))
+            pr = np.exp(logits - logits[masque].max()); pr = np.where(masque, pr, 0); pr /= pr.sum()
+            top = sorted(((pr[k], legaux[k]) for k in legaux), reverse=True)[:5]
+            self.analyse = dict(valeur=float(v[0]), recherche="", top=[dict(coup=c, p=round(float(q), 3)) for q, c in top])
         self._appliquer(a, "ia")
 
     def jouer(self, action):
@@ -207,7 +266,8 @@ class Partie:
         return dict(plateau=plateau_blanc(self.etat).tolist(), trait=self.couleur_au_trait(), humain=self.humain,
                     coups=coups_legaux(self.etat) if not self.fini() and self.couleur_au_trait() == self.humain else [],
                     journal=self.journal, fini=self.fini(), resultat=resultat, analyse=self.analyse,
-                    agent=self.agent, temperature=self.temperature, nb_coups=int(self.etat._step_count))
+                    agent=self.agent, temperature=self.temperature, recherche=self.recherche,
+                    nb_coups=int(self.etat._step_count))
 
 
 PARTIE = Partie()
@@ -235,10 +295,10 @@ class Gestion(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(b)
         elif self.path == "/api/agents":
-            ag = [dict(nom=n, elo=c["elo"]) for n, c in sorted(CATALOGUE.items(), key=lambda kv: -kv[1]["elo"])]
-            if pgx_disponible():
-                ag.append(dict(nom="pgx", elo=None))
-            self._json(ag)
+            ag = [dict(nom=n, elo=c["elo"], elo_mcts=c.get("elo_mcts", {}))
+                  for n, c in sorted(CATALOGUE.items(), key=lambda kv: -kv[1]["elo"])
+                  if n != "pgx" or pgx_disponible()]
+            self._json(dict(agents=ag, mctx=mctx_disponible(), recherches=RECHERCHES))
         elif self.path == "/api/etat":
             with PARTIE.verrou:
                 self._json(PARTIE.vue())
@@ -250,7 +310,8 @@ class Gestion(BaseHTTPRequestHandler):
         d = json.loads(self.rfile.read(n) or b"{}")
         with PARTIE.verrou:
             if self.path == "/api/nouvelle":
-                PARTIE.nouvelle(d.get("agent", "B_s2@8M"), d.get("couleur", "blancs"), d.get("temperature", 0.5))
+                PARTIE.nouvelle(d.get("agent", "A_s0@8M"), d.get("couleur", "blancs"), d.get("temperature", 0.5),
+                                d.get("recherche", ""))
             elif self.path == "/api/jouer":
                 PARTIE.jouer(int(d["action"]))
             elif self.path == "/api/annuler":
