@@ -48,7 +48,7 @@
 <body>
 <header>
   <h1>Échecs de Gardner 5×5 — joue contre nos IA</h1>
-  <a href="https://github.com/MathisBorie/AlphaZero_Gardner_MCTS_parameters">code et résultats sur GitHub</a>
+  <a href="https://github.com/MathisBorie/Gardner_Minichess_RL">code et rapport</a>
 </header>
 <main>
   <section style="max-width:480px">
@@ -77,19 +77,15 @@
       <button data-p="D">Dame</button><button data-p="T">Tour</button><button data-p="F">Fou</button><button data-p="C">Cavalier</button>
     </div>
     <div id="statut"></div>
-    <div class="note">Clique sur une de tes pièces puis sur sa case d'arrivée. Pas de roque ni de prise en passant ; un pion
-      avance d'une seule case. Partie nulle par pat, triple répétition, matériel insuffisant, 100 demi-coups sans prise
-      ni coup de pion, ou après 256 demi-coups.</div>
+    <div class="note">Clique sur une pièce puis sur sa case d'arrivée. Pas de roque ; un pion avance d'une case.</div>
   </section>
   <section class="colonne-droite">
     <div class="panneau"><h2>Ce que pense l'IA (son dernier coup)</h2>
       <div id="elo" style="font-size:13px;color:#555;margin-bottom:8px"></div><div id="analyse">—</div></div>
     <div class="panneau"><h2>Coups joués</h2><div id="journal"></div></div>
     <div class="panneau petit">
-      Les agents sont des réseaux entraînés par renforcement (PPO, auto-jeu) ; l'Elo vient de notre tournoi
-      (aléatoire = 0). Avec « réflexion », l'IA fait une recherche Gumbel MuZero (n simulations, m coups candidats
-      à la racine) guidée par son réseau. Tout tourne dans ton navigateur : règles, réseau et recherche sont réécrits
-      en JavaScript et vérifiés coup par coup contre pgx, jax et mctx. Modèle Pgx : © The Pgx Authors (Apache 2.0).
+      Agents entraînés par PPO ; Elo de notre tournoi (aléatoire = 0). « Réflexion » = recherche Gumbel MuZero.
+      Tout tourne dans ton navigateur. Modèle Pgx : © The Pgx Authors (Apache 2.0).
     </div>
   </section>
 </main>

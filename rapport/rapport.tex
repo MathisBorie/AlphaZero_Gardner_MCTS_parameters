@@ -19,7 +19,7 @@
 \setlength{\parskip}{2pt}
 \makeatletter\newcommand{\tabinput}[1]{\@@input #1.tex }\makeatother
 \newcommand{\V}[1]{\textsf{#1}}            % nom d'une version
-\newcommand{\depot}{\url{https://github.com/MathisBorie/AlphaZero_Gardner_MCTS_parameters}}
+\newcommand{\depot}{\url{https://github.com/MathisBorie/Gardner_Minichess_RL}}
 
 \title{\textbf{Contre qui faire jouer l'agent ?}\\[2pt]
 \large Choisir les adversaires d'entraînement d'un agent d'échecs de Gardner\\ sous budget de calcul fixe}
@@ -418,7 +418,7 @@ scripts des figures sont publics : \depot. Un run se lance par
 \texttt{\phantom{python }--points 1e6 2e6 4e6 --out runs/B\_s0}\end{center}
 Les tournois sont produits par \texttt{experiences/tournoi\_elo.py}, et les figures et tableaux de ce rapport par
 \texttt{rapport/figures.py}. On peut jouer contre nos agents, avec ou sans recherche, sur
-\url{https://mathisborie.github.io/AlphaZero_Gardner_MCTS_parameters/}. Ce site, en JavaScript, a été vérifié coup
+\url{https://mathisborie.github.io/Gardner_Minichess_RL/}. Ce site, en JavaScript, a été vérifié coup
 par coup contre Pgx, JAX et mctx.
 
 % =====================================================================
