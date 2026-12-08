@@ -10,7 +10,7 @@ docs/
  ├─ js/reseau.js        réseaux en JS pur : notre ActeurCritique (PPO) et l'AlphaZero de Pgx (BatchNorm figée)
  ├─ js/recherche.js     Gumbel MuZero, portage de mctx (mêmes réglages que le tournoi)
  ├─ js/moteur.js        Web Worker : charge les poids, calcule le coup de l'IA sans bloquer la page
- ├─ js/app.js           interface (échiquier, choix de l'adversaire et de la réflexion, analyse)
+ ├─ js/app.js           interface (classement Elo cliquable, échiquier, analyse)
  ├─ js/zobrist.js       tables Zobrist de pgx (générées)
  ├─ agents.json         agents, Elo du tournoi, liste des tenseurs (généré)
  └─ poids/*.bin         poids : float16 pour nos réseaux (2 Mo), float32 pour Pgx (8 Mo) (générés)

@@ -10,13 +10,13 @@ moteur.onmessage = ({ data }) => { enAttente.get(data.id)?.(data); enAttente.del
 const demander = msg => new Promise(ok => { const id = ++numero; enAttente.set(id, ok); moteur.postMessage({ ...msg, id }); });
 
 // ------------------------------------------------------------------ partie
-let P = null;                // { etat, humain, agent, recherche, temperature, journal, historique, analyse, generation }
+let P = null;                // { etat, humain, entree, journal, historique, analyse, generation }
 let choisie = null, enAttentePromo = null, generation = 0, chargement = true;
+const TEMPERATURE = 0.5;     // celle du tournoi : l'Elo affiché n'est valable qu'à cette température
 
-function nouvelle() {
-  const agent = AGENTS.find(a => a.nom === $("agent").value);
-  P = { etat: etatInitial(), humain: +$("couleur").value, agent, recherche: $("recherche").value,
-        temperature: +$("temperature").value, journal: [], historique: [], analyse: null, generation: ++generation };
+function nouvelle(entree) {
+  const c = $("couleur").value, humain = c === "hasard" ? (Math.random() < 0.5 ? 0 : 1) : +c;
+  P = { etat: etatInitial(), humain, entree, journal: [], historique: [], analyse: null, generation: ++generation };
   choisie = null;
   dessiner();
   tourIA();
@@ -33,13 +33,13 @@ async function tourIA() {
   if (P.etat.fini || P.etat.trait === P.humain) { dessiner(); return; }
   const g = P.generation, etat = P.etat;
   $("statut").textContent = "L'IA réfléchit…";
-  const r = await demander({ type: "jouer", agent: P.agent, recherche: P.recherche, temperature: P.temperature, etat });
+  const r = await demander({ type: "jouer", agent: P.entree.agent, recherche: P.entree.recherche, temperature: TEMPERATURE, etat });
   if (g !== P.generation || etat !== P.etat) return;        // partie relancée ou coup annulé entre-temps
   if (r.erreur) { $("statut").textContent = "Erreur : " + r.erreur; return; }
   const legaux = coupsLegaux(etat);
   const top = legaux.map(c => ({ coup: texteCoup(c), p: r.pi[c.action], visites: r.visites ? r.visites[c.action] : undefined }))
     .sort((a, b) => b.p - a.p).slice(0, 5);
-  P.analyse = { valeur: r.valeur, recherche: P.recherche, top, ms: r.ms,
+  P.analyse = { valeur: r.valeur, recherche: P.entree.recherche, top, ms: r.ms,
                 simulations: r.visites ? r.visites.reduce((a, b) => a + b, 0) : 0 };
   appliquer(r.action, "ia");
   dessiner();
@@ -92,6 +92,8 @@ function dessiner() {
       (res === 0 ? "" : (res > 0) === (P.humain === 0) ? " — tu gagnes !" : " — l'IA gagne");
   } else if (chargement) st.textContent = "Chargement de l'agent…";
   else st.textContent = (P.etat.trait === P.humain ? "À toi de jouer" : "L'IA réfléchit…") + (P.etat.trait === 0 ? " (blancs)" : " (noirs)");
+  if (P.entree) $("adversaire").innerHTML = `Adversaire : <b>${P.entree.nom}</b>, ${P.entree.detail} — Elo ${P.entree.elo}` +
+    ` · tu as les ${P.humain === 0 ? "blancs" : "noirs"}`;
 
   $("journal").innerHTML = P.journal.map((j, i) =>
     `<div>${Math.floor(i / 2) + 1}${i % 2 ? "…" : "."} ${j.coup} <span style="color:#888">(${j.auteur === "ia" ? "IA" : "toi"})</span></div>`).join("");
@@ -135,49 +137,56 @@ document.querySelectorAll("#promo button").forEach(b => b.onclick = () => {
   if (c) coupHumain(c.action);
 });
 
-// ------------------------------------------------------------------ choix de l'adversaire
-const nomAgent = a => (a.nom === "pgx" ? "Pgx (AlphaZero de référence)" : a.nom.replace("@", " à "));
-const groupe = nom => nom.replace(/_s\d@/, "@");
+// ------------------------------------------------------------------ classement : choix de l'adversaire
+const DESCRIPTION = { A: "self-play", B: "self-play + anciennes versions", C: "population de 4",
+  C_STAB: "population stabilisée", PRINC: "principal + aides", PRINCN: "principal + aides neufs",
+  PRINC2: "principal + 2 aides", PRINC_SP: "principal + aides, self-play", PRINC_AIDES: "principal contre ses aides" };
+let ENTREES = [], choix = null;
 
-// pour le réglage choisi : agents dont l'Elo a été mesuré, et pour chaque version sa meilleure graine
-function majAgents() {
-  const r = $("recherche").value, sel = $("agent"), courant = sel.value;
-  const eloDe = a => (r ? a.elo_mcts[r] : a.elo);
-  const meilleure = {};
-  for (const a of AGENTS.filter(a => eloDe(a) !== undefined)) {
-    const g = groupe(a.nom);
-    if (!meilleure[g] || eloDe(a) > eloDe(meilleure[g])) meilleure[g] = a;
+// une entrée par (version, budget, réflexion) dont l'Elo a été mesuré, avec la meilleure graine
+function construireEntrees() {
+  const meilleure = new Map();
+  for (const a of AGENTS) {
+    for (const [r, elo] of [["", a.elo], ...Object.entries(a.elo_mcts || {})]) {
+      if (elo === undefined || elo === null) continue;
+      const m = a.nom.match(/^(.*)_s\d+@(\d+M)$/), cle = (m ? m[1] + "@" + m[2] : a.nom) + "|" + r;
+      if (!meilleure.has(cle) || elo > meilleure.get(cle).elo) meilleure.set(cle, { agent: a, recherche: r, elo, m });
+    }
   }
-  const dispo = Object.values(meilleure).sort((x, y) => eloDe(y) - eloDe(x));
-  sel.innerHTML = dispo.map(a => `<option value="${a.nom}">${nomAgent(a)} — Elo ${eloDe(a)}</option>`).join("");
-  const meme = dispo.find(a => groupe(a.nom) === groupe(courant || ""));
-  if (meme) sel.value = meme.nom;
-  $("style").style.display = r ? "none" : "";
-  const a = AGENTS.find(x => x.nom === sel.value);
-  $("elo").textContent = a ? `${nomAgent(a)}, ${r ? "avec réflexion " + r.replace("x", " simulations / ") + " coups" : "réseau seul"} : `
-    + `Elo du tournoi ${eloDe(a)} (aléatoire = 0)` : "";
+  ENTREES = [...meilleure.values()].map(e => {
+    const reflexion = e.recherche ? "réflexion " + e.recherche.replace("x", " / ") : "sans réflexion";
+    const nom = e.m ? e.m[1] + (e.m[2] === "8M" ? "" : ` (${e.m[2].replace("M", " M")})`) : "AlphaZero de Pgx";
+    const quoi = e.m ? DESCRIPTION[e.m[1]] || "" : "modèle de référence";
+    return { ...e, nom, detail: reflexion, quoi };
+  }).sort((x, y) => y.elo - x.elo);
 }
 
-$("recherche").onchange = majAgents;
-$("agent").onchange = majAgents;
-$("nouvelle").onclick = async () => {
-  const agent = AGENTS.find(a => a.nom === $("agent").value);
+function dessinerClassement() {
+  const max = ENTREES[0].elo;
+  $("liste").innerHTML = ENTREES.map((e, i) => `<button class="ent${e === choix ? " actif" : ""}" data-i="${i}"
+      title="${e.quoi}"><span class="nom">${e.nom}</span><span class="elo">${e.elo}</span>
+      <span class="det"><span>${e.detail}</span><span class="jauge"><i style="width:${100 * e.elo / max}%"></i></span></span></button>`).join("");
+  $("liste").querySelectorAll(".ent").forEach(b => b.onclick = () => jouerContre(ENTREES[+b.dataset.i]));
+}
+
+async function jouerContre(entree) {
+  if (chargement && P && P.entree) return;
+  choix = entree; dessinerClassement();
   chargement = true; $("nouvelle").disabled = true;
   $("statut").textContent = "Chargement de l'agent…";
-  const r = await demander({ type: "charger", agent });
+  const r = await demander({ type: "charger", agent: entree.agent });
   chargement = false; $("nouvelle").disabled = false;
   if (r.erreur) { $("statut").textContent = "Erreur : " + r.erreur; return; }
-  nouvelle();
-};
+  nouvelle(entree);
+}
+
+$("nouvelle").onclick = () => jouerContre(choix);
 $("annuler").onclick = annuler;
 
 (async () => {
   AGENTS = await (await fetch(new URL("../agents.json", import.meta.url))).json();
-  $("recherche").value = "32x8";
-  majAgents();
-  $("agent").value = AGENTS.find(a => a.nom === "A_s0@8M") ? "A_s0@8M" : $("agent").value;
-  majAgents();
+  construireEntrees();
   P = { etat: etatInitial(), humain: 0, journal: [], historique: [], analyse: null, generation: 0 };
   dessiner();
-  $("nouvelle").onclick();
+  jouerContre(ENTREES.find(e => e.agent.nom === "A_s0@8M" && e.recherche === "32x8") || ENTREES[0]);
 })();
