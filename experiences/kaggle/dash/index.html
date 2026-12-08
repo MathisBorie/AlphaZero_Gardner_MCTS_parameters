@@ -1,0 +1,559 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+  .cv { max-width: 1100px; }
+  .cv h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-sm); }
+  .cv h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-xl) 0 var(--cds-gap-xs); }
+  .cv .cv-sous { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); margin: 0 0 var(--cds-gap-md); }
+  .cv .cv-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+  .cv .cv-barre { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: center; margin: var(--cds-gap-sm) 0; }
+  .cv .cv-leg { display: inline-flex; align-items: center; gap: 6px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .cv .cv-trait { display: inline-block; width: 18px; height: 2px; border-radius: 1px; }
+  .cv .cv-trait-ref { display: inline-block; width: 18px; border-top: 2px dashed var(--cds-chart-muted); }
+  .cv .cv-grille { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--cds-gap-md); min-height: 240px; }
+  .cv .cv-panneau { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); }
+  .cv .cv-panneau-titre { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+  .cv .cv-panneau-groupe { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .cv svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .cv .cv-axe line, .cv .cv-axe path { stroke: var(--cds-chart-axis); }
+  .cv .cv-grid line { stroke: var(--cds-chart-grid); }
+  .cv .cv-boite { position: relative; min-height: 200px; }
+  .cv .cv-bulle { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 8px; font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 5; }
+  .cv .cv-bulle .cv-b2 { color: var(--cds-text-secondary); }
+  .cv .cv-tab-wrap { overflow-x: auto; }
+  .cv table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: var(--cds-font-size-body); }
+  .cv th, .cv td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--color-border-line); }
+  .cv th:first-child, .cv td:first-child, .cv th:nth-child(2), .cv td:nth-child(2) { text-align: left; }
+  .cv th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); }
+  .cv .cv-grille-runs { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .cv .cv-point { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+  .cv .cv-erreur { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+</style>
+
+<div class="cv">
+  <h1 id="titre">Gardner : convergence des variantes de tournoi</h1>
+  <p class="cv-sous" id="resume">Sans entraînement contre Pgx, <b data-draw="chef">—</b> gagne le plus souvent contre le modèle Pgx en fin d'entraînement : <b data-draw="chef-v">—</b> de victoires (moyenne sur ses graines, 6 M coups).</p>
+
+  <h2 id="h-prolong">Prolongation de 6 M à 12 M coups</h2>
+  <p class="cv-note">Certains runs ont été repris à 6 M (poids finaux, nouvel Adam, scores de ligue remis à zéro) et entraînés jusqu'à 12 M. Le trait vertical en pointillés marque la reprise. Comparaison à graine égale.</p>
+  <div class="cv-barre">
+    <select class="dash-select" id="choix-gain" aria-label="Mesure comparée">
+      <option value="pgx">Victoires contre Pgx</option>
+      <option value="glouton">Victoires contre le glouton</option>
+      <option value="vs_exploiteur">Victoires contre son exploiteur</option>
+    </select>
+    <span class="cv-leg"><span class="cv-point cv-point-6"></span>à 6 M</span>
+    <span class="cv-leg"><span class="cv-point cv-point-12"></span>à 12 M</span>
+  </div>
+  <div class="cv-boite" id="prolong-gain" data-draw="prolong-gain" data-source="finaux"></div>
+  <div class="cv-barre">
+    <span class="cv-leg"><span class="cv-trait cv-trait-c0"></span>contre glouton</span>
+    <span class="cv-leg"><span class="cv-trait cv-trait-c1"></span>contre aléatoire</span>
+    <span class="cv-leg"><span class="cv-trait cv-trait-c2"></span>entropie</span>
+  </div>
+  <div class="cv-grille cv-grille-runs" id="prolong-runs" data-draw="prolong-runs" data-source="courbes"></div>
+  <p class="cv-note">Populations prolongées : victoires contre le glouton de chaque membre (le représentant en épais).</p>
+  <div class="cv-grille" id="prolong-membres" data-draw="prolong-membres" data-source="membres"></div>
+
+  <h2 id="h-courbes">Pendant l'entraînement</h2>
+  <p class="cv-note">Agent représentant de chaque run (le principal, sinon le meilleur membre). Les taux de victoire viennent de 128 parties tous les 1 M coups : environ ±9 points de bruit par point. L'entropie est moyennée par tranche de 0,25 M coups.</p>
+  <div class="cv-barre">
+    <select class="dash-select" id="choix-mesure" aria-label="Mesure affichée">
+      <option value="glouton">Victoires contre le glouton</option>
+      <option value="aleatoire">Victoires contre l'aléatoire</option>
+      <option value="entropie">Entropie de la politique</option>
+    </select>
+    <span class="cv-leg"><span class="cv-trait cv-trait-serie"></span>graines de la variante</span>
+    <span class="cv-leg"><span class="cv-trait-ref"></span>A, self-play (référence)</span>
+  </div>
+  <div class="cv-grille" id="grille" data-draw="grille" data-source="courbes"></div>
+
+  <h2 id="h-runs">Chaque run, séparément</h2>
+  <p class="cv-note">Un panneau par run (variante · graine), agent représentant. En haut : victoires contre le glouton et contre l'aléatoire (128 parties tous les 1 M coups, environ ±9 points de bruit). En bas : entropie de la politique, par tranche de 0,25 M coups.</p>
+  <div class="cv-barre">
+    <select class="dash-select" id="choix-type" aria-label="Type de variante affiché">
+      <option value="">Tous les types</option>
+      <option value="un apprenant">Un apprenant</option>
+      <option value="principal + aides">Principal + aides</option>
+      <option value="population">Populations</option>
+    </select>
+    <span class="cv-leg"><span class="cv-trait cv-trait-c0"></span>contre glouton</span>
+    <span class="cv-leg"><span class="cv-trait cv-trait-c1"></span>contre aléatoire</span>
+    <span class="cv-leg"><span class="cv-trait cv-trait-c2"></span>entropie</span>
+  </div>
+  <div class="cv-grille cv-grille-runs" id="runs" data-draw="runs" data-source="courbes"></div>
+
+  <h2 id="h-pgx">À la fin : victoires contre le modèle Pgx</h2>
+  <p class="cv-note">Barre : moyenne sur les graines. Points : chaque graine. * AZ et BAZ jouent une partie de leurs parties d'entraînement contre Pgx : leur score n'est pas comparable.</p>
+  <div class="cv-boite" id="pgx" data-draw="pgx" data-source="classement finaux"></div>
+
+  <h2 id="h-robuste">Robustesse : combien de temps tient l'agent face à son exploiteur</h2>
+  <p class="cv-note">Un PPO neuf s'entraîne 2 M coups uniquement pour battre l'agent figé. Barre : coups (en M) dont il a besoin pour que son score lissé atteigne 50 %, moyenne sur les graines ; points : chaque graine. Plus long = plus robuste. Mesure ajoutée en cours de campagne : les premiers runs n'en ont pas.</p>
+  <div class="cv-boite" id="robuste" data-draw="robuste" data-source="classement finaux"></div>
+
+  <h2 id="h-membres">Stabilisation : les membres de chaque population</h2>
+  <p class="cv-note">Victoires contre le glouton de chaque membre (un trait par membre, le représentant en épais), 128 parties tous les 1 M coups, première graine terminée. Une population stable garde ses membres groupés et en hausse ; une population instable les voit s'effondrer ou s'écarter.</p>
+  <div class="cv-grille" id="membres" data-draw="membres" data-source="membres"></div>
+
+  <h2 id="h-tableau">Tableau final (taux de victoire, moyenne des graines, 6 M coups)</h2>
+  <div class="cv-tab-wrap">
+    <table id="tableau" data-source="classement" data-row-key="variante">
+      <thead><tr>
+        <th data-field="variante">Variante</th><th data-field="groupe">Type</th><th data-field="graines">Graines</th>
+        <th data-field="aleatoire">contre aléatoire</th><th data-field="glouton">contre glouton</th>
+        <th data-field="pgx">contre Pgx</th><th data-field="vs_exploiteur">contre son exploiteur</th><th data-field="casse_M">tient (M coups)</th>
+      </tr></thead>
+      <tbody data-draw="tableau"></tbody>
+    </table>
+  </div>
+  <p class="cv-note">« Contre son exploiteur » : victoires de l'agent contre un PPO neuf entraîné 2 M coups pour le battre.</p>
+</div>
+
+<script>
+  window.cvMesure = 'glouton';
+  const pct = d3.format('.0%');
+  const ORDRE = ['un apprenant', 'principal + aides', 'population'];
+
+  dash.calc('classement', {
+    title: 'Classement par variante (6 M coups)',
+    description: 'Moyenne, sur les graines terminées, du taux de victoire final de chaque variante entraînée 6 M coups.',
+    inputs: ['finaux'],
+    fn: (finaux) => {
+      const moy = (rs, k) => {
+        const xs = rs.map((r) => r[k]).filter((x) => x !== null && x !== undefined).map(Number);
+        return xs.length ? Math.round(d3.mean(xs) * 1000) / 1000 : null;
+      };
+      const g = d3.group(finaux.filter((r) => Number(r.budget_M) === 6), (r) => r.variante);
+      return Array.from(g, ([variante, rs]) => ({
+        variante, groupe: rs[0].groupe, graines: rs.length,
+        aleatoire: moy(rs, 'aleatoire'), glouton: moy(rs, 'glouton'), pgx: moy(rs, 'pgx'),
+        vs_exploiteur: moy(rs, 'vs_exploiteur'), casse_M: moy(rs, 'casse_M'),
+      })).sort((a, b) => d3.descending(a.pgx, b.pgx));
+    },
+  });
+
+  document.querySelectorAll('#choix-mesure').forEach((s) => {
+    s.addEventListener('change', () => { window.cvMesure = s.value; dash.draw('grille'); });
+  });
+  document.querySelectorAll('.cv-trait-serie').forEach((s) => { s.style.background = dash.colors[0]; });
+
+  function chef() {
+    const c = dash.data('classement');
+    if (c.status !== 'ok') return null;
+    return c.data.find((r) => !['AZ', 'BAZ'].includes(r.variante) && r.pgx !== null) || null;
+  }
+  dash.draw('chef', (el) => {
+    const r = chef();
+    if (!r) { el.textContent = '—'; return; }
+    const s = document.createElement('span');
+    s.dataset.source = 'classement'; s.dataset.field = 'variante'; s.dataset.where = 'variante=' + encodeURIComponent(r.variante);
+    s.textContent = r.variante;
+    el.replaceChildren(s);
+  });
+  dash.draw('chef-v', (el) => {
+    const r = chef();
+    if (!r) { el.textContent = '—'; return; }
+    const s = document.createElement('span');
+    s.dataset.source = 'classement'; s.dataset.field = 'pgx'; s.dataset.where = 'variante=' + encodeURIComponent(r.variante);
+    s.textContent = pct(r.pgx);
+    el.replaceChildren(s);
+  });
+
+  dash.draw('grille', (el) => {
+    const c = dash.data('courbes');
+    const k = dash.data('classement');
+    if (c.status !== 'ok') {
+      if (c.status === 'error') { const p = document.createElement('p'); p.className = 'cv-erreur'; p.textContent = 'Les courbes n\'ont pas pu être chargées.'; el.replaceChildren(p); }
+      else el.textContent = '—';
+      return;
+    }
+    const m = window.cvMesure;
+    const rows = c.data.filter((r) => Number(r.budget_M) === 6 && r.mesure === m)
+      .map((r) => ({...r, coups_M: Number(r.coups_M), valeur: Number(r.valeur)}));
+    const rang = new Map((k.status === 'ok' ? k.data : []).map((r, i) => [r.variante, i]));
+    const parVar = d3.group(rows, (r) => r.variante);
+    const vars = Array.from(parVar.keys()).sort((a, b) =>
+      d3.ascending(ORDRE.indexOf(parVar.get(a)[0].groupe), ORDRE.indexOf(parVar.get(b)[0].groupe)) ||
+      d3.ascending(rang.get(a) ?? 99, rang.get(b) ?? 99));
+    const ref = d3.group(parVar.get('A') || [], (r) => r.graine);
+    const yMax = m === 'entropie' ? Math.max(2.3, d3.max(rows, (r) => r.valeur) || 0) : 1;
+    const fmtY = m === 'entropie' ? d3.format('.1f') : pct;
+    el.replaceChildren();
+    const bulle = document.createElement('div'); bulle.className = 'cv-bulle'; bulle.hidden = true;
+    for (const v of vars) {
+      const p = document.createElement('div'); p.className = 'cv-panneau'; p.id = 'panneau-' + v;
+      const t = document.createElement('div'); t.className = 'cv-panneau-titre'; t.textContent = v + (['AZ', 'BAZ'].includes(v) ? ' *' : '');
+      const gr = document.createElement('div'); gr.className = 'cv-panneau-groupe'; gr.textContent = parVar.get(v)[0].groupe;
+      p.append(t, gr);
+      el.append(p);
+    }
+    el.append(bulle);
+    for (const v of vars) {
+      const p = el.querySelector('#panneau-' + CSS.escape(v));
+      const W = Math.max(160, p.clientWidth - 24), H = 150, mg = {l: 44, r: 20, t: 10, b: 22};
+      const x = d3.scaleLinear([0, 6], [mg.l, W - mg.r]);
+      const y = d3.scaleLinear([0, yMax], [H - mg.b, mg.t]);
+      const svg = d3.select(p).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+        .attr('aria-label', `${v} : ${m === 'entropie' ? 'entropie' : 'taux de victoire'} au fil de l'entraînement`);
+      svg.append('g').attr('class', 'cv-grid').selectAll('line').data(y.ticks(4)).join('line')
+        .attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y).attr('y2', y);
+      svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).tickValues([0, 2, 4, 6]).tickFormat((d) => d + ' M'));
+      svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(fmtY));
+      const ligne = d3.line().x((r) => x(r.coups_M)).y((r) => y(r.valeur));
+      if (v !== 'A') {
+        for (const [, rs] of ref) svg.append('path').attr('d', ligne(rs)).attr('fill', 'none')
+          .style('stroke', 'var(--cds-chart-muted)').attr('stroke-width', 1.5).attr('stroke-dasharray', '4 3');
+      }
+      const series = d3.group(parVar.get(v), (r) => r.graine);
+      for (const [, rs] of series) svg.append('path').attr('d', ligne(rs)).attr('fill', 'none')
+        .style('stroke', dash.colors[0]).attr('stroke-width', 2).attr('stroke-linejoin', 'round');
+      const curseur = svg.append('line').attr('y1', mg.t).attr('y2', H - mg.b).style('stroke', 'var(--cds-chart-reference)').attr('hidden', true);
+      svg.append('rect').attr('x', mg.l).attr('y', 0).attr('width', W - mg.l - mg.r).attr('height', H).attr('fill', 'transparent')
+        .on('mousemove', (ev) => {
+          const xs = Array.from(new Set(parVar.get(v).map((r) => r.coups_M))).sort(d3.ascending);
+          const x0 = x.invert(d3.pointer(ev)[0]);
+          const xc = xs[d3.minIndex(xs, (z) => Math.abs(z - x0))];
+          curseur.attr('x1', x(xc)).attr('x2', x(xc)).attr('hidden', null);
+          const vals = parVar.get(v).filter((r) => r.coups_M === xc).sort((a, b) => d3.ascending(a.graine, b.graine));
+          bulle.replaceChildren();
+          const h = document.createElement('div'); h.textContent = `${v} · ${d3.format('.2f')(xc)} M coups`; bulle.append(h);
+          for (const r of vals) { const d = document.createElement('div'); d.className = 'cv-b2'; d.textContent = `graine ${r.graine} : ${fmtY(r.valeur)}`; bulle.append(d); }
+          bulle.hidden = false;
+          const bp = el.getBoundingClientRect(), pp = p.getBoundingClientRect();
+          const left = Math.min(pp.left - bp.left + x(xc) + 14, bp.width - bulle.offsetWidth - 4);
+          bulle.style.left = Math.max(0, left) + 'px';
+          bulle.style.top = (pp.top - bp.top + 30) + 'px';
+        })
+        .on('mouseleave', () => { bulle.hidden = true; curseur.attr('hidden', true); });
+    }
+  });
+
+  window.cvType = '';
+  document.querySelectorAll('#choix-type').forEach((s) => {
+    s.addEventListener('change', () => { window.cvType = s.value; dash.draw('runs'); });
+  });
+  document.querySelectorAll('.cv-trait-c0').forEach((s) => { s.style.background = dash.colors[0]; });
+  document.querySelectorAll('.cv-trait-c1').forEach((s) => { s.style.background = dash.colors[1]; });
+  document.querySelectorAll('.cv-trait-c2').forEach((s) => { s.style.background = dash.colors[2]; });
+
+  function dessinerRuns(el, budget, xmax) {
+    const c = dash.data('courbes');
+    if (c.status !== 'ok') {
+      if (c.status === 'error') { const p = document.createElement('p'); p.className = 'cv-erreur'; p.textContent = 'Les courbes n\'ont pas pu être chargées.'; el.replaceChildren(p); }
+      else el.textContent = '—';
+      return;
+    }
+    const rows = c.data.filter((r) => Number(r.budget_M) === budget && (budget !== 6 || !window.cvType || r.groupe === window.cvType))
+      .map((r) => ({...r, coups_M: Number(r.coups_M), valeur: Number(r.valeur), graine: Number(r.graine)}));
+    const parRun = d3.group(rows, (r) => r.run);
+    const runs = Array.from(parRun.keys()).sort((a, b) => {
+      const ra = parRun.get(a)[0], rb = parRun.get(b)[0];
+      return d3.ascending(ORDRE.indexOf(ra.groupe), ORDRE.indexOf(rb.groupe)) || d3.ascending(ra.variante, rb.variante) || d3.ascending(ra.graine, rb.graine);
+    });
+    const coul = {glouton: dash.colors[0], aleatoire: dash.colors[1], entropie: dash.colors[2]};
+    const nom = {glouton: 'glouton', aleatoire: 'aléatoire', entropie: 'entropie'};
+    const yEnt = Math.max(2.3, d3.max(rows.filter((r) => r.mesure === 'entropie'), (r) => r.valeur) || 0);
+    el.replaceChildren();
+    const bulle = document.createElement('div'); bulle.className = 'cv-bulle'; bulle.hidden = true;
+    const ids = new Map(runs.map((r, i) => [r, `run-${budget}-${i}`]));
+    for (const run of runs) {
+      const r0 = parRun.get(run)[0];
+      const p = document.createElement('div'); p.className = 'cv-panneau'; p.id = ids.get(run);
+      const t = document.createElement('div'); t.className = 'cv-panneau-titre'; t.textContent = `${r0.variante}${['AZ', 'BAZ'].includes(r0.variante) ? ' *' : ''} · graine ${r0.graine}`;
+      const gr = document.createElement('div'); gr.className = 'cv-panneau-groupe'; gr.textContent = r0.groupe;
+      p.append(t, gr);
+      el.append(p);
+    }
+    el.append(bulle);
+    for (const run of runs) {
+      const p = el.querySelector('#' + ids.get(run));
+      const rs = parRun.get(run);
+      const W = Math.max(200, p.clientWidth - 24), mg = {l: 44, r: 20, t: 10, b: 22};
+      const x = d3.scaleLinear([0, xmax], [mg.l, W - mg.r]);
+      const blocs = [
+        {mes: ['glouton', 'aleatoire'], H: 140, y: d3.scaleLinear([0, 1], [140 - mg.b, mg.t]), f: pct},
+        {mes: ['entropie'], H: 90, y: d3.scaleLinear([0, yEnt], [90 - mg.b, mg.t]), f: d3.format('.1f')},
+      ];
+      for (const b of blocs) {
+        const svg = d3.select(p).append('svg').attr('width', W).attr('height', b.H).attr('role', 'img').style('display', 'block')
+          .attr('aria-label', `${run} : ${b.mes.map((m) => nom[m]).join(' et ')} au fil de l'entraînement`);
+        svg.append('g').attr('class', 'cv-grid').selectAll('line').data(b.y.ticks(b.H > 100 ? 4 : 2)).join('line')
+          .attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', b.y).attr('y2', b.y);
+        svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(0,${b.H - mg.b})`).call(d3.axisBottom(x).tickValues(graduations(xmax)).tickFormat((d) => d + ' M'));
+        if (xmax > 6) reprise(svg, x, mg.t, b.H - mg.b);
+        svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(b.y).ticks(b.H > 100 ? 4 : 2).tickFormat(b.f));
+        const ligne = d3.line().x((r) => x(r.coups_M)).y((r) => b.y(r.valeur));
+        const pts = rs.filter((r) => b.mes.includes(r.mesure));
+        for (const m of b.mes) {
+          const rm = pts.filter((r) => r.mesure === m);
+          svg.append('path').attr('d', ligne(rm)).attr('fill', 'none').style('stroke', coul[m]).attr('stroke-width', 2).attr('stroke-linejoin', 'round');
+          if (m !== 'entropie') svg.append('g').selectAll('circle').data(rm).join('circle')
+            .attr('cx', (r) => x(r.coups_M)).attr('cy', (r) => b.y(r.valeur)).attr('r', 3)
+            .style('fill', coul[m]).style('stroke', 'var(--color-panel)').attr('stroke-width', 1.5);
+        }
+        const curseur = svg.append('line').attr('y1', mg.t).attr('y2', b.H - mg.b).style('stroke', 'var(--cds-chart-reference)').attr('hidden', true);
+        svg.append('rect').attr('x', mg.l).attr('y', 0).attr('width', W - mg.l - mg.r).attr('height', b.H).attr('fill', 'transparent')
+          .on('mousemove', (ev) => {
+            const xs = Array.from(new Set(pts.map((r) => r.coups_M))).sort(d3.ascending);
+            const x0 = x.invert(d3.pointer(ev)[0]);
+            const xc = xs[d3.minIndex(xs, (z) => Math.abs(z - x0))];
+            curseur.attr('x1', x(xc)).attr('x2', x(xc)).attr('hidden', null);
+            bulle.replaceChildren();
+            const h = document.createElement('div'); h.textContent = `${run} · ${d3.format('.2f')(xc)} M coups`; bulle.append(h);
+            for (const r of pts.filter((q) => q.coups_M === xc)) { const d = document.createElement('div'); d.className = 'cv-b2'; d.textContent = `${nom[r.mesure]} : ${b.f(r.valeur)}`; bulle.append(d); }
+            bulle.hidden = false;
+            const bp = el.getBoundingClientRect(), sp = svg.node().getBoundingClientRect();
+            bulle.style.left = Math.max(0, Math.min(sp.left - bp.left + x(xc) + 14, bp.width - bulle.offsetWidth - 4)) + 'px';
+            bulle.style.top = (sp.top - bp.top + 8) + 'px';
+          })
+          .on('mouseleave', () => { bulle.hidden = true; curseur.attr('hidden', true); });
+      }
+    }
+  }
+  const graduations = (xmax) => d3.range(0, xmax + 1, xmax > 6 ? 3 : 2);
+  function reprise(svg, x, y1, y2) {
+    svg.append('line').attr('x1', x(6)).attr('x2', x(6)).attr('y1', y1).attr('y2', y2)
+      .style('stroke', 'var(--cds-chart-muted)').attr('stroke-width', 1).attr('stroke-dasharray', '3 3');
+  }
+  dash.draw('runs', (el) => dessinerRuns(el, 6, 6));
+  dash.draw('prolong-runs', (el) => dessinerRuns(el, 12, 12));
+
+  dash.draw('pgx', (el) => {
+    const k = dash.data('classement');
+    const f = dash.data('finaux');
+    if (k.status !== 'ok' || f.status !== 'ok') {
+      if (k.status === 'error' || f.status === 'error') { const p = document.createElement('p'); p.className = 'cv-erreur'; p.textContent = 'Les résultats finaux n\'ont pas pu être chargés.'; el.replaceChildren(p); }
+      else el.textContent = '—';
+      return;
+    }
+    const rows = k.data.filter((r) => r.pgx !== null);
+    const W = Math.max(280, el.clientWidth), rowH = 26, mg = {l: 70, r: 48, t: 4, b: 24};
+    const H = mg.t + mg.b + rows.length * rowH;
+    const x = d3.scaleLinear([0, Math.max(0.6, d3.max(f.data, (r) => Number(r.pgx)) || 0)], [mg.l, W - mg.r]).nice();
+    const y = d3.scaleBand(rows.map((r) => r.variante), [mg.t, H - mg.b]).padding(0.35);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Taux de victoire final contre le modèle Pgx, par variante');
+    svg.append('g').attr('class', 'cv-grid').selectAll('line').data(x.ticks(5)).join('line')
+      .attr('x1', x).attr('x2', x).attr('y1', mg.t).attr('y2', H - mg.b);
+    svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).ticks(5).tickFormat(pct));
+    svg.append('g').selectAll('text').data(rows).join('text')
+      .attr('x', mg.l - 8).attr('y', (r) => y(r.variante) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
+      .text((r) => r.variante + (['AZ', 'BAZ'].includes(r.variante) ? ' *' : ''));
+    const bulle = document.createElement('div'); bulle.className = 'cv-bulle'; bulle.hidden = true; el.append(bulle);
+    const montrer = (ev, lignes) => {
+      bulle.replaceChildren(...lignes.map((t, i) => { const d = document.createElement('div'); if (i) d.className = 'cv-b2'; d.textContent = t; return d; }));
+      bulle.hidden = false;
+      const [px, py] = d3.pointer(ev, el);
+      bulle.style.left = Math.min(px + 12, W - bulle.offsetWidth - 4) + 'px';
+      bulle.style.top = (py + 12) + 'px';
+    };
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', mg.l).attr('y', (r) => y(r.variante)).attr('height', y.bandwidth())
+      .attr('width', (r) => Math.max(0, x(r.pgx) - mg.l)).attr('rx', 3)
+      .style('fill', (r) => ['AZ', 'BAZ'].includes(r.variante) ? 'var(--cds-chart-muted)' : dash.colors[0])
+      .on('mousemove', (ev, r) => montrer(ev, [`${r.variante} (${r.groupe})`, `moyenne : ${pct(r.pgx)} sur ${r.graines} graine(s)`]))
+      .on('mouseleave', () => { bulle.hidden = true; });
+    const pts = f.data.filter((r) => Number(r.budget_M) === 6 && r.pgx !== null && r.pgx !== undefined && y(r.variante) !== undefined);
+    svg.append('g').selectAll('circle').data(pts).join('circle')
+      .attr('cx', (r) => x(Number(r.pgx))).attr('cy', (r) => y(r.variante) + y.bandwidth() / 2).attr('r', 4)
+      .style('fill', 'var(--color-fg)').style('stroke', 'var(--color-bg)').attr('stroke-width', 2)
+      .on('mousemove', (ev, r) => montrer(ev, [r.run, `contre Pgx : ${pct(Number(r.pgx))}`]))
+      .on('mouseleave', () => { bulle.hidden = true; });
+    svg.append('g').selectAll('text').data(rows).join('text')
+      .attr('x', (r) => x(r.pgx) + 8).attr('y', (r) => y(r.variante) + y.bandwidth() / 2).attr('dy', '0.35em')
+      .text((r) => pct(r.pgx));
+  });
+
+  dash.draw('robuste', (el) => {
+    const k = dash.data('classement');
+    const f = dash.data('finaux');
+    if (k.status !== 'ok' || f.status !== 'ok') {
+      if (k.status === 'error' || f.status === 'error') { const p = document.createElement('p'); p.className = 'cv-erreur'; p.textContent = 'Les résultats finaux n\'ont pas pu être chargés.'; el.replaceChildren(p); }
+      else el.textContent = '—';
+      return;
+    }
+    const fM = (v) => d3.format('.2f')(v) + ' M';
+    const rows = k.data.filter((r) => r.casse_M !== null && r.casse_M !== undefined).sort((a, b) => d3.descending(a.casse_M, b.casse_M));
+    const W = Math.max(280, el.clientWidth), rowH = 26, mg = {l: 78, r: 56, t: 4, b: 24};
+    const H = mg.t + mg.b + rows.length * rowH;
+    const x = d3.scaleLinear([0, 2], [mg.l, W - mg.r]);
+    const y = d3.scaleBand(rows.map((r) => r.variante), [mg.t, H - mg.b]).padding(0.35);
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', "Coups nécessaires à l'exploiteur pour atteindre 50 %, par variante");
+    svg.append('g').attr('class', 'cv-grid').selectAll('line').data(x.ticks(4)).join('line')
+      .attr('x1', x).attr('x2', x).attr('y1', mg.t).attr('y2', H - mg.b);
+    svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).ticks(4).tickFormat((d) => d + ' M'));
+    svg.append('g').selectAll('text').data(rows).join('text')
+      .attr('x', mg.l - 8).attr('y', (r) => y(r.variante) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
+      .text((r) => r.variante);
+    const bulle = document.createElement('div'); bulle.className = 'cv-bulle'; bulle.hidden = true; el.append(bulle);
+    const montrer = (ev, lignes) => {
+      bulle.replaceChildren(...lignes.map((t, i) => { const d = document.createElement('div'); if (i) d.className = 'cv-b2'; d.textContent = t; return d; }));
+      bulle.hidden = false;
+      const [px, py] = d3.pointer(ev, el);
+      bulle.style.left = Math.min(px + 12, W - bulle.offsetWidth - 4) + 'px';
+      bulle.style.top = (py + 12) + 'px';
+    };
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', mg.l).attr('y', (r) => y(r.variante)).attr('height', y.bandwidth())
+      .attr('width', (r) => Math.max(0, x(r.casse_M) - mg.l)).attr('rx', 3)
+      .style('fill', dash.colors[0])
+      .on('mousemove', (ev, r) => montrer(ev, [`${r.variante} (${r.groupe})`, `tient ${fM(r.casse_M)} en moyenne`]))
+      .on('mouseleave', () => { bulle.hidden = true; });
+    const pts = f.data.filter((r) => Number(r.budget_M) === 6 && r.casse_M !== null && r.casse_M !== undefined && y(r.variante) !== undefined);
+    svg.append('g').selectAll('circle').data(pts).join('circle')
+      .attr('cx', (r) => x(Number(r.casse_M))).attr('cy', (r) => y(r.variante) + y.bandwidth() / 2).attr('r', 4)
+      .style('fill', 'var(--color-fg)').style('stroke', 'var(--color-bg)').attr('stroke-width', 2)
+      .on('mousemove', (ev, r) => montrer(ev, [r.run, `tient ${fM(Number(r.casse_M))}`]))
+      .on('mouseleave', () => { bulle.hidden = true; });
+    svg.append('g').selectAll('text').data(rows).join('text')
+      .attr('x', (r) => x(r.casse_M) + 8).attr('y', (r) => y(r.variante) + y.bandwidth() / 2).attr('dy', '0.35em')
+      .text((r) => fM(r.casse_M));
+  });
+
+  const ORDRE_STAB = ['C', 'C_MB', 'C_ADAPT', 'C_PBT', 'C_EMA', 'C_MOY', 'C_STAB', 'C_STAB_SM', 'HOF_STAB'];
+  function dessinerMembres(el, budget, xmax) {
+    const m = dash.data('membres');
+    if (m.status !== 'ok') {
+      if (m.status === 'error') { const p = document.createElement('p'); p.className = 'cv-erreur'; p.textContent = 'Les courbes des membres n\'ont pas pu être chargées.'; el.replaceChildren(p); }
+      else el.textContent = '—';
+      return;
+    }
+    const rows = m.data.filter((r) => Number(r.budget_M) === budget).map((r) => ({...r, coups_M: Number(r.coups_M), valeur: Number(r.valeur), graine: Number(r.graine)}));
+    const parVar = d3.group(rows, (r) => r.variante);
+    const rangV = (v) => { const i = ORDRE_STAB.indexOf(v); return i < 0 ? 99 : i; };
+    const vars = Array.from(parVar.keys()).sort((a, b) => d3.ascending(rangV(a), rangV(b)) || d3.ascending(a, b));
+    el.replaceChildren();
+    const bulle = document.createElement('div'); bulle.className = 'cv-bulle'; bulle.hidden = true;
+    const panneaux = new Map();
+    for (const v of vars) {
+      const g0 = d3.min(parVar.get(v), (r) => r.graine);
+      const p = document.createElement('div'); p.className = 'cv-panneau'; p.id = `membres-${budget}-${v}`; panneaux.set(v, p);
+      const t = document.createElement('div'); t.className = 'cv-panneau-titre'; t.textContent = v;
+      const gr = document.createElement('div'); gr.className = 'cv-panneau-groupe'; gr.textContent = `${rangV(v) < 99 ? 'stabilisation' : parVar.get(v)[0].groupe} · graine ${g0}`;
+      p.append(t, gr);
+      el.append(p);
+    }
+    el.append(bulle);
+    for (const v of vars) {
+      const p = panneaux.get(v);
+      const g0 = d3.min(parVar.get(v), (r) => r.graine);
+      const rs = parVar.get(v).filter((r) => r.graine === g0);
+      const W = Math.max(160, p.clientWidth - 24), H = 150, mg = {l: 44, r: 20, t: 10, b: 22};
+      const x = d3.scaleLinear([0, xmax], [mg.l, W - mg.r]);
+      const y = d3.scaleLinear([0, 1], [H - mg.b, mg.t]);
+      const svg = d3.select(p).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+        .attr('aria-label', `${v} : victoires de chaque membre contre le glouton`);
+      svg.append('g').attr('class', 'cv-grid').selectAll('line').data(y.ticks(4)).join('line')
+        .attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y).attr('y2', y);
+      svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).tickValues(graduations(xmax)).tickFormat((d) => d + ' M'));
+      svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(pct));
+      if (xmax > 6) reprise(svg, x, mg.t, H - mg.b);
+      const ligne = d3.line().x((r) => x(r.coups_M)).y((r) => y(r.valeur));
+      for (const [, ra] of d3.group(rs, (r) => r.agent)) {
+        const rep = ra[0].representant === true || ra[0].representant === 'true';
+        svg.append('path').attr('d', ligne(ra)).attr('fill', 'none').style('stroke', dash.colors[0])
+          .attr('stroke-width', rep ? 2.5 : 1.25).attr('stroke-opacity', rep ? 1 : 0.55).attr('stroke-linejoin', 'round');
+      }
+      const curseur = svg.append('line').attr('y1', mg.t).attr('y2', H - mg.b).style('stroke', 'var(--cds-chart-reference)').attr('hidden', true);
+      svg.append('rect').attr('x', mg.l).attr('y', 0).attr('width', W - mg.l - mg.r).attr('height', H).attr('fill', 'transparent')
+        .on('mousemove', (ev) => {
+          const xs = Array.from(new Set(rs.map((r) => r.coups_M))).sort(d3.ascending);
+          const x0 = x.invert(d3.pointer(ev)[0]);
+          const xc = xs[d3.minIndex(xs, (z) => Math.abs(z - x0))];
+          curseur.attr('x1', x(xc)).attr('x2', x(xc)).attr('hidden', null);
+          const vals = rs.filter((r) => r.coups_M === xc).sort((a, b) => d3.ascending(a.agent, b.agent));
+          bulle.replaceChildren();
+          const h = document.createElement('div'); h.textContent = `${v} · ${d3.format('.2f')(xc)} M coups`; bulle.append(h);
+          for (const r of vals) { const d = document.createElement('div'); d.className = 'cv-b2'; d.textContent = `membre ${r.agent}${r.representant === true || r.representant === 'true' ? ' (représentant)' : ''} : ${pct(r.valeur)}`; bulle.append(d); }
+          bulle.hidden = false;
+          const bp = el.getBoundingClientRect(), pp = p.getBoundingClientRect();
+          const left = Math.min(pp.left - bp.left + x(xc) + 14, bp.width - bulle.offsetWidth - 4);
+          bulle.style.left = Math.max(0, left) + 'px';
+          bulle.style.top = (pp.top - bp.top + 30) + 'px';
+        })
+        .on('mouseleave', () => { bulle.hidden = true; curseur.attr('hidden', true); });
+    }
+  }
+  dash.draw('membres', (el) => dessinerMembres(el, 6, 6));
+  dash.draw('prolong-membres', (el) => dessinerMembres(el, 12, 12));
+
+  // 6 M -> 12 M, à graine égale : un haltère par run prolongé
+  window.cvGain = 'pgx';
+  document.querySelectorAll('#choix-gain').forEach((s) => {
+    s.addEventListener('change', () => { window.cvGain = s.value; dash.draw('prolong-gain'); });
+  });
+  document.querySelectorAll('.cv-point-6').forEach((s) => { s.style.background = 'var(--cds-chart-muted)'; });
+  document.querySelectorAll('.cv-point-12').forEach((s) => { s.style.background = dash.colors[0]; });
+  dash.draw('prolong-gain', (el) => {
+    const f = dash.data('finaux');
+    if (f.status !== 'ok') {
+      if (f.status === 'error') { const p = document.createElement('p'); p.className = 'cv-erreur'; p.textContent = 'Les résultats finaux n\'ont pas pu être chargés.'; el.replaceChildren(p); }
+      else el.textContent = '—';
+      return;
+    }
+    const m = window.cvGain;
+    const nomM = {pgx: 'contre Pgx', glouton: 'contre le glouton', vs_exploiteur: 'contre son exploiteur'}[m];
+    const num = (v) => (v === null || v === undefined || v === '' ? null : Number(v));
+    const cle = (r) => `${r.variante}|${Number(r.graine)}`;
+    const a6 = new Map(f.data.filter((r) => Number(r.budget_M) === 6).map((r) => [cle(r), r]));
+    const paires = f.data.filter((r) => Number(r.budget_M) === 12 && a6.has(cle(r)))
+      .map((r) => ({nom: `${r.variante} · graine ${Number(r.graine)}`, groupe: r.groupe, v6: num(a6.get(cle(r))[m]), v12: num(r[m])}))
+      .filter((d) => d.v6 !== null && d.v12 !== null)
+      .sort((a, b) => d3.descending(a.v12, b.v12));
+    el.replaceChildren();
+    if (!paires.length) { const p = document.createElement('p'); p.className = 'cv-note'; p.textContent = 'Aucune prolongation terminée pour l\'instant.'; el.append(p); return; }
+    const W = Math.max(320, el.clientWidth), mg = {l: 150, r: 70, t: 8, b: 26}, pas = 28;
+    const H = mg.t + mg.b + pas * paires.length;
+    const x = d3.scaleLinear([0, Math.max(0.5, d3.max(paires, (d) => Math.max(d.v6, d.v12)) * 1.1)], [mg.l, W - mg.r]).nice();
+    const y = d3.scaleBand(paires.map((d) => d.nom), [mg.t, H - mg.b]).padding(0.3);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', `Victoires ${nomM} à 6 M puis à 12 M coups, pour chaque run prolongé`);
+    svg.append('g').attr('class', 'cv-grid').selectAll('line').data(x.ticks(5)).join('line')
+      .attr('x1', x).attr('x2', x).attr('y1', mg.t).attr('y2', H - mg.b);
+    svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).ticks(5).tickFormat(pct));
+    svg.append('g').attr('class', 'cv-axe').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).tickSize(0)).call((g) => g.select('.domain').remove());
+    const cy = (d) => y(d.nom) + y.bandwidth() / 2;
+    svg.append('g').selectAll('line').data(paires).join('line')
+      .attr('x1', (d) => x(d.v6)).attr('x2', (d) => x(d.v12)).attr('y1', cy).attr('y2', cy)
+      .style('stroke', 'var(--cds-chart-muted)').attr('stroke-width', 2);
+    svg.append('g').selectAll('circle').data(paires).join('circle')
+      .attr('cx', (d) => x(d.v6)).attr('cy', cy).attr('r', 5)
+      .style('fill', 'var(--cds-chart-muted)').style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    svg.append('g').selectAll('circle').data(paires).join('circle')
+      .attr('cx', (d) => x(d.v12)).attr('cy', cy).attr('r', 5)
+      .style('fill', dash.colors[0]).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    svg.append('g').selectAll('text').data(paires).join('text')
+      .attr('x', (d) => x(Math.max(d.v6, d.v12)) + 10).attr('y', cy).attr('dy', '0.35em')
+      .text((d) => `${pct(d.v6)} → ${pct(d.v12)}`);
+    const bulle = document.createElement('div'); bulle.className = 'cv-bulle'; bulle.hidden = true; el.append(bulle);
+    svg.append('g').selectAll('rect').data(paires).join('rect')
+      .attr('x', 0).attr('width', W).attr('y', (d) => y(d.nom) - 4).attr('height', y.bandwidth() + 8).attr('fill', 'transparent')
+      .on('mousemove', (ev, d) => {
+        bulle.replaceChildren();
+        const h = document.createElement('div'); h.textContent = `${d.nom} (${d.groupe})`; bulle.append(h);
+        for (const [k, v] of [['à 6 M', d.v6], ['à 12 M', d.v12]]) { const q = document.createElement('div'); q.className = 'cv-b2'; q.textContent = `${k} : ${pct(v)} ${nomM}`; bulle.append(q); }
+        bulle.hidden = false;
+        const [px, py] = d3.pointer(ev, el);
+        bulle.style.left = Math.min(px + 14, el.clientWidth - bulle.offsetWidth - 4) + 'px';
+        bulle.style.top = (py + 10) + 'px';
+      })
+      .on('mouseleave', () => { bulle.hidden = true; });
+  });
+
+  dash.draw('tableau', (tb) => {
+    const k = dash.data('classement');
+    if (k.status !== 'ok') { tb.replaceChildren(); return; }
+    const cell = (v, num) => { const td = document.createElement('td'); td.textContent = v === null || v === undefined ? '—' : (num ? pct(v) : v); return td; };
+    tb.replaceChildren(...k.data.map((r) => {
+      const tr = document.createElement('tr');
+      tr.append(cell(r.variante + (['AZ', 'BAZ'].includes(r.variante) ? ' *' : '')), cell(r.groupe), cell(r.graines),
+        cell(r.aleatoire, true), cell(r.glouton, true), cell(r.pgx, true), cell(r.vs_exploiteur, true),
+        cell(r.casse_M === null || r.casse_M === undefined ? null : d3.format('.2f')(r.casse_M)));
+      tr.dataset.key = encodeURIComponent(r.variante);
+      return tr;
+    }));
+  });
+</script>

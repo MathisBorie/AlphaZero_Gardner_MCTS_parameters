@@ -1,0 +1,48 @@
+[HOF] parts maximales ['0.219', '0.219', '0.219', '0.219']
+[HOF   0.0 min |  0.00 M] agent 0 : aléatoire 50%  glouton 7%
+[HOF   0.0 min |  0.00 M] agent 1 : aléatoire 47%  glouton 9%
+[HOF   0.0 min |  0.00 M] agent 2 : aléatoire 47%  glouton 9%
+[HOF   0.0 min |  0.00 M] agent 3 : aléatoire 51%  glouton 10%
+[HOF] compilation + 1re itération : 355.7 s
+   it 62 | entropie [0.52, 0.74, 0.82, 0.84] | KL 0.0063 | débit 733 coups/s
+[HOF  23.1 min |  1.02 M] agent 0 : aléatoire 80%  glouton 21%
+[HOF  23.1 min |  1.02 M] agent 1 : aléatoire 69%  glouton 28%
+[HOF  23.1 min |  1.02 M] agent 2 : aléatoire 73%  glouton 34%
+[HOF  23.1 min |  1.02 M] agent 3 : aléatoire 68%  glouton 18%
+   it 123 | entropie [0.36, 0.39, 0.36, 0.7] | KL 0.0077 | débit 836 coups/s
+[HOF  45.1 min |  2.02 M] agent 0 : aléatoire 80%  glouton 22%
+[HOF  45.1 min |  2.02 M] agent 1 : aléatoire 77%  glouton 43%
+[HOF  45.1 min |  2.02 M] agent 2 : aléatoire 77%  glouton 38%
+[HOF  45.1 min |  2.02 M] agent 3 : aléatoire 78%  glouton 36%
+   it 184 | entropie [0.39, 0.36, 0.33, 0.35] | KL 0.0074 | débit 885 coups/s
+[HOF  66.6 min |  3.01 M] agent 0 : aléatoire 80%  glouton 32%
+[HOF  66.6 min |  3.01 M] agent 1 : aléatoire 74%  glouton 39%
+[HOF  66.6 min |  3.01 M] agent 2 : aléatoire 79%  glouton 32%
+[HOF  66.6 min |  3.01 M] agent 3 : aléatoire 78%  glouton 27%
+   it 245 | entropie [0.33, 0.34, 0.3, 0.37] | KL 0.0066 | débit 909 coups/s
+[HOF  88.2 min |  4.01 M] agent 0 : aléatoire 79%  glouton 28%
+[HOF  88.2 min |  4.01 M] agent 1 : aléatoire 76%  glouton 39%
+[HOF  88.2 min |  4.01 M] agent 2 : aléatoire 79%  glouton 28%
+[HOF  88.2 min |  4.01 M] agent 3 : aléatoire 75%  glouton 29%
+   it 306 | entropie [0.27, 0.31, 0.29, 0.29] | KL 0.0079 | débit 921 coups/s
+[HOF 110.2 min |  5.01 M] agent 0 : aléatoire 81%  glouton 31%
+[HOF 110.2 min |  5.01 M] agent 1 : aléatoire 77%  glouton 38%
+[HOF 110.2 min |  5.01 M] agent 2 : aléatoire 80%  glouton 22%
+[HOF 110.2 min |  5.01 M] agent 3 : aléatoire 82%  glouton 39%
+   it 367 | entropie [0.3, 0.29, 0.25, 0.27] | KL 0.0074 | débit 927 coups/s
+[HOF 132.4 min |  6.01 M] agent 0 : aléatoire 85%  glouton 41%
+[HOF 132.4 min |  6.01 M] agent 1 : aléatoire 75%  glouton 29%
+[HOF 132.4 min |  6.01 M] agent 2 : aléatoire 82%  glouton 35%
+[HOF 132.4 min |  6.01 M] agent 3 : aléatoire 80%  glouton 39%
+[HOF 136.6 min |  6.01 M] agent 0 : aléatoire 79%  glouton 37%
+[HOF 136.6 min |  6.01 M] agent 1 : aléatoire 75%  glouton 35%
+[HOF 136.6 min |  6.01 M] agent 2 : aléatoire 84%  glouton 38%
+[HOF 136.6 min |  6.01 M] agent 3 : aléatoire 82%  glouton 39%
+[HOF] fini en 136.6 min, représentant : agent 0
+[X] parts maximales ['0.500']
+[X] compilation + 1re itération : 35.3 s
+[X] fini en 27.3 min, représentant : agent 0
+exploiteur vs /kaggle/working/HOF_b6M_s0/final.pkl[0] : 100% (V100%/N0%/D0%)
+modèle Pgx chargé
+1 agents
+HOF_b6M_s0 {'aleatoire': '80%', 'glouton': '44%', 'pgx': '16%'}

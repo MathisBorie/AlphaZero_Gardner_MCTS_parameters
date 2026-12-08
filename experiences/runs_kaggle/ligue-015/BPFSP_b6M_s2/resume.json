@@ -1,0 +1,12 @@
+{
+ "variante": "BPFSP",
+ "graine": 2,
+ "budget": 6000000.0,
+ "minutes": 174.72606155440002,
+ "roles": [
+  "membre"
+ ],
+ "representant": 0,
+ "round_robin": {},
+ "debit": 601.0771719190658
+}

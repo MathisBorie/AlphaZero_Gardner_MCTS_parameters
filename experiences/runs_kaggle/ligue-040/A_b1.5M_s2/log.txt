@@ -1,0 +1,14 @@
+[A] parts maximales ['1.000']
+[A   0.0 min |  0.00 M] agent 0 : aléatoire 45%  glouton 7%
+[A] compilation + 1re itération : 227.1 s
+   it 62 | entropie [0.63] | KL 0.0211 | débit 674 coups/s
+[A  25.1 min |  1.02 M] agent 0 : aléatoire 89%  glouton 59%
+[A  37.5 min |  1.51 M] agent 0 : aléatoire 83%  glouton 63%
+[A] fini en 37.5 min, représentant : agent 0
+[X] parts maximales ['0.500']
+[X] compilation + 1re itération : 49.5 s
+[X] fini en 40.9 min, représentant : agent 0
+exploiteur vs /kaggle/working/A_b1.5M_s2/final.pkl[0] : 96% (V93%/N6%/D0%)
+modèle Pgx chargé
+1 agents
+A_b1.5M_s2 {'aleatoire': '84%', 'glouton': '62%', 'pgx': '22%'}

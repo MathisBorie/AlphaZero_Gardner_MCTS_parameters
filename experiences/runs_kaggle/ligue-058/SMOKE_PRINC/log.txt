@@ -1,0 +1,16 @@
+[PRINC] parts maximales ['0.750', '0.062', '0.062', '0.062']
+[PRINC   0.0 min |  0.00 M] agent 0 : aléatoire 50%  glouton 7%
+[PRINC   0.0 min |  0.00 M] agent 1 : aléatoire 47%  glouton 9%
+[PRINC   0.0 min |  0.00 M] agent 2 : aléatoire 47%  glouton 9%
+[PRINC   0.0 min |  0.00 M] agent 3 : aléatoire 51%  glouton 10%
+[PRINC] compilation + 1re itération : 107.6 s
+[PRINC] point de contrôle 0.1 M (114,688 coups, 1.9 min), représentant 0
+[PRINC   1.9 min |  0.21 M] agent 0 : aléatoire 73%  glouton 12%
+[PRINC   1.9 min |  0.21 M] agent 1 : aléatoire 53%  glouton 10%
+[PRINC   1.9 min |  0.21 M] agent 2 : aléatoire 52%  glouton 12%
+[PRINC   1.9 min |  0.21 M] agent 3 : aléatoire 55%  glouton 9%
+[PRINC] fini en 1.9 min, représentant : agent 0
+modèle Pgx chargé
+2 agents
+SMOKE_PRINC {'aleatoire': '67%', 'glouton': '15%', 'pgx': '18%'}
+pt_0.1M {'aleatoire': '61%', 'glouton': '11%', 'pgx': '17%'}

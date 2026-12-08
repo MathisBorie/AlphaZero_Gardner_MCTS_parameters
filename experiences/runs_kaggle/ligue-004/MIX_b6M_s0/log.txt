@@ -1,0 +1,48 @@
+[MIX] parts maximales ['0.219', '0.219', '0.219', '0.219']
+[MIX   0.0 min |  0.00 M] agent 0 : aléatoire 50%  glouton 7%
+[MIX   0.0 min |  0.00 M] agent 1 : aléatoire 47%  glouton 9%
+[MIX   0.0 min |  0.00 M] agent 2 : aléatoire 47%  glouton 9%
+[MIX   0.0 min |  0.00 M] agent 3 : aléatoire 51%  glouton 10%
+[MIX] compilation + 1re itération : 580.3 s
+   it 62 | entropie [0.72, 0.77, 0.43, 1.02] | KL 0.0072 | débit 463 coups/s
+[MIX  36.6 min |  1.02 M] agent 0 : aléatoire 73%  glouton 59%
+[MIX  36.6 min |  1.02 M] agent 1 : aléatoire 78%  glouton 26%
+[MIX  36.6 min |  1.02 M] agent 2 : aléatoire 78%  glouton 40%
+[MIX  36.6 min |  1.02 M] agent 3 : aléatoire 74%  glouton 22%
+   it 123 | entropie [0.59, 0.4, 0.24, 0.43] | KL 0.0086 | débit 527 coups/s
+[MIX  70.6 min |  2.02 M] agent 0 : aléatoire 76%  glouton 23%
+[MIX  70.6 min |  2.02 M] agent 1 : aléatoire 76%  glouton 39%
+[MIX  70.6 min |  2.02 M] agent 2 : aléatoire 79%  glouton 46%
+[MIX  70.6 min |  2.02 M] agent 3 : aléatoire 80%  glouton 20%
+   it 184 | entropie [0.44, 0.36, 0.29, 0.56] | KL 0.0079 | débit 553 coups/s
+[MIX 104.9 min |  3.01 M] agent 0 : aléatoire 79%  glouton 23%
+[MIX 104.9 min |  3.01 M] agent 1 : aléatoire 75%  glouton 24%
+[MIX 104.9 min |  3.01 M] agent 2 : aléatoire 83%  glouton 43%
+[MIX 104.9 min |  3.01 M] agent 3 : aléatoire 81%  glouton 23%
+   it 245 | entropie [0.26, 0.32, 0.26, 0.52] | KL 0.0082 | débit 568 coups/s
+[MIX 139.4 min |  4.01 M] agent 0 : aléatoire 80%  glouton 56%
+[MIX 139.4 min |  4.01 M] agent 1 : aléatoire 77%  glouton 43%
+[MIX 139.4 min |  4.01 M] agent 2 : aléatoire 82%  glouton 46%
+[MIX 139.4 min |  4.01 M] agent 3 : aléatoire 78%  glouton 49%
+   it 306 | entropie [0.29, 0.26, 0.31, 0.38] | KL 0.0077 | débit 577 coups/s
+[MIX 175.1 min |  5.01 M] agent 0 : aléatoire 78%  glouton 29%
+[MIX 175.1 min |  5.01 M] agent 1 : aléatoire 77%  glouton 36%
+[MIX 175.1 min |  5.01 M] agent 2 : aléatoire 76%  glouton 45%
+[MIX 175.1 min |  5.01 M] agent 3 : aléatoire 84%  glouton 17%
+   it 367 | entropie [0.32, 0.21, 0.31, 0.35] | KL 0.0102 | débit 583 coups/s
+[MIX 209.9 min |  6.01 M] agent 0 : aléatoire 82%  glouton 55%
+[MIX 209.9 min |  6.01 M] agent 1 : aléatoire 77%  glouton 29%
+[MIX 209.9 min |  6.01 M] agent 2 : aléatoire 82%  glouton 49%
+[MIX 209.9 min |  6.01 M] agent 3 : aléatoire 82%  glouton 37%
+[MIX 217.8 min |  6.01 M] agent 0 : aléatoire 77%  glouton 42%
+[MIX 217.8 min |  6.01 M] agent 1 : aléatoire 75%  glouton 32%
+[MIX 217.8 min |  6.01 M] agent 2 : aléatoire 82%  glouton 53%
+[MIX 217.8 min |  6.01 M] agent 3 : aléatoire 80%  glouton 33%
+[MIX] fini en 217.8 min, représentant : agent 2
+[X] parts maximales ['0.500']
+[X] compilation + 1re itération : 51.3 s
+[X] fini en 42.5 min, représentant : agent 0
+exploiteur vs /kaggle/working/MIX_b6M_s0/final.pkl[2] : 100% (V100%/N0%/D0%)
+modèle Pgx chargé
+1 agents
+MIX_b6M_s0 {'aleatoire': '81%', 'glouton': '55%', 'pgx': '25%'}

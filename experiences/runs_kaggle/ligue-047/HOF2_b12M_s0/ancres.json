@@ -1,0 +1,25 @@
+{
+ "ancres": {
+  "HOF2_b12M_s0": {
+   "aleatoire": {
+    "defaites": 0.01171875,
+    "nulles": 0.35546875,
+    "score": 0.810546875,
+    "victoires": 0.6328125
+   },
+   "glouton": {
+    "defaites": 0.06640625,
+    "nulles": 0.265625,
+    "score": 0.80078125,
+    "victoires": 0.66796875
+   },
+   "pgx": {
+    "defaites": 0.57421875,
+    "nulles": 0.3359375,
+    "score": 0.2578125,
+    "victoires": 0.08984375
+   }
+  }
+ },
+ "croise": {}
+}

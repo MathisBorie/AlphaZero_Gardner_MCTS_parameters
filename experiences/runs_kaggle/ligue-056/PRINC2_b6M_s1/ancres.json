@@ -1,0 +1,25 @@
+{
+ "ancres": {
+  "PRINC2_b6M_s1": {
+   "aleatoire": {
+    "defaites": 0.0,
+    "nulles": 0.28515625,
+    "score": 0.857421875,
+    "victoires": 0.71484375
+   },
+   "glouton": {
+    "defaites": 0.0625,
+    "nulles": 0.234375,
+    "score": 0.8203125,
+    "victoires": 0.703125
+   },
+   "pgx": {
+    "defaites": 0.35546875,
+    "nulles": 0.3984375,
+    "score": 0.4453125,
+    "victoires": 0.24609375
+   }
+  }
+ },
+ "croise": {}
+}

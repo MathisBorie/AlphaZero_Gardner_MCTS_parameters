@@ -1,0 +1,9 @@
+[
+ {
+  "id": "SMOKE_MODAL_A",
+  "statut": "entrainee",
+  "minutes": 2.6068509459495544,
+  "gpu": true,
+  "plateforme": "modal-T4"
+ }
+]

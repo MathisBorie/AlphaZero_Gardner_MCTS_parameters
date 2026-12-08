@@ -1,0 +1,25 @@
+{
+ "ancres": {
+  "LIGUE_b12M_s0": {
+   "aleatoire": {
+    "defaites": 0.00390625,
+    "nulles": 0.35546875,
+    "score": 0.818359375,
+    "victoires": 0.640625
+   },
+   "glouton": {
+    "defaites": 0.046875,
+    "nulles": 0.37890625,
+    "score": 0.763671875,
+    "victoires": 0.57421875
+   },
+   "pgx": {
+    "defaites": 0.53515625,
+    "nulles": 0.37109375,
+    "score": 0.279296875,
+    "victoires": 0.09375
+   }
+  }
+ },
+ "croise": {}
+}

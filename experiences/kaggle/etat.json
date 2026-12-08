@@ -1,0 +1,3352 @@
+{
+ "file": [
+  {
+   "id": "sonde_A",
+   "var": "A",
+   "graine": 0,
+   "budget": 330000.0,
+   "budget_x": 160000.0,
+   "prio": 0,
+   "statut": "sonde",
+   "noyau": "ligue-001"
+  },
+  {
+   "id": "sonde_HOF",
+   "var": "HOF",
+   "graine": 0,
+   "budget": 330000.0,
+   "budget_x": 160000.0,
+   "prio": 0,
+   "statut": "sonde",
+   "noyau": "ligue-001"
+  },
+  {
+   "id": "sonde_PRINC",
+   "var": "PRINC",
+   "graine": 0,
+   "budget": 330000.0,
+   "budget_x": 160000.0,
+   "prio": 0,
+   "statut": "sonde",
+   "noyau": "ligue-001"
+  },
+  {
+   "id": "sonde_AZ",
+   "var": "AZ",
+   "graine": 0,
+   "budget": 330000.0,
+   "budget_x": 160000.0,
+   "prio": 0,
+   "statut": "sonde",
+   "noyau": "ligue-001"
+  },
+  {
+   "id": "A_b6M_s0",
+   "var": "A",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "faite",
+   "noyau": "ligue-002"
+  },
+  {
+   "id": "B_b6M_s0",
+   "var": "B",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "faite",
+   "noyau": "ligue-002"
+  },
+  {
+   "id": "HOF_b6M_s0",
+   "var": "HOF",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "faite",
+   "noyau": "ligue-003"
+  },
+  {
+   "id": "PRINC_b6M_s0",
+   "var": "PRINC",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "faite",
+   "noyau": "ligue-004"
+  },
+  {
+   "id": "LIGUE_b6M_s0",
+   "var": "LIGUE",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "faite",
+   "noyau": "ligue-003"
+  },
+  {
+   "id": "MIX_b6M_s0",
+   "var": "MIX",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "faite",
+   "noyau": "ligue-004"
+  },
+  {
+   "id": "PFSP_b6M_s0",
+   "var": "PFSP",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-009"
+  },
+  {
+   "id": "STYLES_b6M_s0",
+   "var": "STYLES",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-012"
+  },
+  {
+   "id": "SCHED_b6M_s0",
+   "var": "SCHED",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-011"
+  },
+  {
+   "id": "BPFSP_b6M_s0",
+   "var": "BPFSP",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-006"
+  },
+  {
+   "id": "B50_b6M_s0",
+   "var": "B50",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-005"
+  },
+  {
+   "id": "AZ_b6M_s0",
+   "var": "AZ",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-005"
+  },
+  {
+   "id": "BAZ_b6M_s0",
+   "var": "BAZ",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-006"
+  },
+  {
+   "id": "PRINCN_b6M_s0",
+   "var": "PRINCN",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-010"
+  },
+  {
+   "id": "HOF2_b6M_s0",
+   "var": "HOF2",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-008"
+  },
+  {
+   "id": "MIX2_b6M_s0",
+   "var": "MIX2",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-008"
+  },
+  {
+   "id": "C_b6M_s0",
+   "var": "C",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-007"
+  },
+  {
+   "id": "CENT_b6M_s0",
+   "var": "CENT",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-007"
+  },
+  {
+   "id": "A_b6M_s1",
+   "var": "A",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "faite",
+   "noyau": "ligue-009"
+  },
+  {
+   "id": "A_b6M_s2",
+   "var": "A",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "faite",
+   "noyau": "ligue-010"
+  },
+  {
+   "id": "B_b6M_s1",
+   "var": "B",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "faite",
+   "noyau": "ligue-017"
+  },
+  {
+   "id": "B_b6M_s2",
+   "var": "B",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "faite",
+   "noyau": "ligue-018"
+  },
+  {
+   "id": "HOF_b6M_s1",
+   "var": "HOF",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 6,
+   "statut": "suspendue"
+  },
+  {
+   "id": "HOF_b6M_s2",
+   "var": "HOF",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 6,
+   "statut": "suspendue"
+  },
+  {
+   "id": "PRINC_b6M_s1",
+   "var": "PRINC",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "faite",
+   "noyau": "ligue-064"
+  },
+  {
+   "id": "PRINC_b6M_s2",
+   "var": "PRINC",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "faite",
+   "noyau": "ligue-068"
+  },
+  {
+   "id": "LIGUE_b6M_s1",
+   "var": "LIGUE",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "faite",
+   "noyau": "ligue-053"
+  },
+  {
+   "id": "LIGUE_b6M_s2",
+   "var": "LIGUE",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "faite",
+   "noyau": "ligue-054"
+  },
+  {
+   "id": "MIX_b6M_s1",
+   "var": "MIX",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 6,
+   "statut": "suspendue"
+  },
+  {
+   "id": "MIX_b6M_s2",
+   "var": "MIX",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 6,
+   "statut": "suspendue"
+  },
+  {
+   "id": "PFSP_b6M_s1",
+   "var": "PFSP",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 6,
+   "statut": "suspendue"
+  },
+  {
+   "id": "PFSP_b6M_s2",
+   "var": "PFSP",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 6,
+   "statut": "suspendue"
+  },
+  {
+   "id": "STYLES_b6M_s1",
+   "var": "STYLES",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 6,
+   "statut": "suspendue"
+  },
+  {
+   "id": "STYLES_b6M_s2",
+   "var": "STYLES",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 6,
+   "statut": "suspendue"
+  },
+  {
+   "id": "SCHED_b6M_s1",
+   "var": "SCHED",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 6,
+   "statut": "suspendue"
+  },
+  {
+   "id": "SCHED_b6M_s2",
+   "var": "SCHED",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 6,
+   "statut": "suspendue"
+  },
+  {
+   "id": "BPFSP_b6M_s1",
+   "var": "BPFSP",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "faite",
+   "noyau": "ligue-014"
+  },
+  {
+   "id": "BPFSP_b6M_s2",
+   "var": "BPFSP",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "faite",
+   "noyau": "ligue-015"
+  },
+  {
+   "id": "B50_b6M_s1",
+   "var": "B50",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "faite",
+   "noyau": "ligue-011"
+  },
+  {
+   "id": "B50_b6M_s2",
+   "var": "B50",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "faite",
+   "noyau": "ligue-012"
+  },
+  {
+   "id": "AZ_b6M_s1",
+   "var": "AZ",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "faite",
+   "noyau": "ligue-013"
+  },
+  {
+   "id": "AZ_b6M_s2",
+   "var": "AZ",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "faite",
+   "noyau": "ligue-013"
+  },
+  {
+   "id": "BAZ_b6M_s1",
+   "var": "BAZ",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 6,
+   "statut": "suspendue"
+  },
+  {
+   "id": "BAZ_b6M_s2",
+   "var": "BAZ",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 6,
+   "statut": "suspendue"
+  },
+  {
+   "id": "PRINCN_b6M_s1",
+   "var": "PRINCN",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-026"
+  },
+  {
+   "id": "PRINCN_b6M_s2",
+   "var": "PRINCN",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-041"
+  },
+  {
+   "id": "HOF2_b6M_s1",
+   "var": "HOF2",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 6,
+   "statut": "suspendue"
+  },
+  {
+   "id": "HOF2_b6M_s2",
+   "var": "HOF2",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 6,
+   "statut": "suspendue"
+  },
+  {
+   "id": "MIX2_b6M_s1",
+   "var": "MIX2",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 6,
+   "statut": "suspendue"
+  },
+  {
+   "id": "MIX2_b6M_s2",
+   "var": "MIX2",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 6,
+   "statut": "suspendue"
+  },
+  {
+   "id": "C_b6M_s1",
+   "var": "C",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-020"
+  },
+  {
+   "id": "C_b6M_s2",
+   "var": "C",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-024"
+  },
+  {
+   "id": "CENT_b6M_s1",
+   "var": "CENT",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 6,
+   "statut": "suspendue"
+  },
+  {
+   "id": "CENT_b6M_s2",
+   "var": "CENT",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 6,
+   "statut": "suspendue"
+  },
+  {
+   "id": "C_STAB_b6M_s0",
+   "var": "C_STAB",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-019"
+  },
+  {
+   "id": "C_MB_b6M_s0",
+   "var": "C_MB",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-016"
+  },
+  {
+   "id": "C_PBT_b6M_s0",
+   "var": "C_PBT",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-018"
+  },
+  {
+   "id": "C_ADAPT_b6M_s0",
+   "var": "C_ADAPT",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-014"
+  },
+  {
+   "id": "C_MOY_b6M_s0",
+   "var": "C_MOY",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-017"
+  },
+  {
+   "id": "C_EMA_b6M_s0",
+   "var": "C_EMA",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-015"
+  },
+  {
+   "id": "HOF_STAB_b6M_s0",
+   "var": "HOF_STAB",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-025"
+  },
+  {
+   "id": "C_MB_b6M_s1",
+   "var": "C_MB",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-021"
+  },
+  {
+   "id": "C_MB_b6M_s2",
+   "var": "C_MB",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "noyau": "ligue-023"
+  },
+  {
+   "id": "C_STAB_b6M_s1",
+   "var": "C_STAB",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "faite",
+   "noyau": "ligue-027"
+  },
+  {
+   "id": "C_STAB_b6M_s2",
+   "var": "C_STAB",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "faite",
+   "noyau": "ligue-028"
+  },
+  {
+   "id": "C_STAB_SM_b6M_s0",
+   "var": "C_STAB_SM",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "faite",
+   "noyau": "ligue-026"
+  },
+  {
+   "id": "A_b12M_s0",
+   "var": "A",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "reprise": {
+    "noyau": "ligue-002",
+    "tache": "A_b6M_s0",
+    "depart": 6000000.0
+   },
+   "noyau": "ligue-029"
+  },
+  {
+   "id": "B_b12M_s0",
+   "var": "B",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "reprise": {
+    "noyau": "ligue-002",
+    "tache": "B_b6M_s0",
+    "depart": 6000000.0
+   },
+   "noyau": "ligue-029"
+  },
+  {
+   "id": "C_STAB_b12M_s0",
+   "var": "C_STAB",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "reprise": {
+    "noyau": "ligue-019",
+    "tache": "C_STAB_b6M_s0",
+    "depart": 6000000.0
+   },
+   "noyau": "ligue-033"
+  },
+  {
+   "id": "C_MB_b12M_s0",
+   "var": "C_MB",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "reprise": {
+    "noyau": "ligue-016",
+    "tache": "C_MB_b6M_s0",
+    "depart": 6000000.0
+   },
+   "noyau": "ligue-032"
+  },
+  {
+   "id": "PRINCN_b12M_s0",
+   "var": "PRINCN",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "reprise": {
+    "noyau": "ligue-010",
+    "tache": "PRINCN_b6M_s0",
+    "depart": 6000000.0
+   },
+   "noyau": "ligue-037"
+  },
+  {
+   "id": "C_ADAPT_b12M_s0",
+   "var": "C_ADAPT",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "reprise": {
+    "noyau": "ligue-014",
+    "tache": "C_ADAPT_b6M_s0",
+    "depart": 6000000.0
+   },
+   "noyau": "ligue-030"
+  },
+  {
+   "id": "C_b12M_s0",
+   "var": "C",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "reprise": {
+    "noyau": "ligue-007",
+    "tache": "C_b6M_s0",
+    "depart": 6000000.0
+   },
+   "noyau": "ligue-034"
+  },
+  {
+   "id": "HOF_b12M_s0",
+   "var": "HOF",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "reprise": {
+    "noyau": "ligue-003",
+    "tache": "HOF_b6M_s0",
+    "depart": 6000000.0
+   },
+   "noyau": "ligue-035"
+  },
+  {
+   "id": "PFSP_b12M_s0",
+   "var": "PFSP",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "reprise": {
+    "noyau": "ligue-009",
+    "tache": "PFSP_b6M_s0",
+    "depart": 6000000.0
+   },
+   "noyau": "ligue-036"
+  },
+  {
+   "id": "PRINC_b12M_s0",
+   "var": "PRINC",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 2,
+   "statut": "faite",
+   "reprise": {
+    "noyau": "ligue-004",
+    "tache": "PRINC_b6M_s0",
+    "depart": 6000000.0
+   },
+   "noyau": "ligue-042"
+  },
+  {
+   "id": "MIX2_b12M_s0",
+   "var": "MIX2",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "suspendue",
+   "reprise": {
+    "noyau": "ligue-008",
+    "tache": "MIX2_b6M_s0",
+    "depart": 6000000.0
+   }
+  },
+  {
+   "id": "HOF2_b12M_s0",
+   "var": "HOF2",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "faite",
+   "reprise": {
+    "noyau": "ligue-008",
+    "tache": "HOF2_b6M_s0",
+    "depart": 6000000.0
+   },
+   "noyau": "ligue-047"
+  },
+  {
+   "id": "C_PBT_b12M_s0",
+   "var": "C_PBT",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "faite",
+   "reprise": {
+    "noyau": "ligue-018",
+    "tache": "C_PBT_b6M_s0",
+    "depart": 6000000.0
+   },
+   "noyau": "ligue-046"
+  },
+  {
+   "id": "C_EMA_b12M_s0",
+   "var": "C_EMA",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "faite",
+   "reprise": {
+    "noyau": "ligue-015",
+    "tache": "C_EMA_b6M_s0",
+    "depart": 6000000.0
+   },
+   "noyau": "ligue-044"
+  },
+  {
+   "id": "C_MOY_b12M_s0",
+   "var": "C_MOY",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "faite",
+   "reprise": {
+    "noyau": "ligue-017",
+    "tache": "C_MOY_b6M_s0",
+    "depart": 6000000.0
+   },
+   "noyau": "ligue-045"
+  },
+  {
+   "id": "CENT_b12M_s0",
+   "var": "CENT",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "faite",
+   "reprise": {
+    "noyau": "ligue-007",
+    "tache": "CENT_b6M_s0",
+    "depart": 6000000.0
+   },
+   "noyau": "ligue-043"
+  },
+  {
+   "id": "MIX_b12M_s0",
+   "var": "MIX",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "suspendue",
+   "reprise": {
+    "noyau": "ligue-004",
+    "tache": "MIX_b6M_s0",
+    "depart": 6000000.0
+   }
+  },
+  {
+   "id": "STYLES_b12M_s0",
+   "var": "STYLES",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "suspendue",
+   "reprise": {
+    "noyau": "ligue-012",
+    "tache": "STYLES_b6M_s0",
+    "depart": 6000000.0
+   }
+  },
+  {
+   "id": "LIGUE_b12M_s0",
+   "var": "LIGUE",
+   "graine": 0,
+   "budget": 12000000.0,
+   "budget_x": 2000000.0,
+   "prio": 3,
+   "statut": "faite",
+   "reprise": {
+    "noyau": "ligue-003",
+    "tache": "LIGUE_b6M_s0",
+    "depart": 6000000.0
+   },
+   "noyau": "ligue-048"
+  },
+  {
+   "id": "A_b6M_s1_gpu",
+   "var": "A",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "faite",
+   "acc": "gpu",
+   "noyau": "ligue-031"
+  },
+  {
+   "id": "DIAG_eval_gpu",
+   "cibles": [
+    {
+     "noyau": "ligue-002",
+     "tache": "A_b6M_s0"
+    },
+    {
+     "noyau": "ligue-009",
+     "tache": "A_b6M_s1"
+    },
+    {
+     "noyau": "ligue-031",
+     "tache": "A_b6M_s1_gpu"
+    }
+   ],
+   "prio": 0,
+   "statut": "faite",
+   "acc": "gpu",
+   "budget": 0,
+   "budget_x": 0,
+   "var": "DIAG",
+   "graine": 0,
+   "noyau": "ligue-038"
+  },
+  {
+   "id": "A_b6M_s0_gpu",
+   "var": "A",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "faite",
+   "acc": "gpu",
+   "noyau": "ligue-038"
+  },
+  {
+   "id": "A_b6M_s2_gpu",
+   "var": "A",
+   "graine": 2,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "faite",
+   "acc": "gpu",
+   "noyau": "ligue-038"
+  },
+  {
+   "id": "A_b1.5M_s0",
+   "var": "A",
+   "graine": 0,
+   "budget": 1500000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "faite",
+   "noyau": "ligue-039"
+  },
+  {
+   "id": "A_b1.5M_s1",
+   "var": "A",
+   "graine": 1,
+   "budget": 1500000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "faite",
+   "noyau": "ligue-039"
+  },
+  {
+   "id": "A_b1.5M_s2",
+   "var": "A",
+   "graine": 2,
+   "budget": 1500000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "faite",
+   "noyau": "ligue-040"
+  },
+  {
+   "id": "A_b3M_s0",
+   "var": "A",
+   "graine": 0,
+   "budget": 3000000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "faite",
+   "noyau": "ligue-040"
+  },
+  {
+   "id": "A_b3M_s1",
+   "var": "A",
+   "graine": 1,
+   "budget": 3000000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "faite",
+   "noyau": "ligue-040"
+  },
+  {
+   "id": "A_b3M_s2",
+   "var": "A",
+   "graine": 2,
+   "budget": 3000000.0,
+   "budget_x": 2000000.0,
+   "prio": 1,
+   "statut": "faite",
+   "noyau": "ligue-040"
+  },
+  {
+   "id": "TOURNOI_6_12",
+   "var": "TOURNOI",
+   "graine": 0,
+   "budget": 0,
+   "budget_x": 0,
+   "prio": 0,
+   "statut": "faite",
+   "cibles": [
+    {
+     "noyau": "ligue-002",
+     "tache": "A_b6M_s0"
+    },
+    {
+     "noyau": "ligue-029",
+     "tache": "A_b12M_s0"
+    },
+    {
+     "noyau": "ligue-002",
+     "tache": "B_b6M_s0"
+    },
+    {
+     "noyau": "ligue-029",
+     "tache": "B_b12M_s0"
+    },
+    {
+     "noyau": "ligue-016",
+     "tache": "C_MB_b6M_s0"
+    },
+    {
+     "noyau": "ligue-032",
+     "tache": "C_MB_b12M_s0"
+    },
+    {
+     "noyau": "ligue-014",
+     "tache": "C_ADAPT_b6M_s0"
+    },
+    {
+     "noyau": "ligue-030",
+     "tache": "C_ADAPT_b12M_s0"
+    }
+   ],
+   "args_eval": [
+    "--croise",
+    "--parties",
+    "64",
+    "--parties_croise",
+    "256"
+   ],
+   "noyau": "ligue-039"
+  },
+  {
+   "graine": 0,
+   "budget": 0,
+   "budget_x": 0,
+   "prio": 0,
+   "statut": "faite",
+   "args_eval": [
+    "--croise",
+    "--parties",
+    "64",
+    "--parties_croise",
+    "256"
+   ],
+   "id": "TOURNOI2_C_STAB",
+   "var": "TOURNOI2_C_STAB",
+   "cibles": [
+    {
+     "noyau": "ligue-002",
+     "tache": "A_b6M_s0"
+    },
+    {
+     "noyau": "ligue-029",
+     "tache": "A_b12M_s0"
+    },
+    {
+     "noyau": "ligue-002",
+     "tache": "B_b6M_s0"
+    },
+    {
+     "noyau": "ligue-029",
+     "tache": "B_b12M_s0"
+    },
+    {
+     "noyau": "ligue-016",
+     "tache": "C_MB_b6M_s0"
+    },
+    {
+     "noyau": "ligue-032",
+     "tache": "C_MB_b12M_s0"
+    },
+    {
+     "noyau": "ligue-014",
+     "tache": "C_ADAPT_b6M_s0"
+    },
+    {
+     "noyau": "ligue-030",
+     "tache": "C_ADAPT_b12M_s0"
+    },
+    {
+     "noyau": "ligue-019",
+     "tache": "C_STAB_b6M_s0"
+    },
+    {
+     "noyau": "ligue-033",
+     "tache": "C_STAB_b12M_s0"
+    }
+   ],
+   "suite_de": {
+    "noyau": "ligue-039",
+    "tache": "TOURNOI_6_12"
+   },
+   "noyau": "ligue-049"
+  },
+  {
+   "graine": 0,
+   "budget": 0,
+   "budget_x": 0,
+   "prio": 0,
+   "statut": "faite",
+   "args_eval": [
+    "--croise",
+    "--parties",
+    "64",
+    "--parties_croise",
+    "256"
+   ],
+   "id": "TOURNOI2_PRINC",
+   "var": "TOURNOI2_PRINC",
+   "cibles": [
+    {
+     "noyau": "ligue-002",
+     "tache": "A_b6M_s0"
+    },
+    {
+     "noyau": "ligue-029",
+     "tache": "A_b12M_s0"
+    },
+    {
+     "noyau": "ligue-002",
+     "tache": "B_b6M_s0"
+    },
+    {
+     "noyau": "ligue-029",
+     "tache": "B_b12M_s0"
+    },
+    {
+     "noyau": "ligue-016",
+     "tache": "C_MB_b6M_s0"
+    },
+    {
+     "noyau": "ligue-032",
+     "tache": "C_MB_b12M_s0"
+    },
+    {
+     "noyau": "ligue-014",
+     "tache": "C_ADAPT_b6M_s0"
+    },
+    {
+     "noyau": "ligue-030",
+     "tache": "C_ADAPT_b12M_s0"
+    },
+    {
+     "noyau": "ligue-004",
+     "tache": "PRINC_b6M_s0"
+    },
+    {
+     "noyau": "ligue-042",
+     "tache": "PRINC_b12M_s0"
+    }
+   ],
+   "suite_de": {
+    "noyau": "ligue-039",
+    "tache": "TOURNOI_6_12"
+   },
+   "noyau": "ligue-051"
+  },
+  {
+   "graine": 0,
+   "budget": 0,
+   "budget_x": 0,
+   "prio": 0,
+   "statut": "faite",
+   "args_eval": [
+    "--croise",
+    "--parties",
+    "64",
+    "--parties_croise",
+    "256"
+   ],
+   "id": "TOURNOI2_PRINCN",
+   "var": "TOURNOI2_PRINCN",
+   "cibles": [
+    {
+     "noyau": "ligue-002",
+     "tache": "A_b6M_s0"
+    },
+    {
+     "noyau": "ligue-029",
+     "tache": "A_b12M_s0"
+    },
+    {
+     "noyau": "ligue-002",
+     "tache": "B_b6M_s0"
+    },
+    {
+     "noyau": "ligue-029",
+     "tache": "B_b12M_s0"
+    },
+    {
+     "noyau": "ligue-016",
+     "tache": "C_MB_b6M_s0"
+    },
+    {
+     "noyau": "ligue-032",
+     "tache": "C_MB_b12M_s0"
+    },
+    {
+     "noyau": "ligue-014",
+     "tache": "C_ADAPT_b6M_s0"
+    },
+    {
+     "noyau": "ligue-030",
+     "tache": "C_ADAPT_b12M_s0"
+    },
+    {
+     "noyau": "ligue-010",
+     "tache": "PRINCN_b6M_s0"
+    },
+    {
+     "noyau": "ligue-037",
+     "tache": "PRINCN_b12M_s0"
+    }
+   ],
+   "suite_de": {
+    "noyau": "ligue-039",
+    "tache": "TOURNOI_6_12"
+   },
+   "noyau": "ligue-052"
+  },
+  {
+   "graine": 0,
+   "budget": 0,
+   "budget_x": 0,
+   "prio": 0,
+   "statut": "faite",
+   "args_eval": [
+    "--croise",
+    "--parties",
+    "64",
+    "--parties_croise",
+    "256"
+   ],
+   "id": "TOURNOI2_NOUVEAUX",
+   "var": "TOURNOI2_NOUVEAUX",
+   "cibles": [
+    {
+     "noyau": "ligue-019",
+     "tache": "C_STAB_b6M_s0"
+    },
+    {
+     "noyau": "ligue-033",
+     "tache": "C_STAB_b12M_s0"
+    },
+    {
+     "noyau": "ligue-004",
+     "tache": "PRINC_b6M_s0"
+    },
+    {
+     "noyau": "ligue-042",
+     "tache": "PRINC_b12M_s0"
+    },
+    {
+     "noyau": "ligue-010",
+     "tache": "PRINCN_b6M_s0"
+    },
+    {
+     "noyau": "ligue-037",
+     "tache": "PRINCN_b12M_s0"
+    }
+   ],
+   "noyau": "ligue-050"
+  },
+  {
+   "id": "PRINC2_b6M_s0",
+   "var": "PRINC2",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "faite",
+   "noyau": "ligue-055"
+  },
+  {
+   "id": "PRINC2_b6M_s1",
+   "var": "PRINC2",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "faite",
+   "noyau": "ligue-056"
+  },
+  {
+   "id": "PRINCMIX_b6M_s0",
+   "var": "PRINCMIX",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "faite",
+   "noyau": "ligue-057"
+  },
+  {
+   "id": "PRINCMIX_b6M_s1",
+   "var": "PRINCMIX",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "faite",
+   "noyau": "ligue-061"
+  },
+  {
+   "id": "PRINC_SP_b6M_s0",
+   "var": "PRINC_SP",
+   "graine": 0,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "faite",
+   "noyau": "ligue-062"
+  },
+  {
+   "id": "PRINC_SP_b6M_s1",
+   "var": "PRINC_SP",
+   "graine": 1,
+   "budget": 6000000.0,
+   "budget_x": 2000000.0,
+   "prio": 0,
+   "statut": "faite",
+   "noyau": "ligue-063"
+  },
+  {
+   "graine": 0,
+   "budget_x": 0,
+   "prio": -1,
+   "statut": "faite",
+   "acc": "gpu",
+   "id": "SMOKE_PRINC",
+   "var": "PRINC",
+   "budget": 200000.0,
+   "points": [
+    100000.0
+   ],
+   "noyau": "ligue-058"
+  },
+  {
+   "graine": 0,
+   "budget_x": 0,
+   "prio": -1,
+   "statut": "faite",
+   "acc": "gpu",
+   "id": "SMOKE_PRINC_rep",
+   "var": "PRINC",
+   "budget": 300000.0,
+   "etat_reprise": {
+    "tache": "SMOKE_PRINC",
+    "point": 100000.0
+   },
+   "noyau": "ligue-058"
+  },
+  {
+   "graine": 0,
+   "budget_x": 0,
+   "prio": -1,
+   "statut": "faite",
+   "acc": "gpu",
+   "id": "SMOKE_CSTAB",
+   "var": "C_STAB",
+   "budget": 200000.0,
+   "points": [
+    100000.0
+   ],
+   "noyau": "ligue-058"
+  },
+  {
+   "graine": 0,
+   "budget_x": 0,
+   "prio": -1,
+   "statut": "faite",
+   "acc": "gpu",
+   "id": "SMOKE_CSTAB_rep",
+   "var": "C_STAB",
+   "budget": 300000.0,
+   "etat_reprise": {
+    "tache": "SMOKE_CSTAB",
+    "point": 100000.0
+   },
+   "noyau": "ligue-058"
+  },
+  {
+   "id": "A_b8M_s0_gpu",
+   "var": "A",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "gpu",
+   "noyau": "ligue-059"
+  },
+  {
+   "id": "B_b8M_s0_gpu",
+   "var": "B",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "gpu",
+   "noyau": "ligue-059"
+  },
+  {
+   "id": "C_b8M_s0_gpu",
+   "var": "C",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "gpu",
+   "noyau": "ligue-059"
+  },
+  {
+   "id": "C_STAB_b8M_s0_gpu",
+   "var": "C_STAB",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "gpu",
+   "noyau": "ligue-059"
+  },
+  {
+   "id": "PRINC_b8M_s0_gpu",
+   "var": "PRINC",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "gpu",
+   "noyau": "ligue-060"
+  },
+  {
+   "id": "PRINCN_b8M_s0_gpu",
+   "var": "PRINCN",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "gpu",
+   "noyau": "ligue-060"
+  },
+  {
+   "id": "A_b8M_s1_gpu",
+   "var": "A",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 11,
+   "statut": "faite",
+   "acc": "gpu",
+   "noyau": "ligue-060"
+  },
+  {
+   "id": "B_b8M_s1_gpu",
+   "var": "B",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 11,
+   "statut": "faite",
+   "acc": "gpu",
+   "noyau": "ligue-060"
+  },
+  {
+   "id": "C_b8M_s1_gpu",
+   "var": "C",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 11,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "C_STAB_b8M_s1_gpu",
+   "var": "C_STAB",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 11,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_b8M_s1_gpu",
+   "var": "PRINC",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 11,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINCN_b8M_s1_gpu",
+   "var": "PRINCN",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 11,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_b8M_s2_gpu",
+   "var": "A",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 12,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_b8M_s2_gpu",
+   "var": "B",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 12,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "C_b8M_s2_gpu",
+   "var": "C",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 12,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "C_STAB_b8M_s2_gpu",
+   "var": "C_STAB",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 12,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_b8M_s2_gpu",
+   "var": "PRINC",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 12,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINCN_b8M_s2_gpu",
+   "var": "PRINCN",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 12,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_b8M_s3_gpu",
+   "var": "A",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 13,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_b8M_s3_gpu",
+   "var": "B",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 13,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "C_b8M_s3_gpu",
+   "var": "C",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 13,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "C_STAB_b8M_s3_gpu",
+   "var": "C_STAB",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 13,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_b8M_s3_gpu",
+   "var": "PRINC",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 13,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINCN_b8M_s3_gpu",
+   "var": "PRINCN",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 13,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_b8M_s4_gpu",
+   "var": "A",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_b8M_s4_gpu",
+   "var": "B",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "C_b8M_s4_gpu",
+   "var": "C",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "C_STAB_b8M_s4_gpu",
+   "var": "C_STAB",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_b8M_s4_gpu",
+   "var": "PRINC",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINCN_b8M_s4_gpu",
+   "var": "PRINCN",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC2_b8M_s0_gpu",
+   "var": "PRINC2",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC2_b8M_s1_gpu",
+   "var": "PRINC2",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 11,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC2_b8M_s2_gpu",
+   "var": "PRINC2",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 12,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC2_b8M_s3_gpu",
+   "var": "PRINC2",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 13,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC2_b8M_s4_gpu",
+   "var": "PRINC2",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "SMOKE_TPU_PRINC",
+   "var": "PRINC",
+   "graine": 0,
+   "budget": 1000000.0,
+   "budget_x": 0,
+   "points": [
+    500000.0
+   ],
+   "prio": -1,
+   "statut": "faite",
+   "acc": "tpu",
+   "noyau": "ligue-065"
+  },
+  {
+   "id": "SMOKE_TPU_CSTAB",
+   "var": "C_STAB",
+   "graine": 0,
+   "budget": 1000000.0,
+   "budget_x": 0,
+   "points": [
+    500000.0
+   ],
+   "prio": -1,
+   "statut": "faite",
+   "acc": "tpu",
+   "noyau": "ligue-065"
+  },
+  {
+   "id": "PRINC_SP_b8M_s0_gpu",
+   "var": "PRINC_SP",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_SP_b8M_s1_gpu",
+   "var": "PRINC_SP",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 11,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_SP_b8M_s2_gpu",
+   "var": "PRINC_SP",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 12,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_SP_b8M_s3_gpu",
+   "var": "PRINC_SP",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 13,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_SP_b8M_s4_gpu",
+   "var": "PRINC_SP",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_AIDES_b8M_s0_gpu",
+   "var": "PRINC_AIDES",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_AIDES_b8M_s1_gpu",
+   "var": "PRINC_AIDES",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_AIDES_b8M_s2_gpu",
+   "var": "PRINC_AIDES",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_AIDES_b8M_s3_gpu",
+   "var": "PRINC_AIDES",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_AIDES_b8M_s4_gpu",
+   "var": "PRINC_AIDES",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_AZ_b8M_s0_gpu",
+   "var": "A_AZ",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_AZ_b8M_s1_gpu",
+   "var": "A_AZ",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_AZ_b8M_s2_gpu",
+   "var": "A_AZ",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_AZ_b8M_s3_gpu",
+   "var": "A_AZ",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_AZ_b8M_s4_gpu",
+   "var": "A_AZ",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_AZ_b8M_s0_gpu",
+   "var": "B_AZ",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_AZ_b8M_s1_gpu",
+   "var": "B_AZ",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_AZ_b8M_s2_gpu",
+   "var": "B_AZ",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_AZ_b8M_s3_gpu",
+   "var": "B_AZ",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_AZ_b8M_s4_gpu",
+   "var": "B_AZ",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "C_STAB_AZ_b8M_s0_gpu",
+   "var": "C_STAB_AZ",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "C_STAB_AZ_b8M_s1_gpu",
+   "var": "C_STAB_AZ",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "C_STAB_AZ_b8M_s2_gpu",
+   "var": "C_STAB_AZ",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "C_STAB_AZ_b8M_s3_gpu",
+   "var": "C_STAB_AZ",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "C_STAB_AZ_b8M_s4_gpu",
+   "var": "C_STAB_AZ",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_SP_AZ_b8M_s0_gpu",
+   "var": "PRINC_SP_AZ",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_SP_AZ_b8M_s1_gpu",
+   "var": "PRINC_SP_AZ",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_SP_AZ_b8M_s2_gpu",
+   "var": "PRINC_SP_AZ",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_SP_AZ_b8M_s3_gpu",
+   "var": "PRINC_SP_AZ",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_SP_AZ_b8M_s4_gpu",
+   "var": "PRINC_SP_AZ",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  }
+ ],
+ "noyaux": {
+  "ligue-001": {
+   "taches": [
+    "sonde_A",
+    "sonde_HOF",
+    "sonde_PRINC",
+    "sonde_AZ"
+   ],
+   "statut": "fini",
+   "pousse": 1796358004.824967,
+   "fin": 1796367120.3850317
+  },
+  "ligue-002": {
+   "taches": [
+    "A_b6M_s0",
+    "B_b6M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796367122.9072788,
+   "dernier": "running",
+   "fin": 1796381546.1636097
+  },
+  "ligue-003": {
+   "taches": [
+    "HOF_b6M_s0",
+    "LIGUE_b6M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796367125.4342306,
+   "dernier": "running",
+   "fin": 1796388147.2429478
+  },
+  "ligue-004": {
+   "taches": [
+    "MIX_b6M_s0",
+    "PRINC_b6M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796367127.9790657,
+   "dernier": "running",
+   "fin": 1796400259.8240862
+  },
+  "ligue-005": {
+   "taches": [
+    "AZ_b6M_s0",
+    "B50_b6M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796367130.31206,
+   "dernier": "running",
+   "fin": 1796383697.6837513
+  },
+  "ligue-006": {
+   "taches": [
+    "BAZ_b6M_s0",
+    "BPFSP_b6M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796367132.7950554,
+   "dernier": "running",
+   "fin": 1796393971.3338223
+  },
+  "ligue-007": {
+   "taches": [
+    "CENT_b6M_s0",
+    "C_b6M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796381553.384764,
+   "dernier": "running",
+   "fin": 1796411627.62099
+  },
+  "ligue-008": {
+   "taches": [
+    "HOF2_b6M_s0",
+    "MIX2_b6M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796383702.2968771,
+   "dernier": "running",
+   "fin": 1796410705.2677662
+  },
+  "ligue-009": {
+   "taches": [
+    "PFSP_b6M_s0",
+    "A_b6M_s1"
+   ],
+   "statut": "fini",
+   "pousse": 1796388154.9864004,
+   "dernier": "running",
+   "fin": 1796416079.8050945
+  },
+  "ligue-010": {
+   "taches": [
+    "PRINCN_b6M_s0",
+    "A_b6M_s2"
+   ],
+   "statut": "fini",
+   "pousse": 1796393977.5026152,
+   "dernier": "running",
+   "fin": 1796419754.8868854
+  },
+  "ligue-011": {
+   "taches": [
+    "SCHED_b6M_s0",
+    "B50_b6M_s1"
+   ],
+   "statut": "fini",
+   "pousse": 1796400266.8282952,
+   "dernier": "running",
+   "fin": 1796429101.0466435
+  },
+  "ligue-012": {
+   "taches": [
+    "STYLES_b6M_s0",
+    "B50_b6M_s2"
+   ],
+   "statut": "fini",
+   "pousse": 1796410711.2008443,
+   "dernier": "running",
+   "fin": 1796441043.0161488
+  },
+  "ligue-013": {
+   "taches": [
+    "AZ_b6M_s1",
+    "AZ_b6M_s2"
+   ],
+   "statut": "fini",
+   "pousse": 1796411634.854887,
+   "dernier": "running",
+   "fin": 1796437370.5167127
+  },
+  "ligue-014": {
+   "taches": [
+    "C_ADAPT_b6M_s0",
+    "BPFSP_b6M_s1"
+   ],
+   "statut": "fini",
+   "pousse": 1796416087.1122158,
+   "dernier": "running",
+   "fin": 1796445196.9053602
+  },
+  "ligue-015": {
+   "taches": [
+    "C_EMA_b6M_s0",
+    "BPFSP_b6M_s2"
+   ],
+   "statut": "fini",
+   "pousse": 1796419762.0281703,
+   "dernier": "running",
+   "fin": 1796449652.6751094
+  },
+  "ligue-016": {
+   "taches": [
+    "C_MB_b6M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796429108.3438478,
+   "dernier": "running",
+   "fin": 1796446427.1937666
+  },
+  "ligue-017": {
+   "taches": [
+    "C_MOY_b6M_s0",
+    "B_b6M_s1"
+   ],
+   "statut": "fini",
+   "pousse": 1796437376.4975934,
+   "dernier": "inconnu:om/v1/kernels.kernelsapiservice/getkernelsessionstatus\n\nyou have been rate limited. wait a little while before retrying.",
+   "fin": 1796467867.0038018
+  },
+  "ligue-018": {
+   "taches": [
+    "C_PBT_b6M_s0",
+    "B_b6M_s2"
+   ],
+   "statut": "fini",
+   "pousse": 1796441050.2734492,
+   "dernier": "running",
+   "fin": 1796472127.4360778
+  },
+  "ligue-019": {
+   "taches": [
+    "C_STAB_b6M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796445204.4882174,
+   "dernier": "inconnu:om/v1/kernels.kernelsapiservice/getkernelsessionstatus\n\nyou have been rate limited. wait a little while before retrying.",
+   "fin": 1796467874.308529
+  },
+  "ligue-020": {
+   "taches": [
+    "C_b6M_s1"
+   ],
+   "statut": "fini",
+   "pousse": 1796446433.1159754,
+   "dernier": "running",
+   "fin": 1796463106.84789
+  },
+  "ligue-021": {
+   "taches": [
+    "C_MB_b6M_s1"
+   ],
+   "statut": "fini",
+   "pousse": 1796449660.0625982,
+   "dernier": "inconnu:om/v1/kernels.kernelsapiservice/getkernelsessionstatus\n\nyou have been rate limited. wait a little while before retrying.",
+   "fin": 1796467879.4395466
+  },
+  "ligue-022": {
+   "taches": [
+    "C_MB_b6M_s1"
+   ],
+   "statut": "fini",
+   "pousse": 1796463112.7183855,
+   "fin": 1796481158.942292,
+   "dernier": "running"
+  },
+  "ligue-023": {
+   "taches": [
+    "C_MB_b6M_s2"
+   ],
+   "statut": "fini",
+   "pousse": 1796467884.0119433,
+   "dernier": "running",
+   "fin": 1796483219.289674
+  },
+  "ligue-024": {
+   "taches": [
+    "C_b6M_s2"
+   ],
+   "statut": "fini",
+   "pousse": 1796467886.2850869,
+   "dernier": "running",
+   "fin": 1796484436.394709
+  },
+  "ligue-025": {
+   "taches": [
+    "HOF_STAB_b6M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796467888.8046823,
+   "dernier": "running",
+   "fin": 1796482984.774143
+  },
+  "ligue-026": {
+   "taches": [
+    "C_STAB_SM_b6M_s0",
+    "PRINCN_b6M_s1"
+   ],
+   "statut": "fini",
+   "pousse": 1796472134.0898802,
+   "dernier": "running",
+   "fin": 1796512576.658455
+  },
+  "ligue-027": {
+   "taches": [
+    "C_STAB_b6M_s1"
+   ],
+   "statut": "fini",
+   "pousse": 1796481166.0023532,
+   "dernier": "running",
+   "fin": 1796500802.7870045
+  },
+  "ligue-028": {
+   "taches": [
+    "C_STAB_b6M_s2"
+   ],
+   "statut": "fini",
+   "pousse": 1796482989.5833137,
+   "dernier": "inconnu:om/v1/kernels.kernelsapiservice/getkernelsessionstatus\n\nyou have been rate limited. wait a little while before retrying.",
+   "fin": 1796495120.8337858
+  },
+  "ligue-029": {
+   "taches": [
+    "A_b12M_s0",
+    "B_b12M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796483226.1984553,
+   "dernier": "running",
+   "fin": 1796507711.0564568
+  },
+  "ligue-030": {
+   "taches": [
+    "C_ADAPT_b12M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796484443.5426805,
+   "dernier": "running",
+   "fin": 1796505059.9109008
+  },
+  "ligue-031": {
+   "taches": [
+    "A_b6M_s1_gpu"
+   ],
+   "statut": "fini",
+   "pousse": 1796492684.5887506,
+   "acc": "gpu",
+   "dernier": "running",
+   "fin": 1796514009.9303195
+  },
+  "ligue-032": {
+   "taches": [
+    "C_MB_b12M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796495130.186047,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796511359.8681433
+  },
+  "ligue-033": {
+   "taches": [
+    "C_STAB_b12M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796500809.4398646,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796522170.5872276
+  },
+  "ligue-034": {
+   "taches": [
+    "C_b12M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796505066.132063,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796520349.212633
+  },
+  "ligue-035": {
+   "taches": [
+    "HOF_b12M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796507717.8923945,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796524216.2542884
+  },
+  "ligue-036": {
+   "taches": [
+    "PFSP_b12M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796511365.5879698,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796526037.610951
+  },
+  "ligue-037": {
+   "taches": [
+    "PRINCN_b12M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796512585.0002153,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796527253.8057342
+  },
+  "ligue-038": {
+   "taches": [
+    "A_b6M_s0_gpu",
+    "A_b6M_s2_gpu",
+    "DIAG_eval_gpu"
+   ],
+   "statut": "fini",
+   "pousse": 1796514419.9199607,
+   "acc": "gpu",
+   "dernier": "running",
+   "fin": 1796516110.1234381
+  },
+  "ligue-039": {
+   "taches": [
+    "TOURNOI_6_12",
+    "A_b1.5M_s0",
+    "A_b1.5M_s1"
+   ],
+   "statut": "fini",
+   "pousse": 1796520354.9326267,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796530260.20448
+  },
+  "ligue-040": {
+   "taches": [
+    "A_b1.5M_s2",
+    "A_b3M_s0",
+    "A_b3M_s1",
+    "A_b3M_s2"
+   ],
+   "statut": "fini",
+   "pousse": 1796522176.993979,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796548790.4963734
+  },
+  "ligue-041": {
+   "taches": [
+    "PRINCN_b6M_s2"
+   ],
+   "statut": "fini",
+   "pousse": 1796524223.0569544,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796540804.3931568
+  },
+  "ligue-042": {
+   "taches": [
+    "PRINC_b12M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796526044.316969,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796535718.216056
+  },
+  "ligue-043": {
+   "taches": [
+    "CENT_b12M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796527260.5339198,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796542020.1608796
+  },
+  "ligue-044": {
+   "taches": [
+    "C_EMA_b12M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796530267.2681704,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796547116.959899
+  },
+  "ligue-045": {
+   "taches": [
+    "C_MOY_b12M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796535722.725583,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796553632.074844
+  },
+  "ligue-046": {
+   "taches": [
+    "C_PBT_b12M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796540810.0015473,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796556677.2440753
+  },
+  "ligue-047": {
+   "taches": [
+    "HOF2_b12M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796542025.9748948,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796556072.4716506
+  },
+  "ligue-048": {
+   "taches": [
+    "LIGUE_b12M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796547122.9486365,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796562973.071202
+  },
+  "ligue-049": {
+   "taches": [
+    "TOURNOI2_C_STAB"
+   ],
+   "statut": "fini",
+   "pousse": 1796573539.1231015,
+   "acc": "cpu",
+   "fin": 1796573850.0498066
+  },
+  "ligue-050": {
+   "taches": [
+    "TOURNOI2_NOUVEAUX"
+   ],
+   "statut": "fini",
+   "pousse": 1796573541.5095017,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796574161.6848342
+  },
+  "ligue-051": {
+   "taches": [
+    "TOURNOI2_PRINC"
+   ],
+   "statut": "fini",
+   "pousse": 1796573543.916841,
+   "acc": "cpu",
+   "fin": 1796573854.6023664
+  },
+  "ligue-052": {
+   "taches": [
+    "TOURNOI2_PRINCN"
+   ],
+   "statut": "fini",
+   "pousse": 1796573546.4318297,
+   "acc": "cpu",
+   "fin": 1796573857.9812238
+  },
+  "ligue-053": {
+   "taches": [
+    "LIGUE_b6M_s1"
+   ],
+   "statut": "fini",
+   "pousse": 1796592979.7501082,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796609763.0774634
+  },
+  "ligue-054": {
+   "taches": [
+    "LIGUE_b6M_s2"
+   ],
+   "statut": "fini",
+   "pousse": 1796592982.190516,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796608488.9129763
+  },
+  "ligue-055": {
+   "taches": [
+    "PRINC2_b6M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796592984.7738385,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796608093.6191304
+  },
+  "ligue-056": {
+   "taches": [
+    "PRINC2_b6M_s1"
+   ],
+   "statut": "fini",
+   "pousse": 1796592987.2647738,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796606864.0432837
+  },
+  "ligue-057": {
+   "taches": [
+    "PRINCMIX_b6M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796592989.8016412,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796602708.456686
+  },
+  "ligue-058": {
+   "taches": [
+    "SMOKE_CSTAB",
+    "SMOKE_CSTAB_rep",
+    "SMOKE_PRINC",
+    "SMOKE_PRINC_rep"
+   ],
+   "statut": "fini",
+   "pousse": 1796593499.4804232,
+   "acc": "gpu",
+   "dernier": "running",
+   "fin": 1796595039.230163
+  },
+  "ligue-059": {
+   "taches": [
+    "A_b8M_s0_gpu",
+    "B_b8M_s0_gpu",
+    "C_STAB_b8M_s0_gpu",
+    "C_b8M_s0_gpu"
+   ],
+   "statut": "fini",
+   "pousse": 1796597151.3045475,
+   "acc": "gpu",
+   "dernier": "running",
+   "fin": 1796613937.4747581
+  },
+  "ligue-060": {
+   "taches": [
+    "PRINCN_b8M_s0_gpu",
+    "PRINC_b8M_s0_gpu",
+    "A_b8M_s1_gpu",
+    "B_b8M_s1_gpu"
+   ],
+   "statut": "fini",
+   "pousse": 1796597153.862555,
+   "acc": "gpu",
+   "dernier": "running",
+   "fin": 1796613625.2396977
+  },
+  "ligue-061": {
+   "taches": [
+    "PRINCMIX_b6M_s1"
+   ],
+   "statut": "fini",
+   "pousse": 1796602713.2517564,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796616860.4686108
+  },
+  "ligue-062": {
+   "taches": [
+    "PRINC_SP_b6M_s0"
+   ],
+   "statut": "fini",
+   "pousse": 1796608181.631385,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796623814.264131
+  },
+  "ligue-063": {
+   "taches": [
+    "PRINC_SP_b6M_s1"
+   ],
+   "statut": "fini",
+   "pousse": 1796608184.1380515,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796618883.90533
+  },
+  "ligue-064": {
+   "taches": [
+    "PRINC_b6M_s1"
+   ],
+   "statut": "fini",
+   "pousse": 1796608496.8542745,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796622889.865951
+  },
+  "ligue-065": {
+   "taches": [
+    "SMOKE_TPU_CSTAB",
+    "SMOKE_TPU_PRINC"
+   ],
+   "statut": "fini",
+   "pousse": 1796609772.5886867,
+   "acc": "tpu",
+   "dernier": "running",
+   "fin": 1796615488.6900847
+  },
+  "ligue-066": {
+   "taches": [
+    "PRINC2_b8M_s0_gpu",
+    "C_STAB_b8M_s1_gpu",
+    "C_b8M_s1_gpu"
+   ],
+   "statut": "supprime",
+   "pousse": 1796613633.7188091,
+   "acc": "gpu",
+   "dernier": "inconnu:otebook url (kaggle.com/code/owner/kernel-slug), not from the leaderboard. it can also occur if the notebook is private."
+  },
+  "ligue-067": {
+   "taches": [
+    "PRINC2_b8M_s1_gpu",
+    "PRINCN_b8M_s1_gpu",
+    "PRINC_b8M_s1_gpu"
+   ],
+   "statut": "supprime",
+   "pousse": 1796613946.6643987,
+   "acc": "gpu",
+   "dernier": "inconnu:otebook url (kaggle.com/code/owner/kernel-slug), not from the leaderboard. it can also occur if the notebook is private."
+  },
+  "ligue-068": {
+   "taches": [
+    "PRINC_b6M_s2"
+   ],
+   "statut": "fini",
+   "pousse": 1796615549.425248,
+   "acc": "cpu",
+   "dernier": "running",
+   "fin": 1796630806.9680498
+  },
+  "ligue-069": {
+   "taches": [
+    "PRINC2_b8M_s0_gpu",
+    "C_b8M_s1_gpu",
+    "PRINCN_b8M_s1_gpu",
+    "A_b8M_s2_gpu",
+    "B_b8M_s2_gpu",
+    "C_b8M_s2_gpu",
+    "PRINC2_b8M_s2_gpu",
+    "PRINC_b8M_s2_gpu",
+    "C_STAB_b8M_s3_gpu",
+    "PRINCN_b8M_s3_gpu",
+    "A_b8M_s4_gpu",
+    "B_b8M_s4_gpu",
+    "C_b8M_s4_gpu",
+    "PRINC2_b8M_s4_gpu",
+    "PRINC_b8M_s4_gpu"
+   ],
+   "statut": "supprime",
+   "pousse": 1796617319.527471,
+   "acc": "gpu",
+   "dernier": "queued"
+  },
+  "ligue-070": {
+   "taches": [
+    "C_STAB_b8M_s1_gpu",
+    "PRINC2_b8M_s1_gpu",
+    "PRINC_b8M_s1_gpu",
+    "C_STAB_b8M_s2_gpu",
+    "PRINCN_b8M_s2_gpu",
+    "A_b8M_s3_gpu",
+    "B_b8M_s3_gpu",
+    "C_b8M_s3_gpu",
+    "PRINC2_b8M_s3_gpu",
+    "PRINC_b8M_s3_gpu",
+    "C_STAB_b8M_s4_gpu",
+    "PRINCN_b8M_s4_gpu"
+   ],
+   "statut": "supprime",
+   "pousse": 1796617322.1437714,
+   "acc": "gpu",
+   "dernier": "queued"
+  }
+ },
+ "compteur": 70
+}

@@ -1,0 +1,52 @@
+{
+ "variante": "HOF_STAB",
+ "graine": 0,
+ "budget": 6000000.0,
+ "minutes": 194.23150410325,
+ "roles": [
+  "membre",
+  "membre",
+  "membre",
+  "membre"
+ ],
+ "representant": 1,
+ "round_robin": {
+  "0|1": {
+   "defaites": 0.265625,
+   "nulles": 0.4140625,
+   "score": 0.52734375,
+   "victoires": 0.3203125
+  },
+  "0|2": {
+   "defaites": 0.2578125,
+   "nulles": 0.3828125,
+   "score": 0.55078125,
+   "victoires": 0.359375
+  },
+  "0|3": {
+   "defaites": 0.2890625,
+   "nulles": 0.515625,
+   "score": 0.453125,
+   "victoires": 0.1953125
+  },
+  "1|2": {
+   "defaites": 0.1640625,
+   "nulles": 0.5703125,
+   "score": 0.55078125,
+   "victoires": 0.265625
+  },
+  "1|3": {
+   "defaites": 0.1953125,
+   "nulles": 0.5,
+   "score": 0.5546875,
+   "victoires": 0.3046875
+  },
+  "2|3": {
+   "defaites": 0.1953125,
+   "nulles": 0.5234375,
+   "score": 0.54296875,
+   "victoires": 0.28125
+  }
+ },
+ "debit": 628.8994221044173
+}

@@ -1,0 +1,45 @@
+{
+ "ancres": {
+  "SMOKE_MODAL_A": {
+   "aleatoire": {
+    "defaites": 0.046875,
+    "nulles": 0.4765625,
+    "score": 0.71484375,
+    "victoires": 0.4765625
+   },
+   "glouton": {
+    "defaites": 0.59765625,
+    "nulles": 0.3203125,
+    "score": 0.2421875,
+    "victoires": 0.08203125
+   },
+   "pgx": {
+    "defaites": 0.6484375,
+    "nulles": 0.3359375,
+    "score": 0.18359375,
+    "victoires": 0.015625
+   }
+  },
+  "pt_0.1M": {
+   "aleatoire": {
+    "defaites": 0.0625,
+    "nulles": 0.6640625,
+    "score": 0.60546875,
+    "victoires": 0.2734375
+   },
+   "glouton": {
+    "defaites": 0.77734375,
+    "nulles": 0.1953125,
+    "score": 0.125,
+    "victoires": 0.02734375
+   },
+   "pgx": {
+    "defaites": 0.72265625,
+    "nulles": 0.2734375,
+    "score": 0.140625,
+    "victoires": 0.00390625
+   }
+  }
+ },
+ "croise": {}
+}

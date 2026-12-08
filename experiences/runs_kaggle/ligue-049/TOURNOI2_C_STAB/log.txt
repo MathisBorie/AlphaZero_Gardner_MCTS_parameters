@@ -1,0 +1,14 @@
+modèle Pgx chargé
+10 agents
+C_STAB_b6M_s0 {'aleatoire': '82%', 'glouton': '75%', 'pgx': '41%'}
+C_STAB_b12M_s0 {'aleatoire': '83%', 'glouton': '88%', 'pgx': '48%'}
+croisé A_b6M_s0 fait
+croisé A_b12M_s0 fait
+croisé B_b6M_s0 fait
+croisé B_b12M_s0 fait
+croisé C_MB_b6M_s0 fait
+croisé C_MB_b12M_s0 fait
+croisé C_ADAPT_b6M_s0 fait
+croisé C_ADAPT_b12M_s0 fait
+croisé C_STAB_b6M_s0 fait
+croisé C_STAB_b12M_s0 fait

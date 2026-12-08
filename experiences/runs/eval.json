@@ -1,0 +1,216 @@
+{
+ "ancres": {
+  "A": {
+   "aleatoire": {
+    "defaites": 0.00390625,
+    "nulles": 0.32421875,
+    "score": 0.833984375,
+    "victoires": 0.671875
+   },
+   "glouton": {
+    "defaites": 0.015625,
+    "nulles": 0.1640625,
+    "score": 0.90234375,
+    "victoires": 0.8203125
+   },
+   "pgx": {
+    "defaites": 0.38671875,
+    "nulles": 0.37890625,
+    "score": 0.423828125,
+    "victoires": 0.234375
+   }
+  },
+  "B": {
+   "aleatoire": {
+    "defaites": 0.0,
+    "nulles": 0.265625,
+    "score": 0.8671875,
+    "victoires": 0.734375
+   },
+   "glouton": {
+    "defaites": 0.03125,
+    "nulles": 0.265625,
+    "score": 0.8359375,
+    "victoires": 0.703125
+   },
+   "pgx": {
+    "defaites": 0.38671875,
+    "nulles": 0.4921875,
+    "score": 0.3671875,
+    "victoires": 0.12109375
+   }
+  },
+  "C1": {
+   "aleatoire": {
+    "defaites": 0.01953125,
+    "nulles": 0.234375,
+    "score": 0.86328125,
+    "victoires": 0.74609375
+   },
+   "glouton": {
+    "defaites": 0.4375,
+    "nulles": 0.1796875,
+    "score": 0.47265625,
+    "victoires": 0.3828125
+   },
+   "pgx": {
+    "defaites": 0.6875,
+    "nulles": 0.23046875,
+    "score": 0.197265625,
+    "victoires": 0.08203125
+   }
+  },
+  "C2": {
+   "aleatoire": {
+    "defaites": 0.05078125,
+    "nulles": 0.44140625,
+    "score": 0.728515625,
+    "victoires": 0.5078125
+   },
+   "glouton": {
+    "defaites": 0.67578125,
+    "nulles": 0.29296875,
+    "score": 0.177734375,
+    "victoires": 0.03125
+   },
+   "pgx": {
+    "defaites": 0.66015625,
+    "nulles": 0.32421875,
+    "score": 0.177734375,
+    "victoires": 0.015625
+   }
+  },
+  "C3": {
+   "aleatoire": {
+    "defaites": 0.02734375,
+    "nulles": 0.3828125,
+    "score": 0.78125,
+    "victoires": 0.58984375
+   },
+   "glouton": {
+    "defaites": 0.359375,
+    "nulles": 0.4765625,
+    "score": 0.40234375,
+    "victoires": 0.1640625
+   },
+   "pgx": {
+    "defaites": 0.625,
+    "nulles": 0.33984375,
+    "score": 0.205078125,
+    "victoires": 0.03515625
+   }
+  },
+  "C4": {
+   "aleatoire": {
+    "defaites": 0.0078125,
+    "nulles": 0.453125,
+    "score": 0.765625,
+    "victoires": 0.5390625
+   },
+   "glouton": {
+    "defaites": 0.5859375,
+    "nulles": 0.359375,
+    "score": 0.234375,
+    "victoires": 0.0546875
+   },
+   "pgx": {
+    "defaites": 0.59765625,
+    "nulles": 0.37109375,
+    "score": 0.216796875,
+    "victoires": 0.03125
+   }
+  }
+ },
+ "croise": {
+  "A|B": {
+   "defaites": 0.109375,
+   "nulles": 0.2578125,
+   "score": 0.76171875,
+   "victoires": 0.6328125
+  },
+  "A|C1": {
+   "defaites": 0.109375,
+   "nulles": 0.3203125,
+   "score": 0.73046875,
+   "victoires": 0.5703125
+  },
+  "A|C2": {
+   "defaites": 0.0,
+   "nulles": 0.265625,
+   "score": 0.8671875,
+   "victoires": 0.734375
+  },
+  "A|C3": {
+   "defaites": 0.0,
+   "nulles": 0.2890625,
+   "score": 0.85546875,
+   "victoires": 0.7109375
+  },
+  "A|C4": {
+   "defaites": 0.0078125,
+   "nulles": 0.1015625,
+   "score": 0.94140625,
+   "victoires": 0.890625
+  },
+  "B|C1": {
+   "defaites": 0.0078125,
+   "nulles": 0.5390625,
+   "score": 0.72265625,
+   "victoires": 0.453125
+  },
+  "B|C2": {
+   "defaites": 0.0,
+   "nulles": 0.171875,
+   "score": 0.9140625,
+   "victoires": 0.828125
+  },
+  "B|C3": {
+   "defaites": 0.0546875,
+   "nulles": 0.28125,
+   "score": 0.8046875,
+   "victoires": 0.6640625
+  },
+  "B|C4": {
+   "defaites": 0.0,
+   "nulles": 0.4921875,
+   "score": 0.75390625,
+   "victoires": 0.5078125
+  },
+  "C1|C2": {
+   "defaites": 0.1484375,
+   "nulles": 0.5078125,
+   "score": 0.59765625,
+   "victoires": 0.34375
+  },
+  "C1|C3": {
+   "defaites": 0.3203125,
+   "nulles": 0.6171875,
+   "score": 0.37109375,
+   "victoires": 0.0625
+  },
+  "C1|C4": {
+   "defaites": 0.0625,
+   "nulles": 0.7578125,
+   "score": 0.55859375,
+   "victoires": 0.1796875
+  },
+  "C2|C3": {
+   "defaites": 0.1328125,
+   "nulles": 0.4921875,
+   "score": 0.62109375,
+   "victoires": 0.375
+  },
+  "C2|C4": {
+   "defaites": 0.15625,
+   "nulles": 0.7890625,
+   "score": 0.44921875,
+   "victoires": 0.0546875
+  },
+  "C3|C4": {
+   "defaites": 0.0625,
+   "nulles": 0.7890625,
+   "score": 0.54296875,
+   "victoires": 0.1484375
+  }
+ }
+}

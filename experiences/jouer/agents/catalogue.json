@@ -1,0 +1,122 @@
+{
+ "B_s2@8M": {
+  "fichier": "B_s2_8M.pkl.gz",
+  "elo": 607,
+  "elo_mcts": {
+   "8x8": 649,
+   "16x8": 750,
+   "32x16": 799,
+   "32x8": 819
+  }
+ },
+ "A_s0@8M": {
+  "fichier": "A_s0_8M.pkl.gz",
+  "elo": 602,
+  "elo_mcts": {
+   "8x8": 665,
+   "16x8": 818,
+   "32x16": 853,
+   "32x8": 908
+  }
+ },
+ "B_s1@8M": {
+  "fichier": "B_s1_8M.pkl.gz",
+  "elo": 595,
+  "elo_mcts": {
+   "8x8": 651,
+   "16x8": 770,
+   "32x16": 831,
+   "32x8": 852
+  }
+ },
+ "B_s3@8M": {
+  "fichier": "B_s3_8M.pkl.gz",
+  "elo": 595,
+  "elo_mcts": {
+   "8x8": 641,
+   "16x8": 775,
+   "32x16": 798,
+   "32x8": 833
+  }
+ },
+ "PRINC_s1@8M": {
+  "fichier": "PRINC_s1_8M.pkl.gz",
+  "elo": 590
+ },
+ "PRINCN_s1@8M": {
+  "fichier": "PRINCN_s1_8M.pkl.gz",
+  "elo": 572
+ },
+ "PRINC_SP_s0@8M": {
+  "fichier": "PRINC_SP_s0_8M.pkl.gz",
+  "elo": 566,
+  "elo_mcts": {
+   "8x8": 669,
+   "16x8": 746,
+   "32x16": 820,
+   "32x8": 826
+  }
+ },
+ "PRINC_SP_s3@8M": {
+  "fichier": "PRINC_SP_s3_8M.pkl.gz",
+  "elo": 563,
+  "elo_mcts": {
+   "8x8": 653,
+   "16x8": 766,
+   "32x16": 814,
+   "32x8": 858
+  }
+ },
+ "PRINC2_s1@8M": {
+  "fichier": "PRINC2_s1_8M.pkl.gz",
+  "elo": 561
+ },
+ "C_STAB_s3@8M": {
+  "fichier": "C_STAB_s3_8M.pkl.gz",
+  "elo": 539,
+  "elo_mcts": {
+   "8x8": 585,
+   "16x8": 699,
+   "32x16": 756,
+   "32x8": 769
+  }
+ },
+ "C_STAB_s2@8M": {
+  "fichier": "C_STAB_s2_8M.pkl.gz",
+  "elo": 535,
+  "elo_mcts": {
+   "8x8": 633,
+   "16x8": 744,
+   "32x16": 770,
+   "32x8": 814
+  }
+ },
+ "B_s2@4M": {
+  "fichier": "B_s2_4M.pkl.gz",
+  "elo": 436
+ },
+ "PRINC_AIDES_s2@8M": {
+  "fichier": "PRINC_AIDES_s2_8M.pkl.gz",
+  "elo": 430
+ },
+ "B_s2@2M": {
+  "fichier": "B_s2_2M.pkl.gz",
+  "elo": 359
+ },
+ "C_s0@8M": {
+  "fichier": "C_s0_8M.pkl.gz",
+  "elo": 297
+ },
+ "B_s2@1M": {
+  "fichier": "B_s2_1M.pkl.gz",
+  "elo": 279
+ },
+ "pgx": {
+  "fichier": null,
+  "elo": 558,
+  "elo_mcts": {
+   "8x8": 751,
+   "32x16": 840
+  }
+ }
+}

@@ -1,0 +1,14 @@
+modèle Pgx chargé
+6 agents
+C_STAB_b6M_s0 {'aleatoire': '82%', 'glouton': '75%', 'pgx': '41%'}
+C_STAB_b12M_s0 {'aleatoire': '83%', 'glouton': '88%', 'pgx': '48%'}
+PRINC_b6M_s0 {'aleatoire': '89%', 'glouton': '70%', 'pgx': '29%'}
+PRINC_b12M_s0 {'aleatoire': '88%', 'glouton': '88%', 'pgx': '58%'}
+PRINCN_b6M_s0 {'aleatoire': '93%', 'glouton': '80%', 'pgx': '34%'}
+PRINCN_b12M_s0 {'aleatoire': '95%', 'glouton': '90%', 'pgx': '42%'}
+croisé C_STAB_b6M_s0 fait
+croisé C_STAB_b12M_s0 fait
+croisé PRINC_b6M_s0 fait
+croisé PRINC_b12M_s0 fait
+croisé PRINCN_b6M_s0 fait
+croisé PRINCN_b12M_s0 fait

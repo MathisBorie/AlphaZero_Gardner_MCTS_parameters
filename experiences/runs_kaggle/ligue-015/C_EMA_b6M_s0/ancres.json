@@ -1,0 +1,25 @@
+{
+ "ancres": {
+  "C_EMA_b6M_s0": {
+   "aleatoire": {
+    "defaites": 0.0390625,
+    "nulles": 0.2890625,
+    "score": 0.81640625,
+    "victoires": 0.671875
+   },
+   "glouton": {
+    "defaites": 0.3046875,
+    "nulles": 0.52734375,
+    "score": 0.431640625,
+    "victoires": 0.16796875
+   },
+   "pgx": {
+    "defaites": 0.55859375,
+    "nulles": 0.40234375,
+    "score": 0.240234375,
+    "victoires": 0.0390625
+   }
+  }
+ },
+ "croise": {}
+}

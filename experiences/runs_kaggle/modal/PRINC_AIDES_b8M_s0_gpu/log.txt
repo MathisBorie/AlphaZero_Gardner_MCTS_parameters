@@ -1,0 +1,76 @@
+[PRINC_AIDES] parts maximales ['0.500', '0.125', '0.125', '0.125', '0.125']
+[PRINC_AIDES   0.0 min |  0.00 M] agent 0 : aléatoire 54%  glouton 6%
+[PRINC_AIDES   0.0 min |  0.00 M] agent 1 : aléatoire 48%  glouton 9%
+[PRINC_AIDES   0.0 min |  0.00 M] agent 2 : aléatoire 52%  glouton 11%
+[PRINC_AIDES   0.0 min |  0.00 M] agent 3 : aléatoire 53%  glouton 9%
+[PRINC_AIDES   0.0 min |  0.00 M] agent 4 : aléatoire 55%  glouton 11%
+[PRINC_AIDES] compilation + 1re itération : 82.9 s
+   it 62 | entropie [0.49, 0.5, 0.48, 0.24, 0.73] | KL 0.0050 | débit 8,243 coups/s
+[PRINC_AIDES   2.1 min |  1.02 M] agent 0 : aléatoire 89%  glouton 61%
+[PRINC_AIDES   2.1 min |  1.02 M] agent 1 : aléatoire 88%  glouton 50%
+[PRINC_AIDES   2.1 min |  1.02 M] agent 2 : aléatoire 67%  glouton 59%
+[PRINC_AIDES   2.1 min |  1.02 M] agent 3 : aléatoire 65%  glouton 15%
+[PRINC_AIDES   2.1 min |  1.02 M] agent 4 : aléatoire 64%  glouton 24%
+[PRINC_AIDES] point de contrôle 1 M (1,015,808 coups, 2.4 min), représentant 0
+   it 123 | entropie [0.39, 0.3, 0.25, 0.43, 0.39] | KL 0.0081 | débit 12,354 coups/s
+[PRINC_AIDES   3.0 min |  2.02 M] agent 0 : aléatoire 85%  glouton 70%
+[PRINC_AIDES   3.0 min |  2.02 M] agent 1 : aléatoire 86%  glouton 65%
+[PRINC_AIDES   3.0 min |  2.02 M] agent 2 : aléatoire 84%  glouton 69%
+[PRINC_AIDES   3.0 min |  2.02 M] agent 3 : aléatoire 89%  glouton 58%
+[PRINC_AIDES   3.0 min |  2.02 M] agent 4 : aléatoire 82%  glouton 57%
+[PRINC_AIDES] point de contrôle 2 M (2,015,232 coups, 3.4 min), représentant 0
+   it 184 | entropie [0.38, 0.16, 0.29, 0.24, 0.38] | KL 0.0065 | débit 14,831 coups/s
+[PRINC_AIDES   4.0 min |  3.01 M] agent 0 : aléatoire 86%  glouton 71%
+[PRINC_AIDES   4.0 min |  3.01 M] agent 1 : aléatoire 91%  glouton 69%
+[PRINC_AIDES   4.0 min |  3.01 M] agent 2 : aléatoire 87%  glouton 64%
+[PRINC_AIDES   4.0 min |  3.01 M] agent 3 : aléatoire 80%  glouton 34%
+[PRINC_AIDES   4.0 min |  3.01 M] agent 4 : aléatoire 87%  glouton 58%
+   it 245 | entropie [0.32, 0.29, 0.34, 0.23, 0.3] | KL 0.0064 | débit 16,489 coups/s
+[PRINC_AIDES   5.0 min |  4.01 M] agent 0 : aléatoire 86%  glouton 40%
+[PRINC_AIDES   5.0 min |  4.01 M] agent 1 : aléatoire 85%  glouton 41%
+[PRINC_AIDES   5.0 min |  4.01 M] agent 2 : aléatoire 81%  glouton 30%
+[PRINC_AIDES   5.0 min |  4.01 M] agent 3 : aléatoire 86%  glouton 39%
+[PRINC_AIDES   5.0 min |  4.01 M] agent 4 : aléatoire 87%  glouton 42%
+[PRINC_AIDES] point de contrôle 4 M (4,014,080 coups, 5.3 min), représentant 0
+   it 306 | entropie [0.39, 0.3, 0.31, 0.3, 0.3] | KL 0.0088 | débit 17,682 coups/s
+[PRINC_AIDES   6.0 min |  5.01 M] agent 0 : aléatoire 85%  glouton 49%
+[PRINC_AIDES   6.0 min |  5.01 M] agent 1 : aléatoire 86%  glouton 48%
+[PRINC_AIDES   6.0 min |  5.01 M] agent 2 : aléatoire 88%  glouton 35%
+[PRINC_AIDES   6.0 min |  5.01 M] agent 3 : aléatoire 86%  glouton 54%
+[PRINC_AIDES   6.0 min |  5.01 M] agent 4 : aléatoire 84%  glouton 39%
+   it 367 | entropie [0.41, 0.27, 0.33, 0.25, 0.27] | KL 0.0077 | débit 18,576 coups/s
+[PRINC_AIDES   7.0 min |  6.01 M] agent 0 : aléatoire 86%  glouton 49%
+[PRINC_AIDES   7.0 min |  6.01 M] agent 1 : aléatoire 84%  glouton 49%
+[PRINC_AIDES   7.0 min |  6.01 M] agent 2 : aléatoire 88%  glouton 61%
+[PRINC_AIDES   7.0 min |  6.01 M] agent 3 : aléatoire 86%  glouton 48%
+[PRINC_AIDES   7.0 min |  6.01 M] agent 4 : aléatoire 91%  glouton 38%
+   it 428 | entropie [0.34, 0.29, 0.23, 0.33, 0.29] | KL 0.0076 | débit 19,272 coups/s
+[PRINC_AIDES   8.0 min |  7.01 M] agent 0 : aléatoire 83%  glouton 66%
+[PRINC_AIDES   8.0 min |  7.01 M] agent 1 : aléatoire 82%  glouton 64%
+[PRINC_AIDES   8.0 min |  7.01 M] agent 2 : aléatoire 84%  glouton 42%
+[PRINC_AIDES   8.0 min |  7.01 M] agent 3 : aléatoire 87%  glouton 53%
+[PRINC_AIDES   8.0 min |  7.01 M] agent 4 : aléatoire 84%  glouton 50%
+   it 489 | entropie [0.34, 0.22, 0.24, 0.23, 0.23] | KL 0.0077 | débit 19,832 coups/s
+[PRINC_AIDES   8.9 min |  8.01 M] agent 0 : aléatoire 83%  glouton 69%
+[PRINC_AIDES   8.9 min |  8.01 M] agent 1 : aléatoire 86%  glouton 72%
+[PRINC_AIDES   8.9 min |  8.01 M] agent 2 : aléatoire 82%  glouton 51%
+[PRINC_AIDES   8.9 min |  8.01 M] agent 3 : aléatoire 83%  glouton 72%
+[PRINC_AIDES   8.9 min |  8.01 M] agent 4 : aléatoire 88%  glouton 74%
+[PRINC_AIDES] point de contrôle 8 M (8,011,776 coups, 9.1 min), représentant 0
+[PRINC_AIDES   9.1 min |  8.01 M] agent 0 : aléatoire 80%  glouton 66%
+[PRINC_AIDES   9.1 min |  8.01 M] agent 1 : aléatoire 87%  glouton 73%
+[PRINC_AIDES   9.1 min |  8.01 M] agent 2 : aléatoire 86%  glouton 61%
+[PRINC_AIDES   9.1 min |  8.01 M] agent 3 : aléatoire 82%  glouton 67%
+[PRINC_AIDES   9.1 min |  8.01 M] agent 4 : aléatoire 85%  glouton 71%
+[PRINC_AIDES] fini en 9.1 min, représentant : agent 0
+[X] parts maximales ['0.500']
+[X] compilation + 1re itération : 26.3 s
+[X] fini en 1.3 min, représentant : agent 0
+exploiteur vs /runs/PRINC_AIDES_b8M_s0_gpu/final.pkl[0] : 100% (V100%/N0%/D0%)
+modèle Pgx chargé
+5 agents
+PRINC_AIDES_b8M_s0_gpu {'aleatoire': '84%', 'glouton': '69%', 'pgx': '29%'}
+pt_1M {'aleatoire': '87%', 'glouton': '55%', 'pgx': '17%'}
+pt_2M {'aleatoire': '86%', 'glouton': '64%', 'pgx': '22%'}
+pt_4M {'aleatoire': '85%', 'glouton': '40%', 'pgx': '24%'}
+pt_8M {'aleatoire': '84%', 'glouton': '70%', 'pgx': '28%'}

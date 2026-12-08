@@ -1,0 +1,2 @@
+[X] compilation + 1re itération : 9.3 s
+exploiteur vs runs/B/final.pkl[0] : 18% (V2%/N31%/D66%)

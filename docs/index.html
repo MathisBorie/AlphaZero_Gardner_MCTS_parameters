@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gardner 5×5 — joue contre nos IA</title>
+<meta name="description" content="Joue aux échecs de Gardner 5×5 contre des agents entraînés par renforcement (PPO), avec ou sans recherche Gumbel MuZero, directement dans le navigateur.">
+<style>
+  :root { --clair:#eed9b6; --fonce:#b58863; --sel:#f6e05e; --cible:rgba(40,90,170,.45); --dernier:rgba(255,215,0,.35);
+          --case: min(84px, calc((100vw - 60px) / 5)); }
+  * { box-sizing:border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin:0; background:#f4f2ee; color:#222; }
+  header { padding:14px 24px; background:#1f2a3a; color:#fff; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:19px; font-weight:600; }
+  header a { color:#cfe0ff; font-size:13px; }
+  main { display:flex; gap:28px; padding:24px; flex-wrap:wrap; }
+  .commandes { display:flex; gap:10px; flex-wrap:wrap; align-items:end; margin-bottom:14px; }
+  label { font-size:12px; color:#555; display:flex; flex-direction:column; gap:3px; }
+  select, button { font-size:14px; padding:6px 10px; border-radius:6px; border:1px solid #bbb; background:#fff; color:#222; }
+  button { cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  button.primaire { background:#1f5aa6; color:#fff; border-color:#1f5aa6; }
+  #plateau { display:grid; grid-template-columns: 24px repeat(5, var(--case)); grid-template-rows: repeat(5, var(--case)) 24px; }
+  .case { display:flex; align-items:center; justify-content:center; font-size:calc(var(--case) * .72); line-height:1; cursor:pointer;
+          user-select:none; position:relative; }
+  .case.clair { background:var(--clair); } .case.fonce { background:var(--fonce); }
+  .case.dernier::before { content:""; position:absolute; inset:0; background:var(--dernier); }
+  .case.sel::before { content:""; position:absolute; inset:0; background:var(--sel); opacity:.75; }
+  .case.cible::after { content:""; position:absolute; width:30%; height:30%; border-radius:50%; background:var(--cible); }
+  .case.cible.prise::after { width:88%; height:88%; background:none; border:5px solid var(--cible); }
+  .piece { position:relative; z-index:1; }
+  .piece.b { color:#fff; text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 1px #000; }
+  .piece.n { color:#111; }
+  .coord { font-size:12px; color:#666; display:flex; align-items:center; justify-content:center; }
+  #statut { margin:12px 0 0; font-size:16px; font-weight:600; min-height:22px; }
+  .panneau { background:#fff; border-radius:10px; padding:14px 18px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .panneau h2 { font-size:14px; margin:0 0 8px; color:#1f2a3a; }
+  #journal { font-family: ui-monospace, Menlo, monospace; font-size:13px; max-height:260px; overflow:auto; }
+  #journal div { padding:2px 0; }
+  .barre { height:8px; background:#1f5aa6; border-radius:4px; }
+  .ligne-top { display:grid; grid-template-columns: 80px 1fr 86px; gap:8px; align-items:center; font-size:13px; margin:3px 0; }
+  #promo { display:none; gap:6px; margin-top:10px; align-items:center; }
+  .note { font-size:12px; color:#666; margin-top:10px; max-width:470px; line-height:1.45; }
+  .petit { font-size:12px; color:#777; }
+  .colonne-droite { display:flex; flex-direction:column; gap:16px; width:min(380px, 100%); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Échecs de Gardner 5×5 — joue contre nos IA</h1>
+  <a href="https://github.com/MathisBorie/AlphaZero_Gardner_MCTS_parameters">code et résultats sur GitHub</a>
+</header>
+<main>
+  <section style="max-width:480px">
+    <div class="commandes">
+      <label>Réflexion de l'IA
+        <select id="recherche">
+          <option value="">aucune : réseau seul</option>
+          <option value="8x8">8 simulations, 8 coups</option>
+          <option value="16x8">16 simulations, 8 coups</option>
+          <option value="32x16">32 simulations, 16 coups</option>
+          <option value="32x8">32 simulations, 8 coups (la plus forte)</option>
+        </select></label>
+      <label>Adversaire <select id="agent"></select></label>
+      <label>Tu joues <select id="couleur"><option value="0">les blancs</option><option value="1">les noirs</option></select></label>
+      <label id="style">Style de l'IA
+        <select id="temperature">
+          <option value="0.5">comme au tournoi (T = 0,5)</option>
+          <option value="0">toujours son meilleur coup (T = 0)</option>
+          <option value="1">plus varié (T = 1)</option>
+        </select></label>
+      <button class="primaire" id="nouvelle">Nouvelle partie</button>
+      <button id="annuler">Annuler mon coup</button>
+    </div>
+    <div id="plateau"></div>
+    <div id="promo">Promotion :
+      <button data-p="D">Dame</button><button data-p="T">Tour</button><button data-p="F">Fou</button><button data-p="C">Cavalier</button>
+    </div>
+    <div id="statut"></div>
+    <div class="note">Clique sur une de tes pièces puis sur sa case d'arrivée. Pas de roque ni de prise en passant ; un pion
+      avance d'une seule case. Partie nulle par pat, triple répétition, matériel insuffisant, 100 demi-coups sans prise
+      ni coup de pion, ou après 256 demi-coups.</div>
+  </section>
+  <section class="colonne-droite">
+    <div class="panneau"><h2>Ce que pense l'IA (son dernier coup)</h2>
+      <div id="elo" style="font-size:13px;color:#555;margin-bottom:8px"></div><div id="analyse">—</div></div>
+    <div class="panneau"><h2>Coups joués</h2><div id="journal"></div></div>
+    <div class="panneau petit">
+      Les agents sont des réseaux entraînés par renforcement (PPO, auto-jeu) ; l'Elo vient de notre tournoi
+      (aléatoire = 0). Avec « réflexion », l'IA fait une recherche Gumbel MuZero (n simulations, m coups candidats
+      à la racine) guidée par son réseau. Tout tourne dans ton navigateur : règles, réseau et recherche sont réécrits
+      en JavaScript et vérifiés coup par coup contre pgx, jax et mctx. Modèle Pgx : © The Pgx Authors (Apache 2.0).
+    </div>
+  </section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

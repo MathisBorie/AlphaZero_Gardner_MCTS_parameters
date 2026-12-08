@@ -3,3 +3,7 @@ __pycache__/
 *.svg
 .DS_Store
 .venv/
+experiences/baselines/
+experiences/runs_nohup*.txt
+experiences/runs/FINI*
+experiences/runs_kaggle/**/*.pkl

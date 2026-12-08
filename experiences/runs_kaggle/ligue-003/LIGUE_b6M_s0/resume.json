@@ -1,0 +1,22 @@
+{
+ "variante": "LIGUE",
+ "graine": 0,
+ "budget": 6000000.0,
+ "minutes": 140.67585333709997,
+ "roles": [
+  "principal",
+  "principal",
+  "aide",
+  "aide"
+ ],
+ "representant": 0,
+ "round_robin": {
+  "0|1": {
+   "defaites": 0.1484375,
+   "nulles": 0.3515625,
+   "score": 0.67578125,
+   "victoires": 0.5
+  }
+ },
+ "debit": 878.1681827377166
+}

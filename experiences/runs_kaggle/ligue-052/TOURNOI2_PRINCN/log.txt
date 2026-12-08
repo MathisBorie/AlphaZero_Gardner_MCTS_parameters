@@ -1,0 +1,14 @@
+modèle Pgx chargé
+10 agents
+PRINCN_b6M_s0 {'aleatoire': '89%', 'glouton': '67%', 'pgx': '41%'}
+PRINCN_b12M_s0 {'aleatoire': '94%', 'glouton': '90%', 'pgx': '38%'}
+croisé A_b6M_s0 fait
+croisé A_b12M_s0 fait
+croisé B_b6M_s0 fait
+croisé B_b12M_s0 fait
+croisé C_MB_b6M_s0 fait
+croisé C_MB_b12M_s0 fait
+croisé C_ADAPT_b6M_s0 fait
+croisé C_ADAPT_b12M_s0 fait
+croisé PRINCN_b6M_s0 fait
+croisé PRINCN_b12M_s0 fait

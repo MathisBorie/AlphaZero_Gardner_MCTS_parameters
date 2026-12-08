@@ -1,0 +1,832 @@
+{
+ "ancres": {
+  "A": {
+   "aleatoire": {
+    "defaites": 0.00390625,
+    "nulles": 0.32421875,
+    "score": 0.833984375,
+    "victoires": 0.671875
+   },
+   "glouton": {
+    "defaites": 0.015625,
+    "nulles": 0.1640625,
+    "score": 0.90234375,
+    "victoires": 0.8203125
+   },
+   "pgx": {
+    "defaites": 0.38671875,
+    "nulles": 0.37890625,
+    "score": 0.423828125,
+    "victoires": 0.234375
+   }
+  },
+  "B": {
+   "aleatoire": {
+    "defaites": 0.0,
+    "nulles": 0.265625,
+    "score": 0.8671875,
+    "victoires": 0.734375
+   },
+   "glouton": {
+    "defaites": 0.03125,
+    "nulles": 0.265625,
+    "score": 0.8359375,
+    "victoires": 0.703125
+   },
+   "pgx": {
+    "defaites": 0.38671875,
+    "nulles": 0.4921875,
+    "score": 0.3671875,
+    "victoires": 0.12109375
+   }
+  },
+  "C1": {
+   "aleatoire": {
+    "defaites": 0.01953125,
+    "nulles": 0.234375,
+    "score": 0.86328125,
+    "victoires": 0.74609375
+   },
+   "glouton": {
+    "defaites": 0.4375,
+    "nulles": 0.1796875,
+    "score": 0.47265625,
+    "victoires": 0.3828125
+   },
+   "pgx": {
+    "defaites": 0.6875,
+    "nulles": 0.23046875,
+    "score": 0.197265625,
+    "victoires": 0.08203125
+   }
+  },
+  "C2": {
+   "aleatoire": {
+    "defaites": 0.05078125,
+    "nulles": 0.44140625,
+    "score": 0.728515625,
+    "victoires": 0.5078125
+   },
+   "glouton": {
+    "defaites": 0.67578125,
+    "nulles": 0.29296875,
+    "score": 0.177734375,
+    "victoires": 0.03125
+   },
+   "pgx": {
+    "defaites": 0.66015625,
+    "nulles": 0.32421875,
+    "score": 0.177734375,
+    "victoires": 0.015625
+   }
+  },
+  "C3": {
+   "aleatoire": {
+    "defaites": 0.02734375,
+    "nulles": 0.3828125,
+    "score": 0.78125,
+    "victoires": 0.58984375
+   },
+   "glouton": {
+    "defaites": 0.359375,
+    "nulles": 0.4765625,
+    "score": 0.40234375,
+    "victoires": 0.1640625
+   },
+   "pgx": {
+    "defaites": 0.625,
+    "nulles": 0.33984375,
+    "score": 0.205078125,
+    "victoires": 0.03515625
+   }
+  },
+  "C4": {
+   "aleatoire": {
+    "defaites": 0.0078125,
+    "nulles": 0.453125,
+    "score": 0.765625,
+    "victoires": 0.5390625
+   },
+   "glouton": {
+    "defaites": 0.5859375,
+    "nulles": 0.359375,
+    "score": 0.234375,
+    "victoires": 0.0546875
+   },
+   "pgx": {
+    "defaites": 0.59765625,
+    "nulles": 0.37109375,
+    "score": 0.216796875,
+    "victoires": 0.03125
+   }
+  },
+  "C24_12M1": {
+   "aleatoire": {
+    "defaites": 0.0234375,
+    "nulles": 0.265625,
+    "score": 0.84375,
+    "victoires": 0.7109375
+   },
+   "glouton": {
+    "defaites": 0.28515625,
+    "nulles": 0.33203125,
+    "score": 0.548828125,
+    "victoires": 0.3828125
+   },
+   "pgx": {
+    "defaites": 0.50390625,
+    "nulles": 0.41796875,
+    "score": 0.287109375,
+    "victoires": 0.078125
+   }
+  },
+  "C24_12M2": {
+   "aleatoire": {
+    "defaites": 0.0078125,
+    "nulles": 0.3515625,
+    "score": 0.81640625,
+    "victoires": 0.640625
+   },
+   "glouton": {
+    "defaites": 0.4453125,
+    "nulles": 0.41015625,
+    "score": 0.349609375,
+    "victoires": 0.14453125
+   },
+   "pgx": {
+    "defaites": 0.47265625,
+    "nulles": 0.5234375,
+    "score": 0.265625,
+    "victoires": 0.00390625
+   }
+  },
+  "C24_12M3": {
+   "aleatoire": {
+    "defaites": 0.03125,
+    "nulles": 0.359375,
+    "score": 0.7890625,
+    "victoires": 0.609375
+   },
+   "glouton": {
+    "defaites": 0.59375,
+    "nulles": 0.3046875,
+    "score": 0.25390625,
+    "victoires": 0.1015625
+   },
+   "pgx": {
+    "defaites": 0.65234375,
+    "nulles": 0.29296875,
+    "score": 0.201171875,
+    "victoires": 0.0546875
+   }
+  },
+  "C24_12M4": {
+   "aleatoire": {
+    "defaites": 0.01171875,
+    "nulles": 0.2890625,
+    "score": 0.84375,
+    "victoires": 0.69921875
+   },
+   "glouton": {
+    "defaites": 0.2265625,
+    "nulles": 0.4921875,
+    "score": 0.52734375,
+    "victoires": 0.28125
+   },
+   "pgx": {
+    "defaites": 0.515625,
+    "nulles": 0.41015625,
+    "score": 0.279296875,
+    "victoires": 0.07421875
+   }
+  },
+  "C241": {
+   "aleatoire": {
+    "defaites": 0.00390625,
+    "nulles": 0.234375,
+    "score": 0.87890625,
+    "victoires": 0.76171875
+   },
+   "glouton": {
+    "defaites": 0.29296875,
+    "nulles": 0.484375,
+    "score": 0.46484375,
+    "victoires": 0.22265625
+   },
+   "pgx": {
+    "defaites": 0.5546875,
+    "nulles": 0.3671875,
+    "score": 0.26171875,
+    "victoires": 0.078125
+   }
+  },
+  "C242": {
+   "aleatoire": {
+    "defaites": 0.03515625,
+    "nulles": 0.2890625,
+    "score": 0.8203125,
+    "victoires": 0.67578125
+   },
+   "glouton": {
+    "defaites": 0.12890625,
+    "nulles": 0.3828125,
+    "score": 0.6796875,
+    "victoires": 0.48828125
+   },
+   "pgx": {
+    "defaites": 0.53125,
+    "nulles": 0.41015625,
+    "score": 0.263671875,
+    "victoires": 0.05859375
+   }
+  },
+  "C243": {
+   "aleatoire": {
+    "defaites": 0.01171875,
+    "nulles": 0.31640625,
+    "score": 0.830078125,
+    "victoires": 0.671875
+   },
+   "glouton": {
+    "defaites": 0.1015625,
+    "nulles": 0.37109375,
+    "score": 0.712890625,
+    "victoires": 0.52734375
+   },
+   "pgx": {
+    "defaites": 0.5625,
+    "nulles": 0.38671875,
+    "score": 0.244140625,
+    "victoires": 0.05078125
+   }
+  },
+  "C244": {
+   "aleatoire": {
+    "defaites": 0.0,
+    "nulles": 0.2734375,
+    "score": 0.86328125,
+    "victoires": 0.7265625
+   },
+   "glouton": {
+    "defaites": 0.1171875,
+    "nulles": 0.28125,
+    "score": 0.7421875,
+    "victoires": 0.6015625
+   },
+   "pgx": {
+    "defaites": 0.3671875,
+    "nulles": 0.33984375,
+    "score": 0.462890625,
+    "victoires": 0.29296875
+   }
+  }
+ },
+ "croise": {
+  "A|B": {
+   "defaites": 0.1640625,
+   "nulles": 0.2109375,
+   "score": 0.73046875,
+   "victoires": 0.625
+  },
+  "A|C1": {
+   "defaites": 0.15625,
+   "nulles": 0.34375,
+   "score": 0.671875,
+   "victoires": 0.5
+  },
+  "A|C2": {
+   "defaites": 0.0,
+   "nulles": 0.21875,
+   "score": 0.890625,
+   "victoires": 0.78125
+  },
+  "A|C3": {
+   "defaites": 0.0078125,
+   "nulles": 0.234375,
+   "score": 0.875,
+   "victoires": 0.7578125
+  },
+  "A|C4": {
+   "defaites": 0.0078125,
+   "nulles": 0.1796875,
+   "score": 0.90234375,
+   "victoires": 0.8125
+  },
+  "A|C24_12M1": {
+   "defaites": 0.0078125,
+   "nulles": 0.4453125,
+   "score": 0.76953125,
+   "victoires": 0.546875
+  },
+  "A|C24_12M2": {
+   "defaites": 0.140625,
+   "nulles": 0.421875,
+   "score": 0.6484375,
+   "victoires": 0.4375
+  },
+  "A|C24_12M3": {
+   "defaites": 0.0234375,
+   "nulles": 0.328125,
+   "score": 0.8125,
+   "victoires": 0.6484375
+  },
+  "A|C24_12M4": {
+   "defaites": 0.0703125,
+   "nulles": 0.2578125,
+   "score": 0.80078125,
+   "victoires": 0.671875
+  },
+  "A|C241": {
+   "defaites": 0.1640625,
+   "nulles": 0.4296875,
+   "score": 0.62109375,
+   "victoires": 0.40625
+  },
+  "A|C242": {
+   "defaites": 0.0703125,
+   "nulles": 0.2265625,
+   "score": 0.81640625,
+   "victoires": 0.703125
+  },
+  "A|C243": {
+   "defaites": 0.015625,
+   "nulles": 0.3828125,
+   "score": 0.79296875,
+   "victoires": 0.6015625
+  },
+  "A|C244": {
+   "defaites": 0.046875,
+   "nulles": 0.65625,
+   "score": 0.625,
+   "victoires": 0.296875
+  },
+  "B|C1": {
+   "defaites": 0.0,
+   "nulles": 0.5078125,
+   "score": 0.74609375,
+   "victoires": 0.4921875
+  },
+  "B|C2": {
+   "defaites": 0.0,
+   "nulles": 0.21875,
+   "score": 0.890625,
+   "victoires": 0.78125
+  },
+  "B|C3": {
+   "defaites": 0.0390625,
+   "nulles": 0.265625,
+   "score": 0.828125,
+   "victoires": 0.6953125
+  },
+  "B|C4": {
+   "defaites": 0.0,
+   "nulles": 0.546875,
+   "score": 0.7265625,
+   "victoires": 0.453125
+  },
+  "B|C24_12M1": {
+   "defaites": 0.046875,
+   "nulles": 0.296875,
+   "score": 0.8046875,
+   "victoires": 0.65625
+  },
+  "B|C24_12M2": {
+   "defaites": 0.015625,
+   "nulles": 0.3828125,
+   "score": 0.79296875,
+   "victoires": 0.6015625
+  },
+  "B|C24_12M3": {
+   "defaites": 0.03125,
+   "nulles": 0.3125,
+   "score": 0.8125,
+   "victoires": 0.65625
+  },
+  "B|C24_12M4": {
+   "defaites": 0.046875,
+   "nulles": 0.4609375,
+   "score": 0.72265625,
+   "victoires": 0.4921875
+  },
+  "B|C241": {
+   "defaites": 0.3515625,
+   "nulles": 0.375,
+   "score": 0.4609375,
+   "victoires": 0.2734375
+  },
+  "B|C242": {
+   "defaites": 0.015625,
+   "nulles": 0.265625,
+   "score": 0.8515625,
+   "victoires": 0.71875
+  },
+  "B|C243": {
+   "defaites": 0.3203125,
+   "nulles": 0.4609375,
+   "score": 0.44921875,
+   "victoires": 0.21875
+  },
+  "B|C244": {
+   "defaites": 0.0234375,
+   "nulles": 0.2109375,
+   "score": 0.87109375,
+   "victoires": 0.765625
+  },
+  "C1|C2": {
+   "defaites": 0.109375,
+   "nulles": 0.5078125,
+   "score": 0.63671875,
+   "victoires": 0.3828125
+  },
+  "C1|C3": {
+   "defaites": 0.25,
+   "nulles": 0.6640625,
+   "score": 0.41796875,
+   "victoires": 0.0859375
+  },
+  "C1|C4": {
+   "defaites": 0.0546875,
+   "nulles": 0.703125,
+   "score": 0.59375,
+   "victoires": 0.2421875
+  },
+  "C1|C24_12M1": {
+   "defaites": 0.046875,
+   "nulles": 0.2421875,
+   "score": 0.83203125,
+   "victoires": 0.7109375
+  },
+  "C1|C24_12M2": {
+   "defaites": 0.4296875,
+   "nulles": 0.4375,
+   "score": 0.3515625,
+   "victoires": 0.1328125
+  },
+  "C1|C24_12M3": {
+   "defaites": 0.2109375,
+   "nulles": 0.65625,
+   "score": 0.4609375,
+   "victoires": 0.1328125
+  },
+  "C1|C24_12M4": {
+   "defaites": 0.5546875,
+   "nulles": 0.3203125,
+   "score": 0.28515625,
+   "victoires": 0.125
+  },
+  "C1|C241": {
+   "defaites": 0.59375,
+   "nulles": 0.375,
+   "score": 0.21875,
+   "victoires": 0.03125
+  },
+  "C1|C242": {
+   "defaites": 0.375,
+   "nulles": 0.125,
+   "score": 0.5625,
+   "victoires": 0.5
+  },
+  "C1|C243": {
+   "defaites": 0.8046875,
+   "nulles": 0.1953125,
+   "score": 0.09765625,
+   "victoires": 0.0
+  },
+  "C1|C244": {
+   "defaites": 0.8046875,
+   "nulles": 0.125,
+   "score": 0.1328125,
+   "victoires": 0.0703125
+  },
+  "C2|C3": {
+   "defaites": 0.0703125,
+   "nulles": 0.484375,
+   "score": 0.6875,
+   "victoires": 0.4453125
+  },
+  "C2|C4": {
+   "defaites": 0.1875,
+   "nulles": 0.796875,
+   "score": 0.4140625,
+   "victoires": 0.015625
+  },
+  "C2|C24_12M1": {
+   "defaites": 0.3203125,
+   "nulles": 0.515625,
+   "score": 0.421875,
+   "victoires": 0.1640625
+  },
+  "C2|C24_12M2": {
+   "defaites": 0.140625,
+   "nulles": 0.7421875,
+   "score": 0.48828125,
+   "victoires": 0.1171875
+  },
+  "C2|C24_12M3": {
+   "defaites": 0.3515625,
+   "nulles": 0.46875,
+   "score": 0.4140625,
+   "victoires": 0.1796875
+  },
+  "C2|C24_12M4": {
+   "defaites": 0.640625,
+   "nulles": 0.328125,
+   "score": 0.1953125,
+   "victoires": 0.03125
+  },
+  "C2|C241": {
+   "defaites": 0.5859375,
+   "nulles": 0.3984375,
+   "score": 0.21484375,
+   "victoires": 0.015625
+  },
+  "C2|C242": {
+   "defaites": 0.46875,
+   "nulles": 0.4921875,
+   "score": 0.28515625,
+   "victoires": 0.0390625
+  },
+  "C2|C243": {
+   "defaites": 0.5078125,
+   "nulles": 0.4921875,
+   "score": 0.24609375,
+   "victoires": 0.0
+  },
+  "C2|C244": {
+   "defaites": 0.8046875,
+   "nulles": 0.171875,
+   "score": 0.109375,
+   "victoires": 0.0234375
+  },
+  "C3|C4": {
+   "defaites": 0.078125,
+   "nulles": 0.8515625,
+   "score": 0.49609375,
+   "victoires": 0.0703125
+  },
+  "C3|C24_12M1": {
+   "defaites": 0.4453125,
+   "nulles": 0.3515625,
+   "score": 0.37890625,
+   "victoires": 0.203125
+  },
+  "C3|C24_12M2": {
+   "defaites": 0.21875,
+   "nulles": 0.421875,
+   "score": 0.5703125,
+   "victoires": 0.359375
+  },
+  "C3|C24_12M3": {
+   "defaites": 0.34375,
+   "nulles": 0.46875,
+   "score": 0.421875,
+   "victoires": 0.1875
+  },
+  "C3|C24_12M4": {
+   "defaites": 0.359375,
+   "nulles": 0.6171875,
+   "score": 0.33203125,
+   "victoires": 0.0234375
+  },
+  "C3|C241": {
+   "defaites": 0.3359375,
+   "nulles": 0.296875,
+   "score": 0.515625,
+   "victoires": 0.3671875
+  },
+  "C3|C242": {
+   "defaites": 0.5390625,
+   "nulles": 0.3828125,
+   "score": 0.26953125,
+   "victoires": 0.078125
+  },
+  "C3|C243": {
+   "defaites": 0.6640625,
+   "nulles": 0.3125,
+   "score": 0.1796875,
+   "victoires": 0.0234375
+  },
+  "C3|C244": {
+   "defaites": 0.8984375,
+   "nulles": 0.1015625,
+   "score": 0.05078125,
+   "victoires": 0.0
+  },
+  "C4|C24_12M1": {
+   "defaites": 0.1953125,
+   "nulles": 0.7578125,
+   "score": 0.42578125,
+   "victoires": 0.046875
+  },
+  "C4|C24_12M2": {
+   "defaites": 0.4140625,
+   "nulles": 0.4765625,
+   "score": 0.34765625,
+   "victoires": 0.109375
+  },
+  "C4|C24_12M3": {
+   "defaites": 0.2109375,
+   "nulles": 0.4609375,
+   "score": 0.55859375,
+   "victoires": 0.328125
+  },
+  "C4|C24_12M4": {
+   "defaites": 0.5234375,
+   "nulles": 0.3125,
+   "score": 0.3203125,
+   "victoires": 0.1640625
+  },
+  "C4|C241": {
+   "defaites": 0.453125,
+   "nulles": 0.515625,
+   "score": 0.2890625,
+   "victoires": 0.03125
+  },
+  "C4|C242": {
+   "defaites": 0.6875,
+   "nulles": 0.1953125,
+   "score": 0.21484375,
+   "victoires": 0.1171875
+  },
+  "C4|C243": {
+   "defaites": 0.53125,
+   "nulles": 0.390625,
+   "score": 0.2734375,
+   "victoires": 0.078125
+  },
+  "C4|C244": {
+   "defaites": 0.390625,
+   "nulles": 0.6015625,
+   "score": 0.30859375,
+   "victoires": 0.0078125
+  },
+  "C24_12M1|C24_12M2": {
+   "defaites": 0.1328125,
+   "nulles": 0.640625,
+   "score": 0.546875,
+   "victoires": 0.2265625
+  },
+  "C24_12M1|C24_12M3": {
+   "defaites": 0.15625,
+   "nulles": 0.4921875,
+   "score": 0.59765625,
+   "victoires": 0.3515625
+  },
+  "C24_12M1|C24_12M4": {
+   "defaites": 0.1640625,
+   "nulles": 0.7421875,
+   "score": 0.46484375,
+   "victoires": 0.09375
+  },
+  "C24_12M1|C241": {
+   "defaites": 0.328125,
+   "nulles": 0.609375,
+   "score": 0.3671875,
+   "victoires": 0.0625
+  },
+  "C24_12M1|C242": {
+   "defaites": 0.625,
+   "nulles": 0.25,
+   "score": 0.25,
+   "victoires": 0.125
+  },
+  "C24_12M1|C243": {
+   "defaites": 0.453125,
+   "nulles": 0.484375,
+   "score": 0.3046875,
+   "victoires": 0.0625
+  },
+  "C24_12M1|C244": {
+   "defaites": 0.5078125,
+   "nulles": 0.375,
+   "score": 0.3046875,
+   "victoires": 0.1171875
+  },
+  "C24_12M2|C24_12M3": {
+   "defaites": 0.4765625,
+   "nulles": 0.5,
+   "score": 0.2734375,
+   "victoires": 0.0234375
+  },
+  "C24_12M2|C24_12M4": {
+   "defaites": 0.703125,
+   "nulles": 0.2578125,
+   "score": 0.16796875,
+   "victoires": 0.0390625
+  },
+  "C24_12M2|C241": {
+   "defaites": 0.5078125,
+   "nulles": 0.4453125,
+   "score": 0.26953125,
+   "victoires": 0.046875
+  },
+  "C24_12M2|C242": {
+   "defaites": 0.5078125,
+   "nulles": 0.3046875,
+   "score": 0.33984375,
+   "victoires": 0.1875
+  },
+  "C24_12M2|C243": {
+   "defaites": 0.28125,
+   "nulles": 0.703125,
+   "score": 0.3671875,
+   "victoires": 0.015625
+  },
+  "C24_12M2|C244": {
+   "defaites": 0.546875,
+   "nulles": 0.4296875,
+   "score": 0.23828125,
+   "victoires": 0.0234375
+  },
+  "C24_12M3|C24_12M4": {
+   "defaites": 0.140625,
+   "nulles": 0.4609375,
+   "score": 0.62890625,
+   "victoires": 0.3984375
+  },
+  "C24_12M3|C241": {
+   "defaites": 0.5234375,
+   "nulles": 0.4375,
+   "score": 0.2578125,
+   "victoires": 0.0390625
+  },
+  "C24_12M3|C242": {
+   "defaites": 0.46875,
+   "nulles": 0.4453125,
+   "score": 0.30859375,
+   "victoires": 0.0859375
+  },
+  "C24_12M3|C243": {
+   "defaites": 0.46875,
+   "nulles": 0.5,
+   "score": 0.28125,
+   "victoires": 0.03125
+  },
+  "C24_12M3|C244": {
+   "defaites": 0.734375,
+   "nulles": 0.2265625,
+   "score": 0.15234375,
+   "victoires": 0.0390625
+  },
+  "C24_12M4|C241": {
+   "defaites": 0.71875,
+   "nulles": 0.28125,
+   "score": 0.140625,
+   "victoires": 0.0
+  },
+  "C24_12M4|C242": {
+   "defaites": 0.15625,
+   "nulles": 0.7265625,
+   "score": 0.48046875,
+   "victoires": 0.1171875
+  },
+  "C24_12M4|C243": {
+   "defaites": 0.7265625,
+   "nulles": 0.2421875,
+   "score": 0.15234375,
+   "victoires": 0.03125
+  },
+  "C24_12M4|C244": {
+   "defaites": 0.3515625,
+   "nulles": 0.046875,
+   "score": 0.625,
+   "victoires": 0.6015625
+  },
+  "C241|C242": {
+   "defaites": 0.265625,
+   "nulles": 0.421875,
+   "score": 0.5234375,
+   "victoires": 0.3125
+  },
+  "C241|C243": {
+   "defaites": 0.375,
+   "nulles": 0.4140625,
+   "score": 0.41796875,
+   "victoires": 0.2109375
+  },
+  "C241|C244": {
+   "defaites": 0.5078125,
+   "nulles": 0.46875,
+   "score": 0.2578125,
+   "victoires": 0.0234375
+  },
+  "C242|C243": {
+   "defaites": 0.546875,
+   "nulles": 0.421875,
+   "score": 0.2421875,
+   "victoires": 0.03125
+  },
+  "C242|C244": {
+   "defaites": 0.6328125,
+   "nulles": 0.1875,
+   "score": 0.2734375,
+   "victoires": 0.1796875
+  },
+  "C243|C244": {
+   "defaites": 0.6484375,
+   "nulles": 0.203125,
+   "score": 0.25,
+   "victoires": 0.1484375
+  }
+ }
+}

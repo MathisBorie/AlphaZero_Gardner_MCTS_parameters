@@ -1,0 +1,25 @@
+{
+ "ancres": {
+  "PRINCN_b12M_s0": {
+   "aleatoire": {
+    "defaites": 0.0,
+    "nulles": 0.09375,
+    "score": 0.953125,
+    "victoires": 0.90625
+   },
+   "glouton": {
+    "defaites": 0.0234375,
+    "nulles": 0.08203125,
+    "score": 0.935546875,
+    "victoires": 0.89453125
+   },
+   "pgx": {
+    "defaites": 0.4375,
+    "nulles": 0.296875,
+    "score": 0.4140625,
+    "victoires": 0.265625
+   }
+  }
+ },
+ "croise": {}
+}

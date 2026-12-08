@@ -1,0 +1,9 @@
+[
+ {
+  "id": "PRINC_SP_AZ_b8M_s3_gpu",
+  "statut": "entrainee",
+  "minutes": 34.034815649191536,
+  "gpu": true,
+  "plateforme": "modal-T4"
+ }
+]

@@ -1,0 +1,25 @@
+{
+ "ancres": {
+  "MIX_b6M_s0": {
+   "aleatoire": {
+    "defaites": 0.015625,
+    "nulles": 0.33984375,
+    "score": 0.814453125,
+    "victoires": 0.64453125
+   },
+   "glouton": {
+    "defaites": 0.2109375,
+    "nulles": 0.47265625,
+    "score": 0.552734375,
+    "victoires": 0.31640625
+   },
+   "pgx": {
+    "defaites": 0.58203125,
+    "nulles": 0.34375,
+    "score": 0.24609375,
+    "victoires": 0.07421875
+   }
+  }
+ },
+ "croise": {}
+}

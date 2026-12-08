@@ -1,0 +1,30 @@
+[C_STAB] parts maximales ['0.375', '0.375', '0.375', '0.375']
+[C_STAB   0.0 min |  0.00 M] agent 0 : aléatoire 50%  glouton 7%
+[C_STAB   0.0 min |  0.00 M] agent 1 : aléatoire 47%  glouton 9%
+[C_STAB   0.0 min |  0.00 M] agent 2 : aléatoire 47%  glouton 9%
+[C_STAB   0.0 min |  0.00 M] agent 3 : aléatoire 51%  glouton 10%
+E1207 02:26:19.077066     151 slow_operation_alarm.cc:73] 
+********************************
+[Compiling module jit_iteration for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1207 02:30:33.817392     139 slow_operation_alarm.cc:140] The operation took 6m14.740420918s
+
+********************************
+[Compiling module jit_iteration for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+[C_STAB] compilation + 1re itération : 858.2 s
+[C_STAB] point de contrôle 0.5 M (507,904 coups, 25.5 min), représentant 0
+   it 62 | entropie [1.31, 1.35, 1.46, 1.31] | KL 0.0286 | débit 458 coups/s
+[C_STAB  37.5 min |  1.02 M] agent 0 : aléatoire 79%  glouton 63%
+[C_STAB  37.5 min |  1.02 M] agent 1 : aléatoire 79%  glouton 66%
+[C_STAB  37.5 min |  1.02 M] agent 2 : aléatoire 80%  glouton 61%
+[C_STAB  37.5 min |  1.02 M] agent 3 : aléatoire 80%  glouton 64%
+[C_STAB  42.2 min |  1.02 M] agent 0 : aléatoire 79%  glouton 56%
+[C_STAB  42.2 min |  1.02 M] agent 1 : aléatoire 82%  glouton 60%
+[C_STAB  42.2 min |  1.02 M] agent 2 : aléatoire 82%  glouton 58%
+[C_STAB  42.2 min |  1.02 M] agent 3 : aléatoire 81%  glouton 70%
+[C_STAB] fini en 42.2 min, représentant : agent 1
+modèle Pgx chargé
+2 agents
+SMOKE_TPU_CSTAB {'aleatoire': '82%', 'glouton': '61%', 'pgx': '18%'}
+pt_0.5M {'aleatoire': '69%', 'glouton': '23%', 'pgx': '16%'}

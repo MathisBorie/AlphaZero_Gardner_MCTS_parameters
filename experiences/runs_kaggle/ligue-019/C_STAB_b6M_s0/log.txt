@@ -1,0 +1,58 @@
+[C_STAB] parts maximales ['0.375', '0.375', '0.375', '0.375']
+[C_STAB   0.0 min |  0.00 M] agent 0 : aléatoire 50%  glouton 7%
+[C_STAB   0.0 min |  0.00 M] agent 1 : aléatoire 47%  glouton 9%
+[C_STAB   0.0 min |  0.00 M] agent 2 : aléatoire 47%  glouton 9%
+[C_STAB   0.0 min |  0.00 M] agent 3 : aléatoire 51%  glouton 10%
+E1205 04:47:09.277479      56 slow_operation_alarm.cc:73] 
+********************************
+[Compiling module jit_iteration for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1205 04:55:55.698572      44 slow_operation_alarm.cc:140] The operation took 10m46.421190486s
+
+********************************
+[Compiling module jit_iteration for CPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+[C_STAB] compilation + 1re itération : 1378.6 s
+   it 62 | entropie [1.31, 1.35, 1.46, 1.31] | KL 0.0286 | débit 278 coups/s
+[C_STAB  60.8 min |  1.02 M] agent 0 : aléatoire 79%  glouton 63%
+[C_STAB  60.8 min |  1.02 M] agent 1 : aléatoire 79%  glouton 66%
+[C_STAB  60.8 min |  1.02 M] agent 2 : aléatoire 80%  glouton 61%
+[C_STAB  60.8 min |  1.02 M] agent 3 : aléatoire 80%  glouton 64%
+   it 123 | entropie [1.03, 1.01, 1.06, 1.07] | KL 0.0499 | débit 341 coups/s
+[C_STAB 105.5 min |  2.02 M] agent 0 : aléatoire 81%  glouton 48%
+[C_STAB 105.5 min |  2.02 M] agent 1 : aléatoire 81%  glouton 46%
+[C_STAB 105.5 min |  2.02 M] agent 2 : aléatoire 80%  glouton 71%
+[C_STAB 105.5 min |  2.02 M] agent 3 : aléatoire 79%  glouton 49%
+   it 184 | entropie [0.69, 0.72, 0.89, 0.76] | KL 0.0786 | débit 370 coups/s
+[C_STAB 149.6 min |  3.01 M] agent 0 : aléatoire 79%  glouton 56%
+[C_STAB 149.6 min |  3.01 M] agent 1 : aléatoire 77%  glouton 48%
+[C_STAB 149.6 min |  3.01 M] agent 2 : aléatoire 77%  glouton 58%
+[C_STAB 149.6 min |  3.01 M] agent 3 : aléatoire 84%  glouton 60%
+[C_STAB] PBT à 4.01 M : agent 2 (0.42) <- agent 3 (0.55)
+   it 245 | entropie [0.59, 0.52, 0.62, 0.6] | KL 0.0835 | débit 386 coups/s
+[C_STAB 193.5 min |  4.01 M] agent 0 : aléatoire 82%  glouton 64%
+[C_STAB 193.5 min |  4.01 M] agent 1 : aléatoire 82%  glouton 63%
+[C_STAB 193.5 min |  4.01 M] agent 2 : aléatoire 82%  glouton 63%
+[C_STAB 193.5 min |  4.01 M] agent 3 : aléatoire 81%  glouton 61%
+   it 306 | entropie [0.54, 0.61, 0.57, 0.53] | KL 0.1071 | débit 395 coups/s
+[C_STAB 236.3 min |  5.01 M] agent 0 : aléatoire 80%  glouton 72%
+[C_STAB 236.3 min |  5.01 M] agent 1 : aléatoire 86%  glouton 77%
+[C_STAB 236.3 min |  5.01 M] agent 2 : aléatoire 83%  glouton 70%
+[C_STAB 236.3 min |  5.01 M] agent 3 : aléatoire 84%  glouton 73%
+   it 367 | entropie [0.43, 0.42, 0.51, 0.54] | KL 0.1223 | débit 402 coups/s
+[C_STAB 279.1 min |  6.01 M] agent 0 : aléatoire 82%  glouton 75%
+[C_STAB 279.1 min |  6.01 M] agent 1 : aléatoire 81%  glouton 75%
+[C_STAB 279.1 min |  6.01 M] agent 2 : aléatoire 84%  glouton 78%
+[C_STAB 279.1 min |  6.01 M] agent 3 : aléatoire 85%  glouton 75%
+[C_STAB 283.6 min |  6.01 M] agent 0 : aléatoire 83%  glouton 76%
+[C_STAB 283.6 min |  6.01 M] agent 1 : aléatoire 80%  glouton 71%
+[C_STAB 283.6 min |  6.01 M] agent 2 : aléatoire 85%  glouton 78%
+[C_STAB 283.6 min |  6.01 M] agent 3 : aléatoire 81%  glouton 74%
+[C_STAB] fini en 283.6 min, représentant : agent 3
+[X] parts maximales ['0.500']
+[X] compilation + 1re itération : 51.8 s
+[X] fini en 42.6 min, représentant : agent 0
+exploiteur vs /kaggle/working/C_STAB_b6M_s0/final.pkl[3] : 95% (V93%/N3%/D4%)
+modèle Pgx chargé
+1 agents
+C_STAB_b6M_s0 {'aleatoire': '83%', 'glouton': '75%', 'pgx': '41%'}

@@ -1,0 +1,66 @@
+[C] parts maximales ['0.250', '0.250', '0.250', '0.250']
+[C   0.0 min |  0.00 M] agent 0 : aléatoire 50%  glouton 7%
+[C   0.0 min |  0.00 M] agent 1 : aléatoire 47%  glouton 9%
+[C   0.0 min |  0.00 M] agent 2 : aléatoire 47%  glouton 9%
+[C   0.0 min |  0.00 M] agent 3 : aléatoire 51%  glouton 10%
+[C] compilation + 1re itération : 100.0 s
+   it 62 | entropie [0.46, 0.42, 0.75, 0.78] | KL 0.0067 | débit 6,781 coups/s
+[C   2.5 min |  1.02 M] agent 0 : aléatoire 77%  glouton 28%
+[C   2.5 min |  1.02 M] agent 1 : aléatoire 85%  glouton 80%
+[C   2.5 min |  1.02 M] agent 2 : aléatoire 76%  glouton 32%
+[C   2.5 min |  1.02 M] agent 3 : aléatoire 80%  glouton 36%
+[C] point de contrôle 1 M (1,015,808 coups, 2.7 min), représentant 3
+   it 123 | entropie [0.29, 0.38, 0.44, 0.4] | KL 0.0065 | débit 10,109 coups/s
+[C   3.6 min |  2.02 M] agent 0 : aléatoire 79%  glouton 22%
+[C   3.6 min |  2.02 M] agent 1 : aléatoire 84%  glouton 39%
+[C   3.6 min |  2.02 M] agent 2 : aléatoire 84%  glouton 51%
+[C   3.6 min |  2.02 M] agent 3 : aléatoire 80%  glouton 55%
+[C] point de contrôle 2 M (2,015,232 coups, 3.9 min), représentant 0
+   it 184 | entropie [0.27, 0.41, 0.41, 0.28] | KL 0.0092 | débit 12,162 coups/s
+[C   4.8 min |  3.01 M] agent 0 : aléatoire 80%  glouton 24%
+[C   4.8 min |  3.01 M] agent 1 : aléatoire 82%  glouton 32%
+[C   4.8 min |  3.01 M] agent 2 : aléatoire 79%  glouton 21%
+[C   4.8 min |  3.01 M] agent 3 : aléatoire 84%  glouton 35%
+   it 245 | entropie [0.31, 0.34, 0.28, 0.2] | KL 0.0089 | débit 13,549 coups/s
+[C   5.8 min |  4.01 M] agent 0 : aléatoire 80%  glouton 64%
+[C   5.8 min |  4.01 M] agent 1 : aléatoire 86%  glouton 41%
+[C   5.8 min |  4.01 M] agent 2 : aléatoire 76%  glouton 32%
+[C   5.8 min |  4.01 M] agent 3 : aléatoire 84%  glouton 36%
+[C] point de contrôle 4 M (4,014,080 coups, 6.1 min), représentant 0
+   it 306 | entropie [0.25, 0.27, 0.22, 0.21] | KL 0.0065 | débit 14,540 coups/s
+[C   6.9 min |  5.01 M] agent 0 : aléatoire 87%  glouton 73%
+[C   6.9 min |  5.01 M] agent 1 : aléatoire 83%  glouton 46%
+[C   6.9 min |  5.01 M] agent 2 : aléatoire 79%  glouton 38%
+[C   6.9 min |  5.01 M] agent 3 : aléatoire 86%  glouton 39%
+   it 367 | entropie [0.27, 0.22, 0.26, 0.22] | KL 0.0086 | débit 15,289 coups/s
+[C   8.0 min |  6.01 M] agent 0 : aléatoire 86%  glouton 55%
+[C   8.0 min |  6.01 M] agent 1 : aléatoire 86%  glouton 40%
+[C   8.0 min |  6.01 M] agent 2 : aléatoire 78%  glouton 30%
+[C   8.0 min |  6.01 M] agent 3 : aléatoire 79%  glouton 33%
+   it 428 | entropie [0.21, 0.29, 0.32, 0.22] | KL 0.0077 | débit 15,874 coups/s
+[C   9.0 min |  7.01 M] agent 0 : aléatoire 84%  glouton 68%
+[C   9.0 min |  7.01 M] agent 1 : aléatoire 83%  glouton 43%
+[C   9.0 min |  7.01 M] agent 2 : aléatoire 78%  glouton 30%
+[C   9.0 min |  7.01 M] agent 3 : aléatoire 82%  glouton 39%
+   it 489 | entropie [0.25, 0.22, 0.27, 0.22] | KL 0.0074 | débit 16,346 coups/s
+[C  10.1 min |  8.01 M] agent 0 : aléatoire 86%  glouton 67%
+[C  10.1 min |  8.01 M] agent 1 : aléatoire 83%  glouton 44%
+[C  10.1 min |  8.01 M] agent 2 : aléatoire 81%  glouton 34%
+[C  10.1 min |  8.01 M] agent 3 : aléatoire 77%  glouton 34%
+[C] point de contrôle 8 M (8,011,776 coups, 10.4 min), représentant 2
+[C  10.4 min |  8.01 M] agent 0 : aléatoire 88%  glouton 61%
+[C  10.4 min |  8.01 M] agent 1 : aléatoire 84%  glouton 39%
+[C  10.4 min |  8.01 M] agent 2 : aléatoire 80%  glouton 38%
+[C  10.4 min |  8.01 M] agent 3 : aléatoire 78%  glouton 37%
+[C] fini en 10.4 min, représentant : agent 2
+[X] parts maximales ['0.500']
+[X] compilation + 1re itération : 36.1 s
+[X] fini en 1.6 min, représentant : agent 0
+exploiteur vs /kaggle/working/C_b8M_s0_gpu/final.pkl[2] : 100% (V100%/N0%/D0%)
+modèle Pgx chargé
+5 agents
+C_b8M_s0_gpu {'aleatoire': '82%', 'glouton': '39%', 'pgx': '21%'}
+pt_1M {'aleatoire': '78%', 'glouton': '38%', 'pgx': '21%'}
+pt_2M {'aleatoire': '77%', 'glouton': '23%', 'pgx': '29%'}
+pt_4M {'aleatoire': '85%', 'glouton': '62%', 'pgx': '24%'}
+pt_8M {'aleatoire': '83%', 'glouton': '39%', 'pgx': '23%'}

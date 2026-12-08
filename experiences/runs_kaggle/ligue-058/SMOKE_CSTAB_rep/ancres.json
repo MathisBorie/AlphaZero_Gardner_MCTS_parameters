@@ -1,0 +1,25 @@
+{
+ "ancres": {
+  "SMOKE_CSTAB_rep": {
+   "aleatoire": {
+    "defaites": 0.06640625,
+    "nulles": 0.64453125,
+    "score": 0.611328125,
+    "victoires": 0.2890625
+   },
+   "glouton": {
+    "defaites": 0.7265625,
+    "nulles": 0.265625,
+    "score": 0.140625,
+    "victoires": 0.0078125
+   },
+   "pgx": {
+    "defaites": 0.63671875,
+    "nulles": 0.359375,
+    "score": 0.18359375,
+    "victoires": 0.00390625
+   }
+  }
+ },
+ "croise": {}
+}

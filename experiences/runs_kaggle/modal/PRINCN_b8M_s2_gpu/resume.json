@@ -1,0 +1,15 @@
+{
+ "variante": "PRINCN",
+ "graine": 2,
+ "budget": 8000000.0,
+ "minutes": 8.434122304733332,
+ "roles": [
+  "principal",
+  "aide",
+  "aide",
+  "aide"
+ ],
+ "representant": 0,
+ "round_robin": {},
+ "debit": 20852.791383412412
+}

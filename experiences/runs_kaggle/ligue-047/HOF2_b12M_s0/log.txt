@@ -1,0 +1,31 @@
+[HOF2] parts maximales ['0.438', '0.438']
+[HOF2   0.0 min |  6.00 M] agent 0 : aléatoire 86%  glouton 66%
+[HOF2   0.0 min |  6.00 M] agent 1 : aléatoire 80%  glouton 52%
+   it 428 | entropie [0.33, 0.29] | KL 0.0160 | débit 3,581 coups/s
+[HOF2  32.7 min |  7.02 M] agent 0 : aléatoire 85%  glouton 57%
+[HOF2  32.7 min |  7.02 M] agent 1 : aléatoire 80%  glouton 59%
+   it 489 | entropie [0.36, 0.32] | KL 0.0155 | débit 2,315 coups/s
+[HOF2  60.1 min |  8.02 M] agent 0 : aléatoire 84%  glouton 77%
+[HOF2  60.1 min |  8.02 M] agent 1 : aléatoire 81%  glouton 57%
+   it 550 | entropie [0.28, 0.28] | KL 0.0253 | débit 1,800 coups/s
+[HOF2  88.7 min |  9.01 M] agent 0 : aléatoire 84%  glouton 71%
+[HOF2  88.7 min |  9.01 M] agent 1 : aléatoire 82%  glouton 64%
+   it 611 | entropie [0.37, 0.35] | KL 0.0155 | débit 1,537 coups/s
+[HOF2 116.0 min | 10.01 M] agent 0 : aléatoire 84%  glouton 73%
+[HOF2 116.0 min | 10.01 M] agent 1 : aléatoire 82%  glouton 71%
+   it 672 | entropie [0.32, 0.32] | KL 0.0200 | débit 1,345 coups/s
+[HOF2 146.1 min | 11.01 M] agent 0 : aléatoire 82%  glouton 79%
+[HOF2 146.1 min | 11.01 M] agent 1 : aléatoire 81%  glouton 79%
+   it 733 | entropie [0.39, 0.41] | KL 0.0147 | débit 1,218 coups/s
+[HOF2 176.6 min | 12.01 M] agent 0 : aléatoire 86%  glouton 83%
+[HOF2 176.6 min | 12.01 M] agent 1 : aléatoire 84%  glouton 82%
+[HOF2 178.8 min | 12.01 M] agent 0 : aléatoire 84%  glouton 81%
+[HOF2 178.8 min | 12.01 M] agent 1 : aléatoire 83%  glouton 84%
+[HOF2] fini en 178.8 min, représentant : agent 0
+[X] parts maximales ['0.500']
+[X] compilation + 1re itération : 56.8 s
+[X] fini en 44.4 min, représentant : agent 0
+exploiteur vs /kaggle/working/HOF2_b12M_s0/final.pkl[0] : 100% (V100%/N0%/D0%)
+modèle Pgx chargé
+1 agents
+HOF2_b12M_s0 {'aleatoire': '81%', 'glouton': '80%', 'pgx': '26%'}

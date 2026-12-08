@@ -1,0 +1,52 @@
+{
+ "variante": "C_PBT",
+ "graine": 0,
+ "budget": 6000000.0,
+ "minutes": 226.73808324890004,
+ "roles": [
+  "membre",
+  "membre",
+  "membre",
+  "membre"
+ ],
+ "representant": 2,
+ "round_robin": {
+  "0|1": {
+   "defaites": 0.0390625,
+   "nulles": 0.75,
+   "score": 0.5859375,
+   "victoires": 0.2109375
+  },
+  "0|2": {
+   "defaites": 0.390625,
+   "nulles": 0.3359375,
+   "score": 0.44140625,
+   "victoires": 0.2734375
+  },
+  "0|3": {
+   "defaites": 0.1015625,
+   "nulles": 0.6953125,
+   "score": 0.55078125,
+   "victoires": 0.203125
+  },
+  "1|2": {
+   "defaites": 0.40625,
+   "nulles": 0.390625,
+   "score": 0.3984375,
+   "victoires": 0.203125
+  },
+  "1|3": {
+   "defaites": 0.4921875,
+   "nulles": 0.0,
+   "score": 0.5078125,
+   "victoires": 0.5078125
+  },
+  "2|3": {
+   "defaites": 0.1796875,
+   "nulles": 0.5,
+   "score": 0.5703125,
+   "victoires": 0.3203125
+  }
+ },
+ "debit": 552.1597283190681
+}

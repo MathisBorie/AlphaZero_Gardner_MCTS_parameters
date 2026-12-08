@@ -1,0 +1,25 @@
+{
+ "ancres": {
+  "PRINCMIX_b6M_s0": {
+   "aleatoire": {
+    "defaites": 0.00390625,
+    "nulles": 0.1796875,
+    "score": 0.90625,
+    "victoires": 0.81640625
+   },
+   "glouton": {
+    "defaites": 0.0859375,
+    "nulles": 0.28125,
+    "score": 0.7734375,
+    "victoires": 0.6328125
+   },
+   "pgx": {
+    "defaites": 0.6171875,
+    "nulles": 0.33203125,
+    "score": 0.216796875,
+    "victoires": 0.05078125
+   }
+  }
+ },
+ "croise": {}
+}

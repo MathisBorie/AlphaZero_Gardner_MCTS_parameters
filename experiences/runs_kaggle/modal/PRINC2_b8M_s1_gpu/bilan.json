@@ -1,0 +1,9 @@
+[
+ {
+  "id": "PRINC2_b8M_s1_gpu",
+  "statut": "finie",
+  "minutes": 10.39615672826767,
+  "gpu": true,
+  "plateforme": "modal-T4"
+ }
+]

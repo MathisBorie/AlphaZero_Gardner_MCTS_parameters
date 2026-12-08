@@ -1,0 +1,24 @@
+[BPFSP] parts maximales ['0.875']
+[BPFSP   0.0 min |  0.00 M] agent 0 : aléatoire 49%  glouton 9%
+[BPFSP] compilation + 1re itération : 208.6 s
+   it 62 | entropie [0.69] | KL 0.0194 | débit 559 coups/s
+[BPFSP  30.3 min |  1.02 M] agent 0 : aléatoire 88%  glouton 80%
+   it 123 | entropie [0.51] | KL 0.0176 | débit 588 coups/s
+[BPFSP  58.5 min |  2.02 M] agent 0 : aléatoire 86%  glouton 68%
+   it 184 | entropie [0.48] | KL 0.0183 | débit 598 coups/s
+[BPFSP  86.6 min |  3.01 M] agent 0 : aléatoire 88%  glouton 79%
+   it 245 | entropie [0.53] | KL 0.0204 | débit 604 coups/s
+[BPFSP 114.9 min |  4.01 M] agent 0 : aléatoire 84%  glouton 66%
+   it 306 | entropie [0.47] | KL 0.0242 | débit 607 coups/s
+[BPFSP 143.2 min |  5.01 M] agent 0 : aléatoire 86%  glouton 77%
+   it 367 | entropie [0.48] | KL 0.0210 | débit 609 coups/s
+[BPFSP 171.4 min |  6.01 M] agent 0 : aléatoire 85%  glouton 86%
+[BPFSP 172.5 min |  6.01 M] agent 0 : aléatoire 86%  glouton 83%
+[BPFSP] fini en 172.5 min, représentant : agent 0
+[X] parts maximales ['0.500']
+[X] compilation + 1re itération : 49.2 s
+[X] fini en 40.7 min, représentant : agent 0
+exploiteur vs /kaggle/working/BPFSP_b6M_s0/final.pkl[0] : 100% (V100%/N0%/D0%)
+modèle Pgx chargé
+1 agents
+BPFSP_b6M_s0 {'aleatoire': '86%', 'glouton': '86%', 'pgx': '42%'}

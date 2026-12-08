@@ -1,0 +1,56 @@
+[PRINC2] parts maximales ['0.812', '0.062', '0.062']
+[PRINC2   0.0 min |  0.00 M] agent 0 : aléatoire 51%  glouton 12%
+[PRINC2   0.0 min |  0.00 M] agent 1 : aléatoire 52%  glouton 11%
+[PRINC2   0.0 min |  0.00 M] agent 2 : aléatoire 50%  glouton 12%
+[PRINC2] compilation + 1re itération : 68.3 s
+   it 62 | entropie [0.59, 0.57, 0.47] | KL 0.0089 | débit 9,438 coups/s
+[PRINC2   1.8 min |  1.02 M] agent 0 : aléatoire 89%  glouton 59%
+[PRINC2   1.8 min |  1.02 M] agent 1 : aléatoire 88%  glouton 61%
+[PRINC2   1.8 min |  1.02 M] agent 2 : aléatoire 63%  glouton 17%
+[PRINC2] point de contrôle 1 M (1,015,808 coups, 2.0 min), représentant 0
+   it 123 | entropie [0.44, 0.28, 0.38] | KL 0.0106 | débit 13,745 coups/s
+[PRINC2   2.6 min |  2.02 M] agent 0 : aléatoire 85%  glouton 60%
+[PRINC2   2.6 min |  2.02 M] agent 1 : aléatoire 86%  glouton 68%
+[PRINC2   2.6 min |  2.02 M] agent 2 : aléatoire 82%  glouton 66%
+[PRINC2] point de contrôle 2 M (2,015,232 coups, 2.8 min), représentant 0
+   it 184 | entropie [0.39, 0.28, 0.37] | KL 0.0114 | débit 16,220 coups/s
+[PRINC2   3.5 min |  3.01 M] agent 0 : aléatoire 90%  glouton 70%
+[PRINC2   3.5 min |  3.01 M] agent 1 : aléatoire 87%  glouton 67%
+[PRINC2   3.5 min |  3.01 M] agent 2 : aléatoire 83%  glouton 48%
+   it 245 | entropie [0.43, 0.37, 0.34] | KL 0.0100 | débit 17,822 coups/s
+[PRINC2   4.3 min |  4.01 M] agent 0 : aléatoire 88%  glouton 68%
+[PRINC2   4.3 min |  4.01 M] agent 1 : aléatoire 91%  glouton 67%
+[PRINC2   4.3 min |  4.01 M] agent 2 : aléatoire 85%  glouton 70%
+[PRINC2] point de contrôle 4 M (4,014,080 coups, 4.4 min), représentant 0
+   it 306 | entropie [0.53, 0.22, 0.34] | KL 0.0105 | débit 18,951 coups/s
+[PRINC2   5.1 min |  5.01 M] agent 0 : aléatoire 85%  glouton 79%
+[PRINC2   5.1 min |  5.01 M] agent 1 : aléatoire 84%  glouton 82%
+[PRINC2   5.1 min |  5.01 M] agent 2 : aléatoire 88%  glouton 64%
+   it 367 | entropie [0.43, 0.44, 0.38] | KL 0.0103 | débit 19,786 coups/s
+[PRINC2   5.8 min |  6.01 M] agent 0 : aléatoire 89%  glouton 84%
+[PRINC2   5.8 min |  6.01 M] agent 1 : aléatoire 89%  glouton 86%
+[PRINC2   5.8 min |  6.01 M] agent 2 : aléatoire 88%  glouton 71%
+   it 428 | entropie [0.29, 0.32, 0.3] | KL 0.0128 | débit 20,436 coups/s
+[PRINC2   6.6 min |  7.01 M] agent 0 : aléatoire 88%  glouton 91%
+[PRINC2   6.6 min |  7.01 M] agent 1 : aléatoire 92%  glouton 88%
+[PRINC2   6.6 min |  7.01 M] agent 2 : aléatoire 80%  glouton 88%
+   it 489 | entropie [0.41, 0.25, 0.26] | KL 0.0101 | débit 20,953 coups/s
+[PRINC2   7.4 min |  8.01 M] agent 0 : aléatoire 90%  glouton 85%
+[PRINC2   7.4 min |  8.01 M] agent 1 : aléatoire 88%  glouton 88%
+[PRINC2   7.4 min |  8.01 M] agent 2 : aléatoire 86%  glouton 78%
+[PRINC2] point de contrôle 8 M (8,011,776 coups, 7.5 min), représentant 0
+[PRINC2   7.5 min |  8.01 M] agent 0 : aléatoire 87%  glouton 92%
+[PRINC2   7.5 min |  8.01 M] agent 1 : aléatoire 89%  glouton 91%
+[PRINC2   7.5 min |  8.01 M] agent 2 : aléatoire 88%  glouton 80%
+[PRINC2] fini en 7.5 min, représentant : agent 0
+[X] parts maximales ['0.500']
+[X] compilation + 1re itération : 28.2 s
+[X] fini en 1.3 min, représentant : agent 0
+exploiteur vs /runs/PRINC2_b8M_s2_gpu/final.pkl[0] : 97% (V96%/N2%/D2%)
+modèle Pgx chargé
+5 agents
+PRINC2_b8M_s2_gpu {'aleatoire': '90%', 'glouton': '89%', 'pgx': '44%'}
+pt_1M {'aleatoire': '88%', 'glouton': '68%', 'pgx': '26%'}
+pt_2M {'aleatoire': '84%', 'glouton': '62%', 'pgx': '14%'}
+pt_4M {'aleatoire': '90%', 'glouton': '68%', 'pgx': '33%'}
+pt_8M {'aleatoire': '90%', 'glouton': '89%', 'pgx': '44%'}

@@ -1,0 +1,25 @@
+{
+ "ancres": {
+  "C_ADAPT_b6M_s0": {
+   "aleatoire": {
+    "defaites": 0.04296875,
+    "nulles": 0.2421875,
+    "score": 0.8359375,
+    "victoires": 0.71484375
+   },
+   "glouton": {
+    "defaites": 0.15625,
+    "nulles": 0.20703125,
+    "score": 0.740234375,
+    "victoires": 0.63671875
+   },
+   "pgx": {
+    "defaites": 0.68359375,
+    "nulles": 0.3125,
+    "score": 0.16015625,
+    "victoires": 0.00390625
+   }
+  }
+ },
+ "croise": {}
+}

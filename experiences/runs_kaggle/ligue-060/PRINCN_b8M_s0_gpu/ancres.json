@@ -1,0 +1,105 @@
+{
+ "ancres": {
+  "PRINCN_b8M_s0_gpu": {
+   "aleatoire": {
+    "defaites": 0.0,
+    "nulles": 0.14453125,
+    "score": 0.927734375,
+    "victoires": 0.85546875
+   },
+   "glouton": {
+    "defaites": 0.0625,
+    "nulles": 0.21875,
+    "score": 0.828125,
+    "victoires": 0.71875
+   },
+   "pgx": {
+    "defaites": 0.375,
+    "nulles": 0.37109375,
+    "score": 0.439453125,
+    "victoires": 0.25390625
+   }
+  },
+  "pt_1M": {
+   "aleatoire": {
+    "defaites": 0.0,
+    "nulles": 0.28125,
+    "score": 0.859375,
+    "victoires": 0.71875
+   },
+   "glouton": {
+    "defaites": 0.3125,
+    "nulles": 0.49609375,
+    "score": 0.439453125,
+    "victoires": 0.19140625
+   },
+   "pgx": {
+    "defaites": 0.50390625,
+    "nulles": 0.34765625,
+    "score": 0.322265625,
+    "victoires": 0.1484375
+   }
+  },
+  "pt_2M": {
+   "aleatoire": {
+    "defaites": 0.00390625,
+    "nulles": 0.16796875,
+    "score": 0.912109375,
+    "victoires": 0.828125
+   },
+   "glouton": {
+    "defaites": 0.20703125,
+    "nulles": 0.26171875,
+    "score": 0.662109375,
+    "victoires": 0.53125
+   },
+   "pgx": {
+    "defaites": 0.54296875,
+    "nulles": 0.30078125,
+    "score": 0.306640625,
+    "victoires": 0.15625
+   }
+  },
+  "pt_4M": {
+   "aleatoire": {
+    "defaites": 0.00390625,
+    "nulles": 0.16796875,
+    "score": 0.912109375,
+    "victoires": 0.828125
+   },
+   "glouton": {
+    "defaites": 0.234375,
+    "nulles": 0.2890625,
+    "score": 0.62109375,
+    "victoires": 0.4765625
+   },
+   "pgx": {
+    "defaites": 0.46875,
+    "nulles": 0.40625,
+    "score": 0.328125,
+    "victoires": 0.125
+   }
+  },
+  "pt_8M": {
+   "aleatoire": {
+    "defaites": 0.0,
+    "nulles": 0.1171875,
+    "score": 0.94140625,
+    "victoires": 0.8828125
+   },
+   "glouton": {
+    "defaites": 0.078125,
+    "nulles": 0.1953125,
+    "score": 0.82421875,
+    "victoires": 0.7265625
+   },
+   "pgx": {
+    "defaites": 0.375,
+    "nulles": 0.34375,
+    "score": 0.453125,
+    "victoires": 0.28125
+   }
+  }
+ },
+ "croise": {}
+}

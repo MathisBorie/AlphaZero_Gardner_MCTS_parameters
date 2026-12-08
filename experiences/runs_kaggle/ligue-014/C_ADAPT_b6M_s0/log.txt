@@ -1,0 +1,48 @@
+[C_ADAPT] parts maximales ['0.375', '0.375', '0.375', '0.375']
+[C_ADAPT   0.0 min |  0.00 M] agent 0 : aléatoire 50%  glouton 7%
+[C_ADAPT   0.0 min |  0.00 M] agent 1 : aléatoire 47%  glouton 9%
+[C_ADAPT   0.0 min |  0.00 M] agent 2 : aléatoire 47%  glouton 9%
+[C_ADAPT   0.0 min |  0.00 M] agent 3 : aléatoire 51%  glouton 10%
+[C_ADAPT] compilation + 1re itération : 519.4 s
+   it 62 | entropie [0.85, 0.89, 0.92, 0.97] | KL 0.0097 | débit 412 coups/s
+[C_ADAPT  41.1 min |  1.02 M] agent 0 : aléatoire 73%  glouton 40%
+[C_ADAPT  41.1 min |  1.02 M] agent 1 : aléatoire 86%  glouton 58%
+[C_ADAPT  41.1 min |  1.02 M] agent 2 : aléatoire 72%  glouton 28%
+[C_ADAPT  41.1 min |  1.02 M] agent 3 : aléatoire 81%  glouton 49%
+   it 123 | entropie [0.56, 0.47, 0.71, 0.59] | KL 0.0104 | débit 456 coups/s
+[C_ADAPT  79.5 min |  2.02 M] agent 0 : aléatoire 79%  glouton 43%
+[C_ADAPT  79.5 min |  2.02 M] agent 1 : aléatoire 80%  glouton 32%
+[C_ADAPT  79.5 min |  2.02 M] agent 2 : aléatoire 83%  glouton 36%
+[C_ADAPT  79.5 min |  2.02 M] agent 3 : aléatoire 82%  glouton 20%
+   it 184 | entropie [0.47, 0.54, 0.37, 0.34] | KL 0.0139 | débit 472 coups/s
+[C_ADAPT 118.3 min |  3.01 M] agent 0 : aléatoire 83%  glouton 43%
+[C_ADAPT 118.3 min |  3.01 M] agent 1 : aléatoire 82%  glouton 61%
+[C_ADAPT 118.3 min |  3.01 M] agent 2 : aléatoire 80%  glouton 33%
+[C_ADAPT 118.3 min |  3.01 M] agent 3 : aléatoire 84%  glouton 34%
+   it 245 | entropie [0.49, 0.36, 0.38, 0.35] | KL 0.0112 | débit 480 coups/s
+[C_ADAPT 157.6 min |  4.01 M] agent 0 : aléatoire 79%  glouton 37%
+[C_ADAPT 157.6 min |  4.01 M] agent 1 : aléatoire 80%  glouton 65%
+[C_ADAPT 157.6 min |  4.01 M] agent 2 : aléatoire 77%  glouton 37%
+[C_ADAPT 157.6 min |  4.01 M] agent 3 : aléatoire 84%  glouton 51%
+   it 306 | entropie [0.37, 0.39, 0.34, 0.34] | KL 0.0123 | débit 486 coups/s
+[C_ADAPT 196.9 min |  5.01 M] agent 0 : aléatoire 88%  glouton 56%
+[C_ADAPT 196.9 min |  5.01 M] agent 1 : aléatoire 84%  glouton 73%
+[C_ADAPT 196.9 min |  5.01 M] agent 2 : aléatoire 84%  glouton 44%
+[C_ADAPT 196.9 min |  5.01 M] agent 3 : aléatoire 79%  glouton 46%
+   it 367 | entropie [0.44, 0.39, 0.32, 0.34] | KL 0.0132 | débit 490 coups/s
+[C_ADAPT 236.6 min |  6.01 M] agent 0 : aléatoire 84%  glouton 34%
+[C_ADAPT 236.6 min |  6.01 M] agent 1 : aléatoire 83%  glouton 78%
+[C_ADAPT 236.6 min |  6.01 M] agent 2 : aléatoire 79%  glouton 48%
+[C_ADAPT 236.6 min |  6.01 M] agent 3 : aléatoire 82%  glouton 49%
+[C_ADAPT 242.7 min |  6.01 M] agent 0 : aléatoire 86%  glouton 36%
+[C_ADAPT 242.7 min |  6.01 M] agent 1 : aléatoire 88%  glouton 74%
+[C_ADAPT 242.7 min |  6.01 M] agent 2 : aléatoire 81%  glouton 46%
+[C_ADAPT 242.7 min |  6.01 M] agent 3 : aléatoire 85%  glouton 46%
+[C_ADAPT] fini en 242.7 min, représentant : agent 1
+[X] parts maximales ['0.500']
+[X] compilation + 1re itération : 45.9 s
+[X] fini en 36.1 min, représentant : agent 0
+exploiteur vs /kaggle/working/C_ADAPT_b6M_s0/final.pkl[1] : 100% (V100%/N0%/D0%)
+modèle Pgx chargé
+1 agents
+C_ADAPT_b6M_s0 {'aleatoire': '84%', 'glouton': '74%', 'pgx': '16%'}

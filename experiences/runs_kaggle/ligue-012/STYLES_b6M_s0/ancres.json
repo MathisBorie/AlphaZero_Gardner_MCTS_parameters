@@ -1,0 +1,25 @@
+{
+ "ancres": {
+  "STYLES_b6M_s0": {
+   "aleatoire": {
+    "defaites": 0.0078125,
+    "nulles": 0.22265625,
+    "score": 0.880859375,
+    "victoires": 0.76953125
+   },
+   "glouton": {
+    "defaites": 0.44140625,
+    "nulles": 0.41796875,
+    "score": 0.349609375,
+    "victoires": 0.140625
+   },
+   "pgx": {
+    "defaites": 0.63671875,
+    "nulles": 0.32421875,
+    "score": 0.201171875,
+    "victoires": 0.0390625
+   }
+  }
+ },
+ "croise": {}
+}

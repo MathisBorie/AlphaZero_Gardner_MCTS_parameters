@@ -1,0 +1,66 @@
+[C] parts maximales ['0.250', '0.250', '0.250', '0.250']
+[C   0.0 min |  0.00 M] agent 0 : aléatoire 52%  glouton 8%
+[C   0.0 min |  0.00 M] agent 1 : aléatoire 54%  glouton 7%
+[C   0.0 min |  0.00 M] agent 2 : aléatoire 47%  glouton 9%
+[C   0.0 min |  0.00 M] agent 3 : aléatoire 48%  glouton 11%
+[C] compilation + 1re itération : 77.2 s
+   it 62 | entropie [0.89, 0.51, 0.9, 0.82] | KL 0.0053 | débit 8,757 coups/s
+[C   1.9 min |  1.02 M] agent 0 : aléatoire 71%  glouton 19%
+[C   1.9 min |  1.02 M] agent 1 : aléatoire 87%  glouton 53%
+[C   1.9 min |  1.02 M] agent 2 : aléatoire 73%  glouton 36%
+[C   1.9 min |  1.02 M] agent 3 : aléatoire 76%  glouton 24%
+[C] point de contrôle 1 M (1,015,808 coups, 2.2 min), représentant 2
+   it 123 | entropie [0.45, 0.36, 0.63, 0.34] | KL 0.0085 | débit 12,946 coups/s
+[C   2.9 min |  2.02 M] agent 0 : aléatoire 77%  glouton 42%
+[C   2.9 min |  2.02 M] agent 1 : aléatoire 79%  glouton 16%
+[C   2.9 min |  2.02 M] agent 2 : aléatoire 72%  glouton 32%
+[C   2.9 min |  2.02 M] agent 3 : aléatoire 80%  glouton 29%
+[C] point de contrôle 2 M (2,015,232 coups, 3.2 min), représentant 1
+   it 184 | entropie [0.35, 0.34, 0.32, 0.42] | KL 0.0069 | débit 15,408 coups/s
+[C   3.9 min |  3.01 M] agent 0 : aléatoire 81%  glouton 61%
+[C   3.9 min |  3.01 M] agent 1 : aléatoire 80%  glouton 20%
+[C   3.9 min |  3.01 M] agent 2 : aléatoire 79%  glouton 32%
+[C   3.9 min |  3.01 M] agent 3 : aléatoire 76%  glouton 25%
+   it 245 | entropie [0.25, 0.32, 0.36, 0.23] | KL 0.0065 | débit 17,031 coups/s
+[C   4.8 min |  4.01 M] agent 0 : aléatoire 80%  glouton 66%
+[C   4.8 min |  4.01 M] agent 1 : aléatoire 86%  glouton 64%
+[C   4.8 min |  4.01 M] agent 2 : aléatoire 77%  glouton 29%
+[C   4.8 min |  4.01 M] agent 3 : aléatoire 78%  glouton 42%
+[C] point de contrôle 4 M (4,014,080 coups, 5.0 min), représentant 0
+   it 306 | entropie [0.23, 0.34, 0.25, 0.24] | KL 0.0071 | débit 18,184 coups/s
+[C   5.7 min |  5.01 M] agent 0 : aléatoire 85%  glouton 67%
+[C   5.7 min |  5.01 M] agent 1 : aléatoire 83%  glouton 38%
+[C   5.7 min |  5.01 M] agent 2 : aléatoire 81%  glouton 29%
+[C   5.7 min |  5.01 M] agent 3 : aléatoire 80%  glouton 35%
+   it 367 | entropie [0.3, 0.34, 0.25, 0.26] | KL 0.0079 | débit 19,037 coups/s
+[C   6.7 min |  6.01 M] agent 0 : aléatoire 78%  glouton 52%
+[C   6.7 min |  6.01 M] agent 1 : aléatoire 84%  glouton 42%
+[C   6.7 min |  6.01 M] agent 2 : aléatoire 79%  glouton 33%
+[C   6.7 min |  6.01 M] agent 3 : aléatoire 79%  glouton 47%
+   it 428 | entropie [0.28, 0.22, 0.22, 0.28] | KL 0.0070 | débit 19,706 coups/s
+[C   7.6 min |  7.01 M] agent 0 : aléatoire 79%  glouton 66%
+[C   7.6 min |  7.01 M] agent 1 : aléatoire 82%  glouton 68%
+[C   7.6 min |  7.01 M] agent 2 : aléatoire 78%  glouton 33%
+[C   7.6 min |  7.01 M] agent 3 : aléatoire 84%  glouton 22%
+   it 489 | entropie [0.26, 0.31, 0.23, 0.27] | KL 0.0081 | débit 20,237 coups/s
+[C   8.5 min |  8.01 M] agent 0 : aléatoire 84%  glouton 68%
+[C   8.5 min |  8.01 M] agent 1 : aléatoire 80%  glouton 26%
+[C   8.5 min |  8.01 M] agent 2 : aléatoire 81%  glouton 39%
+[C   8.5 min |  8.01 M] agent 3 : aléatoire 82%  glouton 24%
+[C] point de contrôle 8 M (8,011,776 coups, 8.8 min), représentant 2
+[C   8.8 min |  8.01 M] agent 0 : aléatoire 80%  glouton 71%
+[C   8.8 min |  8.01 M] agent 1 : aléatoire 81%  glouton 27%
+[C   8.8 min |  8.01 M] agent 2 : aléatoire 78%  glouton 36%
+[C   8.8 min |  8.01 M] agent 3 : aléatoire 77%  glouton 23%
+[C] fini en 8.8 min, représentant : agent 2
+[X] parts maximales ['0.500']
+[X] compilation + 1re itération : 25.9 s
+[X] fini en 1.3 min, représentant : agent 0
+exploiteur vs /runs/C_b8M_s3_gpu/final.pkl[2] : 100% (V100%/N0%/D0%)
+modèle Pgx chargé
+5 agents
+C_b8M_s3_gpu {'aleatoire': '81%', 'glouton': '35%', 'pgx': '20%'}
+pt_1M {'aleatoire': '76%', 'glouton': '29%', 'pgx': '24%'}
+pt_2M {'aleatoire': '81%', 'glouton': '18%', 'pgx': '19%'}
+pt_4M {'aleatoire': '81%', 'glouton': '63%', 'pgx': '19%'}
+pt_8M {'aleatoire': '78%', 'glouton': '38%', 'pgx': '22%'}

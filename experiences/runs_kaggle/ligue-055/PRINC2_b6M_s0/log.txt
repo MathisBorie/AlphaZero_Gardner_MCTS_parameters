@@ -1,0 +1,40 @@
+[PRINC2] parts maximales ['0.812', '0.062', '0.062']
+[PRINC2   0.0 min |  0.00 M] agent 0 : aléatoire 53%  glouton 8%
+[PRINC2   0.0 min |  0.00 M] agent 1 : aléatoire 54%  glouton 6%
+[PRINC2   0.0 min |  0.00 M] agent 2 : aléatoire 48%  glouton 9%
+[PRINC2] compilation + 1re itération : 392.2 s
+   it 62 | entropie [0.65, 0.49, 0.96] | KL 0.0074 | débit 488 coups/s
+[PRINC2  34.7 min |  1.02 M] agent 0 : aléatoire 84%  glouton 57%
+[PRINC2  34.7 min |  1.02 M] agent 1 : aléatoire 85%  glouton 52%
+[PRINC2  34.7 min |  1.02 M] agent 2 : aléatoire 54%  glouton 20%
+   it 123 | entropie [0.48, 0.33, 0.36] | KL 0.0091 | débit 535 coups/s
+[PRINC2  68.2 min |  2.02 M] agent 0 : aléatoire 86%  glouton 54%
+[PRINC2  68.2 min |  2.02 M] agent 1 : aléatoire 89%  glouton 51%
+[PRINC2  68.2 min |  2.02 M] agent 2 : aléatoire 78%  glouton 27%
+   it 184 | entropie [0.42, 0.24, 0.24] | KL 0.0107 | débit 552 coups/s
+[PRINC2 101.0 min |  3.01 M] agent 0 : aléatoire 85%  glouton 66%
+[PRINC2 101.0 min |  3.01 M] agent 1 : aléatoire 85%  glouton 63%
+[PRINC2 101.0 min |  3.01 M] agent 2 : aléatoire 85%  glouton 68%
+   it 245 | entropie [0.46, 0.31, 0.37] | KL 0.0092 | débit 560 coups/s
+[PRINC2 133.5 min |  4.01 M] agent 0 : aléatoire 86%  glouton 72%
+[PRINC2 133.5 min |  4.01 M] agent 1 : aléatoire 88%  glouton 61%
+[PRINC2 133.5 min |  4.01 M] agent 2 : aléatoire 87%  glouton 46%
+   it 306 | entropie [0.4, 0.35, 0.37] | KL 0.0127 | débit 564 coups/s
+[PRINC2 165.9 min |  5.01 M] agent 0 : aléatoire 84%  glouton 71%
+[PRINC2 165.9 min |  5.01 M] agent 1 : aléatoire 87%  glouton 66%
+[PRINC2 165.9 min |  5.01 M] agent 2 : aléatoire 84%  glouton 56%
+   it 367 | entropie [0.42, 0.32, 0.35] | KL 0.0119 | débit 567 coups/s
+[PRINC2 197.8 min |  6.01 M] agent 0 : aléatoire 86%  glouton 73%
+[PRINC2 197.8 min |  6.01 M] agent 1 : aléatoire 85%  glouton 81%
+[PRINC2 197.8 min |  6.01 M] agent 2 : aléatoire 85%  glouton 76%
+[PRINC2 201.0 min |  6.01 M] agent 0 : aléatoire 87%  glouton 78%
+[PRINC2 201.0 min |  6.01 M] agent 1 : aléatoire 86%  glouton 84%
+[PRINC2 201.0 min |  6.01 M] agent 2 : aléatoire 84%  glouton 77%
+[PRINC2] fini en 201.0 min, représentant : agent 0
+[X] parts maximales ['0.500']
+[X] compilation + 1re itération : 51.0 s
+[X] fini en 41.8 min, représentant : agent 0
+exploiteur vs /kaggle/working/PRINC2_b6M_s0/final.pkl[0] : 97% (V95%/N4%/D1%)
+modèle Pgx chargé
+1 agents
+PRINC2_b6M_s0 {'aleatoire': '87%', 'glouton': '79%', 'pgx': '39%'}
