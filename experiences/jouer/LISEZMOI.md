@@ -40,9 +40,9 @@ n = simulations (positions regardées), m = coups candidats à la racine.
 | n=32, m=16 | 853 | 799 | 756 | 755 | 840 |
 | n=32, m=8 | **908** | 819 | 769 | 777 | — |
 
-(Elo du tournoi, aléatoire = 0 ; Minimax 2 = 612. — : réglage non mesuré, mais jouable.) Avec réflexion, l'IA joue
-le coup choisi par la recherche (déterministe) ; la température ne sert plus. Les autres agents du menu (PRINC, B à
-1/2/4M…) acceptent aussi la réflexion, sans Elo mesuré. Sur CPU, 32 simulations prennent environ une seconde par coup
+(Elo du tournoi, aléatoire = 0 ; Minimax 2 = 612.) Le menu ne propose, pour chaque réglage, que les agents
+dont l'Elo a été mesuré au tournoi. Avec réflexion, l'IA joue
+le coup choisi par la recherche (déterministe) ; la température ne sert plus. Sur CPU, 32 simulations prennent environ une seconde par coup
 (le premier coup est plus long : compilation).
 
 « Style de l'IA » (réseau seul uniquement) : température du tirage. 0,5 = comme au tournoi ; 0 = toujours son coup

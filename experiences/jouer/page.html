@@ -176,11 +176,11 @@ function nomAgent(a) { return a.nom === "pgx" ? "Pgx (modèle AlphaZero de réf�
 function majElo() {
   const r = document.getElementById("recherche").value;
   const sel = document.getElementById("agent"), courant = sel.value;
-  sel.innerHTML = AGENTS.map(a => {
-    const e = r ? a.elo_mcts[r] : a.elo;
-    return `<option value="${a.nom}">${nomAgent(a)}${e !== undefined ? " — Elo " + e : " — Elo non mesuré"}</option>`;
-  }).join("");
-  if (courant) sel.value = courant;
+  // seulement les agents dont l'Elo a été mesuré au tournoi pour ce réglage, du plus fort au plus faible
+  const eloDe = a => r ? a.elo_mcts[r] : a.elo;
+  const dispo = AGENTS.filter(a => eloDe(a) !== undefined).sort((x, y) => eloDe(y) - eloDe(x));
+  sel.innerHTML = dispo.map(a => `<option value="${a.nom}">${nomAgent(a)} — Elo ${eloDe(a)}</option>`).join("");
+  if (dispo.some(a => a.nom === courant)) sel.value = courant;
   document.getElementById("style").style.display = r ? "none" : "";
   const a = AGENTS.find(x => x.nom === sel.value);
   const e = a && (r ? a.elo_mcts[r] : a.elo);
