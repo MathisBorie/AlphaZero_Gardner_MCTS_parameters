@@ -17,6 +17,7 @@ intervalles à 95 % par bootstrap paramétrique sur les paires.
 """
 import glob
 import json
+import re
 import os
 import sys
 
@@ -25,15 +26,16 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 PARTIES_UNITE = 8                       # une « unité » = 8 parties entre deux joueurs
-BASES = ["aleatoire", "glouton", "minimax2", "pgx", "pgx_mcts8"]   # minimax3 retiré : ~48x plus lent que minimax2
+BASES = ["aleatoire", "glouton", "minimax2", "pgx", "pgx_mcts8", "pgx_mcts32"]   # minimax3 retiré : ~48x plus lent
 POINTS = [("pt_1M", "1M"), ("pt_2M", "2M"), ("pt_4M", "4M"), ("", "8M")]
-LOT = {"nn": 64, "aleatoire": 64, "glouton": 64, "minimax2": 32, "minimax3": 8, "pgx": 64, "pgx_mcts8": 32, "bb": 1}
+LOT = {"nn": 64, "aleatoire": 64, "glouton": 64, "minimax2": 32, "minimax3": 8, "pgx": 64, "pgx_mcts8": 32, "pgx_mcts32": 16, "bb": 1}
 LOTS_PAR_MORCEAU = {"minimax2": 1, "minimax3": 1}              # types lents : un lot par morceau (répartis sur 10 GPU)
-# joueurs « réseau + MCTS 8 » (même recherche Gumbel que pgx_mcts8, guidée par notre réseau) :
-# les AlphaZero à 8 M (toutes les graines) et la meilleure graine à 8 M de chaque version PPO (Elo du tournoi précédent)
-SUFFIXE_MCTS = "+MCTS8"
-MCTS_PPO = ["A_s0", "B_s2", "C_STAB_s3", "C_s0", "PRINC2_s2", "PRINCN_s1", "PRINC_AIDES_s2", "PRINC_SP_s2", "PRINC_s1"]
+# joueurs « réseau + MCTS » : même recherche Gumbel (mctx) que pgx_mcts8, guidée par notre réseau PPO à 8 M,
+# n simulations et m coups considérés à la racine ; nom : <réseau>+M<n>x<m>
+MCTS_VERSIONS = ["A", "B", "C_STAB", "PRINC_SP"]
+MCTS_REGLAGES = [(8, 8), (16, 8), (32, 16), (32, 8)]
 LOT_MCTS = 32
+EXCLURE = ("_AZ_",)                                              # runs AlphaZero retirés du classement
 PLAFOND_TOUR = {"minimax2": 150}                                 # unités de 8 parties max. par tour de phase 2 (coût)
 
 
@@ -43,6 +45,8 @@ def liste_reseaux(racine):
     res = []
     for d in sorted(glob.glob(os.path.join(racine, "*_b8M_s*_gpu"))):
         base = os.path.basename(d).replace("_b8M", "").replace("_gpu", "")
+        if any(x in base + "_" for x in EXCLURE):
+            continue
         for sous, etiquette in POINTS:
             dd = os.path.join(d, sous) if sous else d
             if os.path.exists(os.path.join(dd, "final.pkl")) and os.path.exists(os.path.join(dd, "resume.json")):
@@ -52,12 +56,13 @@ def liste_reseaux(racine):
 
 
 def liste_mcts(reseaux):
-    """[(nom du joueur MCTS, indice du réseau dans reseaux)]."""
+    """[(nom du joueur MCTS, indice du réseau dans reseaux)] : versions MCTS_VERSIONS à 8 M, tous les réglages."""
     res = []
-    for k, (n, _, _) in enumerate(reseaux):
-        base, point = n.split("@")
-        if point == "8M" and ("_AZ_s" in base or base in MCTS_PPO):
-            res.append((n + SUFFIXE_MCTS, k))
+    for n_sim, m in MCTS_REGLAGES:
+        for k, (n, _, _) in enumerate(reseaux):
+            base, point = n.split("@")
+            if point == "8M" and re.fullmatch(r"(.+)_s\d", base)[1] in MCTS_VERSIONS:
+                res.append((f"{n}+M{n_sim}x{m}", k))
     return res
 
 
@@ -75,11 +80,11 @@ def phase1(noms, sous=None, rng=None, partenaires_mcts=None):
     if partenaires_mcts is not None:
         bruts = [k for k, n in enumerate(noms) if genre(n) == "n"]
         tires = {k: set(rng.choice(bruts, min(partenaires_mcts, len(bruts)), replace=False).tolist())
-                 for k, n in enumerate(noms) if genre(n) == "m"}
+                 for k, n in enumerate(noms) if genre(n).startswith("m")}
 
         def garde(i, j):
             for a, b in ((i, j), (j, i)):
-                if genre(noms[a]) == "m" and genre(noms[b]) == "n" and b not in tires[a]:
+                if genre(noms[a]).startswith("m") and genre(noms[b]) == "n" and b not in tires[a]:
                     return False
             return True
         paires = [p for p in paires if garde(*p)]
@@ -115,23 +120,38 @@ def phase2(noms, R, parties, rng, sous=None):
 
 
 def genre(nom):
-    return "b" if nom in BASES else "m" if nom.endswith(SUFFIXE_MCTS) else "n"
+    """'b' (baseline), 'n' (réseau brut) ou 'm<n>x<m>' (réseau + MCTS)."""
+    if nom in BASES:
+        return "b"
+    r = re.search(r"\+(M\d+x\d+)$", nom)
+    return r[1].lower() if r else "n"
+
+
+def reglage(g):
+    """'m32x16' -> (32, 16)."""
+    a, b = g[1:].split("x")
+    return int(a), int(b)
 
 
 def type_paire(noms, i, j):
-    """nn, nm, mm (réseaux bruts / avec MCTS), <baseline> (réseau brut contre elle), m:<baseline>, bb."""
+    """nn, bb, <baseline> (réseau brut contre elle), <réglage>:<baseline>, et <g1>|<g2> pour deux réseaux dont au moins
+    un avec MCTS (g1 <= g2, 'n' = brut)."""
     gi, gj = genre(noms[i]), genre(noms[j])
     if gi == "b" and gj == "b":
         return "bb"
     if "b" in (gi, gj):
         b, g = (noms[j], gi) if gj == "b" else (noms[i], gj)
-        return b if g == "n" else "m:" + b
-    return gi + gj if gi == gj else "nm"
+        return b if g == "n" else f"{g}:{b}"
+    if gi == gj == "n":
+        return "nn"
+    return "|".join(sorted((gi, gj)))
 
 
 def lot_de(t):
-    if t in ("nm", "mm") or t.startswith("m:"):
-        return min(LOT_MCTS, LOT[t[2:]]) if t.startswith("m:") else LOT_MCTS
+    if ":" in t:
+        return min(LOT_MCTS, LOT[t.split(":")[1]])
+    if "|" in t:
+        return LOT_MCTS
     return LOT[t]
 
 
@@ -234,7 +254,7 @@ def moteur(racine):
             return coups[jnp.argmax(jnp.where(valide, v, -jnp.inf))]
         return L.en_lot(f)
 
-    def pol_mcts(nsim, evaluer=None):
+    def pol_mcts(nsim, evaluer=None, m=16):
         import mctx
         m_az_ = evaluer or m_az
 
@@ -255,7 +275,7 @@ def moteur(racine):
             fini = etats.terminated | etats.truncated
             invalides = ~etats.legal_action_mask & ~fini[:, None]                # éviter un masque vide (parties finies)
             out = mctx.gumbel_muzero_policy(params=None, rng_key=cle, root=root, recurrent_fn=rec,
-                                            num_simulations=nsim, invalid_actions=invalides,
+                                            num_simulations=nsim, invalid_actions=invalides, max_num_considered_actions=m,
                                             qtransform=mctx.qtransform_completed_by_mix_value, gumbel_scale=1.0)
             return out.action
         return f
@@ -263,6 +283,7 @@ def moteur(racine):
     pols = dict(L.ANCRES)
     pols["minimax2"] = coup_minimax(2)
     pols["pgx_mcts8"] = pol_mcts(8)
+    pols["pgx_mcts32"] = pol_mcts(32)
     n = PARTIES_UNITE
 
     def compte(r):
@@ -287,11 +308,15 @@ def moteur(racine):
         _, _, r = jax.lax.while_loop(cont, corps, (etats, cle, jnp.zeros(n)))
         return compte(r)
 
-    pol_m = lambda p: pol_mcts(8, lambda obs: L.reseau.apply(p, obs))
+    def pol_g(g, p):
+        """Politique d'un réseau de paramètres p selon son genre : 'n' brut, 'm<n>x<m>' avec MCTS."""
+        if g == "n":
+            return L.pol_reseau(p)
+        n_sim, m = reglage(g)
+        return pol_mcts(n_sim, lambda obs: L.reseau.apply(p, obs), m)
+
+    f_paire, f_mb = {}, {}
     f_nn = jax.jit(jax.vmap(lambda a, b, c: match_r(L.pol_reseau(a), L.pol_reseau(b), c)))
-    f_nm = jax.jit(jax.vmap(lambda a, b, c: match_r(L.pol_reseau(a), pol_m(b), c)))
-    f_mm = jax.jit(jax.vmap(lambda a, b, c: match_r(pol_m(a), pol_m(b), c)))
-    f_mb = {b: jax.jit(jax.vmap(lambda a, c, b=b: match_r(pol_m(a), pols[b], c), in_axes=(0, 0))) for b in BASES}
     f_nb = {b: jax.jit(jax.vmap(lambda a, c, b=b: match_r(L.pol_reseau(a), pols[b], c), in_axes=(0, 0)))
             for b in BASES}
     f_bb = {}
@@ -306,11 +331,16 @@ def moteur(racine):
         B = lot_de(t)
         for s in range(0, len(entrees), B):
             lot = entrees[s:s + B]
-            if t in ("nn", "nm", "mm"):
-                if t == "nm":                                         # le réseau brut d'abord
-                    lot = [(i, j) if genre(noms[j]) == "m" else (j, i) for i, j in lot]
+            if t == "nn" or "|" in t:
+                f = f_nn
+                if "|" in t:
+                    ga, gb = t.split("|")
+                    lot = [(i, j) if genre(noms[i]) == ga else (j, i) for i, j in lot]   # le genre ga d'abord
+                    if t not in f_paire:
+                        f_paire[t] = jax.jit(jax.vmap(lambda a, b, c, ga=ga, gb=gb: match_r(pol_g(ga, a), pol_g(gb, b), c)))
+                    f = f_paire[t]
                 ia = jnp.array([net_de[i] for i, _ in lot]); ib = jnp.array([net_de[j] for _, j in lot])
-                r = dict(nn=f_nn, nm=f_nm, mm=f_mm)[t](L.prendre(P, ia), L.prendre(P, ib), cles(len(lot)))
+                r = f(L.prendre(P, ia), L.prendre(P, ib), cles(len(lot)))
                 lot_ij = lot
             elif t == "bb":
                 i, j = lot[0]
@@ -322,7 +352,13 @@ def moteur(racine):
             else:                                                     # réseau (brut ou MCTS) contre une baseline
                 b = t.split(":")[-1]
                 inet = [i if noms[i] not in BASES else j for i, j in lot]
-                f = f_mb[b] if t.startswith("m:") else f_nb[b]
+                if ":" in t:
+                    if t not in f_mb:
+                        g = t.split(":")[0]
+                        f_mb[t] = jax.jit(jax.vmap(lambda a, c, g=g, b=b: match_r(pol_g(g, a), pols[b], c), in_axes=(0, 0)))
+                    f = f_mb[t]
+                else:
+                    f = f_nb[b]
                 r = f(L.prendre(P, jnp.array([net_de[k] for k in inet])), cles(len(lot)))
                 lot_ij = [(k, noms.index(b)) for k in inet]
             r = np.asarray(jax.device_get(r))

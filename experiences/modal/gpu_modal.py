@@ -144,18 +144,23 @@ def tournoi_essai(types: list = None) -> dict:
     noms, N, jouer = _moteur()
     import tournoi_elo as TE
     out = dict(joueurs=len(noms), reseaux=N)
-    mc = [k for k, n in enumerate(noms) if TE.genre(n) == "m"]
+    premier = {}                                          # genre -> premier joueur de ce genre (le dernier pour 'n')
+    for k, n in enumerate(noms):
+        g = TE.genre(n)
+        if g != "b" and (g not in premier or g == "n"):
+            premier[g] = k
     for t in types or (["nn"] + TE.BASES + ["bb"]):
-        if t == "nn":
-            e = [(0, N - 1)] * TE.lot_de(t)
-        elif t == "nm":
-            e = [(mc[0], N - 1)] * TE.lot_de(t)
-        elif t == "mm":
-            e = [(mc[0], mc[-1])] * TE.lot_de(t)
-        elif t == "bb":
+        if t == "bb":
             e = [(noms.index("aleatoire"), noms.index("glouton"))]
-        elif t.startswith("m:"):
-            e = [(mc[-1], noms.index(t[2:]))] * TE.lot_de(t)
+        elif t == "nn":
+            e = [(0, N - 1)] * TE.lot_de(t)
+        elif ":" in t:
+            g, base = t.split(":")
+            e = [(premier[g], noms.index(base))] * TE.lot_de(t)
+        elif "|" in t:
+            ga, gb = t.split("|")
+            ib = premier[gb] if ga != gb else premier[gb] + 1
+            e = [(premier[ga], ib)] * TE.lot_de(t)
         else:
             e = [(N - 1, noms.index(t))] * TE.lot_de(t)
         t0 = time.time(); r1 = jouer(t, e); t1 = time.time(); jouer(t, e); t2 = time.time()
@@ -219,7 +224,8 @@ def tournoi_chef(parties_phase2: int = 100000, tours: int = 3) -> str:
 
 
 @app.function(timeout=12 * 3600, volumes={"/runs": vol})
-def tournoi_complement(parties_phase2: int = 30000, tours: int = 2, partenaires_mcts: int = None) -> str:
+def tournoi_complement(parties_phase2: int = 30000, tours: int = 2, partenaires_mcts: int = None,
+                       source: str = "resultats.json") -> str:
     """Ajoute au tournoi les joueurs nouveaux du volume : leurs paires contre tout le monde (1 unité), puis des tours
     au prorata de p(1-p) restreints aux paires qui les touchent. Les anciens résultats sont gardés (réindexés par nom)."""
     import numpy as np
@@ -227,10 +233,12 @@ def tournoi_complement(parties_phase2: int = 30000, tours: int = 2, partenaires_
     import tournoi_elo as TE
     vol.reload()
     d = pathlib.Path("/runs/tournoi")
-    old = json.loads((d / "resultats.json").read_text())
+    old = json.loads((d / source).read_text())               # source : résultats du tournoi auquel on ajoute
+    garder = set(old["noms"])
     noms = TE.joueurs("/runs")
     idx = {n: k for k, n in enumerate(noms)}
-    resultats = [(idx[old["noms"][i]], idx[old["noms"][j]], v, nu, dd) for i, j, v, nu, dd in old["resultats"]]
+    resultats = [(idx[old["noms"][i]], idx[old["noms"][j]], v, nu, dd) for i, j, v, nu, dd in old["resultats"]
+                 if old["noms"][i] in idx and old["noms"][j] in idx]
     nouveaux = {k for k, n in enumerate(noms) if n not in set(old["noms"])}
     print(len(noms), "joueurs dont", len(nouveaux), "nouveaux :", sorted(noms[k] for k in nouveaux), flush=True)
     if not nouveaux:
