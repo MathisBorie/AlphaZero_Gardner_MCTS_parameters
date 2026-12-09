@@ -1,7 +1,7 @@
 // Recherche Gumbel MuZero : portage de mctx 0.0.71 (gumbel_muzero_policy) avec les réglages du tournoi :
 // qtransform_completed_by_mix_value (value_scale 0.1, maxvisit_init 50, rescale, valeur mixte), max_depth = n,
-// la même fonction récurrente que experiences/tournoi_elo.py (pgx env.step, valeur 0 et discount 0 en fin de partie).
-// Vérifié contre mctx par experiences/web/tests (gumbel_scale 0 : mêmes visites, même π′).
+// la même fonction récurrente que outils/recherche.py (pgx env.step, valeur 0 et discount 0 en fin de partie).
+// Vérifié contre mctx par 7_jouer/export_web/tests (gumbel_scale 0 : mêmes visites, même π′).
 import { NB_ACTIONS, jouer, observation } from "./regles.js";
 
 const F32_MIN = -3.4028234663852886e38, F32_TINY = 1.1754943508222875e-38;

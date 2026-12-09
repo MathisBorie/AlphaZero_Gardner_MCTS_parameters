@@ -1,8 +1,8 @@
 // Réseaux de neurones en JS pur (pas de bibliothèque) : entrée 5×5×115, sortie (logits sur 1225 coups, valeur).
-//   - "ppo"    : notre ActeurCritique (experiences/ligue.py) : conv 3×3, blocs résiduels, têtes politique et valeur
+//   - "ppo"    : notre ActeurCritique (outils/reseau.py) : conv 3×3, blocs résiduels, têtes politique et valeur
 //   - "pgx_az" : le modèle AlphaZero de référence de Pgx (ResNet v2 avec BatchNorm, figée en affine a·x + b)
 // Poids : un fichier binaire par agent (float16 ou float32), tenseurs dans l'ordre de agents.json.
-// Vérifié contre jax/flax et haiku par experiences/web/tests.
+// Vérifié contre jax/flax et haiku par 7_jouer/export_web/tests.
 
 function f16VersF32(u16) {
   const out = new Float32Array(u16.length);

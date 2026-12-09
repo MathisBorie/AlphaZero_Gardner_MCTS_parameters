@@ -3,9 +3,10 @@
     python3 4_tournoi_elo/tableau_croise.py [4_tournoi_elo/resultats] --fig 4_tournoi_elo/fig
 
 Produit :
-  - croise_complet.csv / croise_parties.csv : matrice 165 × 165 (score, nombre de parties) ;
+  - croise_complet.csv / croise_parties.csv : matrice de tous les joueurs (score, nombre de parties) ;
   - croise_complet.png : la grande matrice, joueurs triés par Elo ;
-  - croise_versions.png / croise_versions.csv : agrégé par version × budget (+ baselines), valeurs écrites.
+  - croise_versions.png / croise_versions.csv : agrégé par version × budget (+ baselines), valeurs écrites ;
+    les joueurs « réseau + MCTS » (<réseau>+M<n>x<m>) n'y figurent pas : voir 5_mcts_au_jeu/analyse_mcts.py.
 """
 import argparse
 import json
@@ -18,8 +19,9 @@ from outils.elo import agreger as matrices   # (i, j, V, N, D) -> S (score de i 
 
 VERSIONS = ["A", "B", "C", "C_STAB", "PRINC", "PRINCN", "PRINC2", "PRINC_SP", "PRINC_AIDES"]   # réduit aux présentes au chargement
 BUDGETS = ["1M", "2M", "4M", "8M"]
-BASES = ["aleatoire", "glouton", "minimax2", "pgx", "pgx_mcts8"]
-NOM_BASE = dict(aleatoire="Aléatoire", glouton="Glouton 1", minimax2="Minimax 2", pgx="Pgx seul", pgx_mcts8="Pgx + MCTS 8")
+BASES = ["aleatoire", "glouton", "minimax2", "pgx", "pgx_mcts8", "pgx_mcts32"]
+NOM_BASE = dict(aleatoire="Aléatoire", glouton="Glouton 1", minimax2="Minimax 2", pgx="Pgx seul", pgx_mcts8="Pgx + MCTS 8",
+                pgx_mcts32="Pgx + MCTS 32")
 
 
 def groupe(nom):
@@ -56,7 +58,7 @@ def main(a):
     Gn = np.zeros_like(Gs)
     for i in range(M):
         for j in range(M):
-            if i != j and n[i, j] > 0:
+            if i != j and n[i, j] > 0 and groupe(noms[i]) in gi and groupe(noms[j]) in gi:   # sans les joueurs MCTS
                 Gs[gi[groupe(noms[i])], gi[groupe(noms[j])]] += S[i, j]
                 Gn[gi[groupe(noms[i])], gi[groupe(noms[j])]] += n[i, j]
     with np.errstate(invalid="ignore", divide="ignore"):
@@ -74,7 +76,7 @@ def main(a):
     import matplotlib.pyplot as plt
     fig_d = pathlib.Path(a.fig); fig_d.mkdir(parents=True, exist_ok=True)
     cm = colormap(); cm.set_bad("#ffffff")
-    # 1) grande matrice 165 × 165, triée par Elo
+    # 1) grande matrice de tous les joueurs, triée par Elo
     Q = P[np.ix_(ordre, ordre)]
     fig, ax = plt.subplots(figsize=(22, 21))
     im = ax.imshow(Q, cmap=cm, vmin=0, vmax=1, interpolation="nearest")

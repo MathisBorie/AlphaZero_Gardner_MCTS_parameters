@@ -1,6 +1,6 @@
 // Échecs de Gardner 5×5 : portage ligne à ligne de pgx 2.6.0 (pgx/gardner_chess.py), y compris l'encodage des
 // actions (1225 = 25 cases × 49 plans), l'observation 5×5×115 et le hash Zobrist (pour les répétitions).
-// Vérifié contre pgx par experiences/web/tests (mêmes observations, coups légaux et fins de partie).
+// Vérifié contre pgx par 7_jouer/export_web/tests (mêmes observations, coups légaux et fins de partie).
 //
 // Comme dans pgx, le plateau est toujours vu du joueur au trait : pièces > 0 à lui, < 0 à l'adversaire,
 // case = colonne*5 + rangée (rangée 0 = sa première rangée). 1 pion, 2 cavalier, 3 fou, 4 tour, 5 dame, 6 roi.
