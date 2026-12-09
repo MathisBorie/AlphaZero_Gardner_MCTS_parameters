@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gardner-minichess-rl"
+version = "1.0.0"
+description = "PPO, ligues et MCTS sur le minichess de Gardner (Pgx, JAX) : boîte à outils partagée du projet INF8250AE"
+requires-python = ">=3.10"
+dependencies = [
+    "jax",
+    "flax",
+    "optax",
+    "pgx==2.6.0",
+    "mctx",
+    "numpy",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+pgx = ["dm-haiku"]           # modèle AlphaZero de Pgx (ancres, tournoi, appli)
+rapports = ["reportlab"]     # rapports PDF intermédiaires
+modal = ["modal"]            # runs GPU et tournoi sur Modal
+tout = ["dm-haiku", "reportlab", "modal"]
+
+[tool.setuptools]
+packages = ["outils"]

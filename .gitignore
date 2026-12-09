@@ -1,9 +1,15 @@
 __pycache__/
 .ipynb_checkpoints/
+*.egg-info/
 *.svg
 .DS_Store
 .venv/
-experiences/baselines/
-experiences/runs_nohup*.txt
-experiences/runs/FINI*
-experiences/runs_kaggle/**/*.pkl
+# modèle AlphaZero de Pgx (gardner_chess_v0.ckpt), téléchargé à la demande
+baselines/
+# fichiers de fin de lancement de la mini-étude
+1_mini_etude/resultats/FINI*
+1_mini_etude/runs_nohup*.txt
+# poids des runs Kaggle/Modal (seuls les petits fichiers sont versionnés)
+2_campagne_cpu/resultats/**/*.pkl
+3_versions_gpu/resultats/**/*.pkl
+6_alphazero/resultats/**/*.pkl

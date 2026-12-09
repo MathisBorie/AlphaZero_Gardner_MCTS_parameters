@@ -2,11 +2,10 @@
 
     python3 rapport/figures.py          # écrit rapport/fig/*.pdf et rapport/tableaux.tex
 
-Données : experiences/runs_kaggle (journaux d'entraînement GPU, tournois Elo).
+Données : 3_versions_gpu/resultats et 6_alphazero/resultats (journaux d'entraînement GPU), 4_tournoi_elo/resultats
+(tournois Elo), 2_campagne_cpu/resultats/bilan.json (campagne CPU).
 """
-import glob
 import json
-import pathlib
 import re
 
 import matplotlib
@@ -14,8 +13,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-RACINE = pathlib.Path(__file__).resolve().parents[1]
-RUNS = RACINE / "experiences" / "runs_kaggle"
+from outils.chemins import CAMPAGNE_CPU, RACINE, TOURNOI, taches
+
+RESULTATS_TOURNOI = TOURNOI / "resultats"
 FIG = RACINE / "rapport" / "fig"
 FIG.mkdir(parents=True, exist_ok=True)
 
@@ -43,7 +43,7 @@ def tracer_base(ax, B, noms=("glouton", "pgx", "minimax2"), x=1.02):
 
 # ------------------------------------------------------------------ données
 def elo(fichier):
-    e = json.loads((RUNS / "tournoi" / fichier).read_text())
+    e = json.loads((RESULTATS_TOURNOI / fichier).read_text())
     return {n: dict(elo=e["elo"][k], bas=e["bas"][k], haut=e["haut"][k]) for k, n in enumerate(e["noms"])}, \
         int(sum(e["parties"]) // 2), len(e["noms"])
 
@@ -58,7 +58,7 @@ def elos(v, point="8M", suf="", T=E):
 
 
 def dossier(v, s):
-    return glob.glob(str(RUNS / "*" / f"{v}_b8M_s{s}_gpu"))[0]
+    return taches(f"{v}_b8M_s{s}_gpu")[0]
 
 
 def courbe_glouton(v, s, agent=None):
@@ -278,7 +278,7 @@ if __name__ == "__main__":
 
 # ------------------------------------------------------------------ taux de victoire bruts (parties du tournoi)
 def taux_bruts():
-    R = json.loads((RUNS / "tournoi" / "resultats.json").read_text())
+    R = json.loads((RESULTATS_TOURNOI / "resultats.json").read_text())
     noms = R["noms"]
     idx = {n: k for k, n in enumerate(noms)}
     tot = {}
@@ -331,7 +331,7 @@ DESC_CPU = {
 
 
 def tableau_cpu():
-    b = json.loads((RACINE / "experiences" / "kaggle" / "bilan.json").read_text())
+    b = json.loads((CAMPAGNE_CPU / "resultats" / "bilan.json").read_text())
     g = {}
     for v in b.values():
         if v["budget"] == 6e6 and v["var"] in DESC_CPU:

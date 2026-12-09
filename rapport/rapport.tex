@@ -414,9 +414,9 @@ d'anciennes versions, puis la recherche au moment de jouer.
 
 \paragraph{Reproductibilité.} Le code, les journaux d'entraînement, les résultats bruts des tournois et les
 scripts des figures sont publics : \depot. Un run se lance par
-\begin{center}\small\texttt{python experiences/ligue.py train --var B --budget 8e6 --graine 0 \textbackslash}\\
+\begin{center}\small\texttt{python -m outils.ligue train --var B --budget 8e6 --graine 0 \textbackslash}\\
 \texttt{\phantom{python }--points 1e6 2e6 4e6 --out runs/B\_s0}\end{center}
-Les tournois sont produits par \texttt{experiences/tournoi\_elo.py}, et les figures et tableaux de ce rapport par
+Les tournois sont produits par \texttt{outils/tournoi\_elo.py}, et les figures et tableaux de ce rapport par
 \texttt{rapport/figures.py}. On peut jouer contre nos agents, avec ou sans recherche, sur
 \url{https://mathisborie.github.io/Gardner_Minichess_RL/}. Ce site, en JavaScript, a été vérifié coup
 par coup contre Pgx, JAX et mctx.
