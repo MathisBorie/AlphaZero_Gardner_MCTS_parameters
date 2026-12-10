@@ -1,0 +1,9 @@
+[
+ {
+  "id": "PRINC_SP_A2C_ENT_b8M_s3_gpu",
+  "statut": "finie",
+  "minutes": 10.18156505425771,
+  "gpu": true,
+  "plateforme": "kaggle-T4"
+ }
+]

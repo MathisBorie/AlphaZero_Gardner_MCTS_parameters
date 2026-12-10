@@ -1,0 +1,15 @@
+{
+ "variante": "PRINC_SP_A2C_ENT",
+ "graine": 4,
+ "budget": 8000000.0,
+ "minutes": 6.947578727366681,
+ "roles": [
+  "principal",
+  "aide",
+  "aide",
+  "aide"
+ ],
+ "representant": 0,
+ "round_robin": {},
+ "debit": 32317.116102687716
+}

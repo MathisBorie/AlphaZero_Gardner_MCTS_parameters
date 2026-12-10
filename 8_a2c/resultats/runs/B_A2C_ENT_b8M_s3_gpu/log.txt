@@ -1,0 +1,36 @@
+[B_A2C_ENT] parts maximales ['0.875']
+[B_A2C_ENT   0.0 min |  0.00 M] agent 0 : aléatoire 54%  glouton 11%
+[B_A2C_ENT] compilation + 1re itération : 39.5 s
+   it 62 | entropie [0.86] | KL 0.0177 | débit 16,927 coups/s
+[B_A2C_ENT   1.0 min |  1.02 M] agent 0 : aléatoire 76%  glouton 55%
+[B_A2C_ENT] point de contrôle 1 M (1,015,808 coups, 1.0 min), représentant 0
+   it 123 | entropie [1.38] | KL 0.0127 | débit 25,321 coups/s
+[B_A2C_ENT   1.4 min |  2.02 M] agent 0 : aléatoire 79%  glouton 22%
+[B_A2C_ENT] point de contrôle 2 M (2,015,232 coups, 1.5 min), représentant 0
+   it 184 | entropie [1.37] | KL 0.0023 | débit 30,338 coups/s
+[B_A2C_ENT   1.8 min |  3.01 M] agent 0 : aléatoire 75%  glouton 31%
+   it 245 | entropie [0.16] | KL 0.1885 | débit 33,655 coups/s
+[B_A2C_ENT   2.2 min |  4.01 M] agent 0 : aléatoire 71%  glouton 52%
+[B_A2C_ENT] point de contrôle 4 M (4,014,080 coups, 2.3 min), représentant 0
+   it 306 | entropie [0.32] | KL 0.0377 | débit 35,902 coups/s
+[B_A2C_ENT   2.6 min |  5.01 M] agent 0 : aléatoire 67%  glouton 23%
+   it 367 | entropie [0.47] | KL inf | débit 37,623 coups/s
+[B_A2C_ENT   3.0 min |  6.01 M] agent 0 : aléatoire 72%  glouton 29%
+   it 428 | entropie [0.0] | KL inf | débit 39,022 coups/s
+[B_A2C_ENT   3.5 min |  7.01 M] agent 0 : aléatoire 73%  glouton 30%
+   it 489 | entropie [0.0] | KL inf | débit 40,119 coups/s
+[B_A2C_ENT   3.8 min |  8.01 M] agent 0 : aléatoire 72%  glouton 14%
+[B_A2C_ENT] point de contrôle 8 M (8,011,776 coups, 3.9 min), représentant 0
+[B_A2C_ENT   3.9 min |  8.01 M] agent 0 : aléatoire 70%  glouton 23%
+[B_A2C_ENT] fini en 3.9 min, représentant : agent 0
+[X] parts maximales ['0.500']
+[X] compilation + 1re itération : 35.0 s
+[X] fini en 1.6 min, représentant : agent 0
+exploiteur vs /kaggle/working/runs_a2c/B_A2C_ENT_b8M_s3_gpu/final.pkl[0] : 100% (V100%/N0%/D0%)
+modèle Pgx chargé
+5 agents
+B_A2C_ENT_b8M_s3_gpu {'aleatoire': '72%', 'glouton': '17%', 'pgx': '18%'}
+pt_1M {'aleatoire': '78%', 'glouton': '66%', 'pgx': '16%'}
+pt_2M {'aleatoire': '75%', 'glouton': '28%', 'pgx': '18%'}
+pt_4M {'aleatoire': '67%', 'glouton': '51%', 'pgx': '15%'}
+pt_8M {'aleatoire': '70%', 'glouton': '16%', 'pgx': '20%'}

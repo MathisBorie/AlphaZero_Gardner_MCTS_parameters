@@ -61,7 +61,10 @@ classement : `resultats/elo_a2c.json` (`PYTHONPATH=. python3 8_a2c/analyse_a2c.p
   qui séparent les versions PPO, ne séparent plus rien avec A2C : toutes finissent entre 153 et 177 Elo en moyenne.
   La stabilité de l'algorithme d'apprentissage passe avant le choix des adversaires.
 * Essais courts sur CPU (A_A2C, 0,65 M) : un seul pas de gradient par itération ou un lr de 3e-5 retardent l'effondrement
-  sans l'empêcher ; un coefficient d'entropie de 0,05 l'empêche (variantes `*_A2C_ENT`, pas encore lancées sur GPU).
+  sans l'empêcher ; un coefficient d'entropie de 0,05 l'empêchait sur ces 0,65 M.
+* **Sur GPU, l'entropie 0,05 retarde l'effondrement sans l'empêcher** (`*_A2C_ENT`, 4 versions × 5 graines) :
+  entropie encore ≈ 1 à 2 M, mais 0 à 8 M dans 19 runs sur 20 ; contre le glouton 13 à 29 % (PPO 82 à 87 %) ;
+  l'exploiteur bat tous les agents A2C, réglés ou non, à 100 % (PPO : 80 à 92 %). Voir le tableau « Ancres » de `analyse_a2c.md`.
 
 ## Ce qui diffère de la comparaison PPO
 

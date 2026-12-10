@@ -1,0 +1,12 @@
+{
+ "variante": "A_A2C_ENT",
+ "graine": 2,
+ "budget": 8000000.0,
+ "minutes": 3.5269610915999996,
+ "roles": [
+  "membre"
+ ],
+ "representant": 0,
+ "round_robin": {},
+ "debit": 47331.94485571538
+}

@@ -85,11 +85,36 @@ def main():
                 cel.append(f"{a2c[(v, g, b)]:.0f} [{bas[n][0]:.0f}, {bas[n][1]:.0f}]" if (v, g, b) in a2c else "-")
             L.append(f"| {v}_A2C s{g} | " + " | ".join(cel) + " |")
 
+    # mesures contre les ancres (256 parties, T = 0,5) et exploiteur (PPO, 2 M), représentant à 8 M
+    L += ["", "## Ancres et exploitabilité (représentant à 8 M ; moyenne ± écart-type, n = runs mesurés)", "",
+          "| Version | méthode | n | aléatoire | glouton | Pgx seul | exploiteur (score contre l'agent) |", "|---|---|---|---|---|---|---|"]
+    def ancres(d):
+        r, n = {}, os.path.basename(d)
+        f = os.path.join(d, "ancres.json")
+        if os.path.exists(f):
+            r.update({k: x["score"] for k, x in json.load(open(f))["ancres"].get(n, {}).items()})
+        f = os.path.join(d, "X", "resultat.json")
+        if os.path.exists(f):
+            r["X"] = json.load(open(f))["score"]
+        return r
+    for v in VERSIONS:
+        for meth, motif in (("PPO", str(VERSIONS_GPU / "resultats/modal" / f"{v}_b8M_s*_gpu")),
+                            ("A2C", os.path.join(a.runs, f"{v}_A2C_b8M_s*_gpu")),
+                            ("A2C entropie 0,05", os.path.join(a.runs, f"{v}_A2C_ENT_b8M_s*_gpu"))):
+            rs = [ancres(d) for d in sorted(glob.glob(motif))]
+            rs = [r for r in rs if r]
+            cel = []
+            for k in ("aleatoire", "glouton", "pgx", "X"):
+                xs = [r[k] for r in rs if k in r]
+                cel.append(f"{np.mean(xs):.0%} ± {np.std(xs):.0%}" if xs else "-")
+            L.append(f"| {v} | {meth} | {len(rs)} | " + " | ".join(cel) + " |")
+
     # entropie et parties décisives : effondrement de la politique
     L += ["", "## Entropie de la politique (moyenne des apprenants) et parties décisives", "",
           "| Run | entropie à 0,5 M | à 2 M | à 8 M | décisives / finies, dernière itération |", "|---|---|---|---|---|"]
     fig, ax = plt.subplots(1, 2, figsize=(11, 4))
     for d, coul, lab in [(x, ROUGE, "A2C") for x in sorted(glob.glob(os.path.join(a.runs, "*_A2C_b8M_s*_gpu")))] + \
+                        [(x, "#e08e0b", "A2C entropie 0,05") for x in sorted(glob.glob(os.path.join(a.runs, "*_A2C_ENT_b8M_s*_gpu")))] + \
                         [(x, BLEU, "PPO") for v in VERSIONS for x in sorted(glob.glob(str(VERSIONS_GPU / "resultats/modal" / f"{v}_b8M_s*_gpu")))]:
         if not os.path.exists(os.path.join(d, "journal.jsonl")):
             continue
@@ -99,7 +124,7 @@ def main():
         ax[0].plot(it[:, 0] / 1e6, it[:, 1], color=coul, alpha=0.35, lw=1, label=lab)
         if len(ev):
             ax[1].plot(ev[:, 0] / 1e6, ev[:, 1], color=coul, alpha=0.35, lw=1, label=lab)
-        if lab == "A2C":
+        if lab.startswith("A2C"):
             e_at = lambda c: it[np.argmin(np.abs(it[:, 0] - c)), 1]
             L.append(f"| {os.path.basename(d).replace('_b8M', '').replace('_gpu', '')} | {e_at(5e5):.2f} | {e_at(2e6):.2f} | "
                      f"{e_at(8e6):.2f} | {int(it[-1, 2])} / {int(it[-1, 3])} |")

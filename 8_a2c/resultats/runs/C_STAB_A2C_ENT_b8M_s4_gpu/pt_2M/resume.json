@@ -1,0 +1,52 @@
+{
+ "variante": "C_STAB_A2C_ENT",
+ "graine": 4,
+ "budget": 2000000.0,
+ "coups": 2015232,
+ "minutes": 3.4308241045000005,
+ "roles": [
+  "membre",
+  "membre",
+  "membre",
+  "membre"
+ ],
+ "representant": 0,
+ "round_robin": {
+  "0|1": {
+   "defaites": 0.0,
+   "nulles": 0.4609375,
+   "score": 0.76953125,
+   "victoires": 0.5390625
+  },
+  "0|2": {
+   "defaites": 0.015625,
+   "nulles": 0.484375,
+   "score": 0.7421875,
+   "victoires": 0.5
+  },
+  "0|3": {
+   "defaites": 0.4453125,
+   "nulles": 0.0,
+   "score": 0.5546875,
+   "victoires": 0.5546875
+  },
+  "1|2": {
+   "defaites": 0.546875,
+   "nulles": 0.0,
+   "score": 0.453125,
+   "victoires": 0.453125
+  },
+  "1|3": {
+   "defaites": 0.0,
+   "nulles": 0.453125,
+   "score": 0.7734375,
+   "victoires": 0.546875
+  },
+  "2|3": {
+   "defaites": 0.0,
+   "nulles": 0.53125,
+   "score": 0.734375,
+   "victoires": 0.46875
+  }
+ }
+}

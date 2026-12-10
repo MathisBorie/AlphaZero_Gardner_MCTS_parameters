@@ -1,0 +1,9 @@
+[
+ {
+  "id": "A_A2C_ENT_b8M_s2_gpu",
+  "statut": "finie",
+  "minutes": 7.1830360889434814,
+  "gpu": true,
+  "plateforme": "kaggle-T4"
+ }
+]

@@ -1,0 +1,66 @@
+[PRINC_SP_A2C_ENT] parts maximales ['0.812', '0.062', '0.062', '0.062']
+[PRINC_SP_A2C_ENT   0.0 min |  0.00 M] agent 0 : aléatoire 50%  glouton 8%
+[PRINC_SP_A2C_ENT   0.0 min |  0.00 M] agent 1 : aléatoire 50%  glouton 11%
+[PRINC_SP_A2C_ENT   0.0 min |  0.00 M] agent 2 : aléatoire 51%  glouton 9%
+[PRINC_SP_A2C_ENT   0.0 min |  0.00 M] agent 3 : aléatoire 51%  glouton 8%
+[PRINC_SP_A2C_ENT] compilation + 1re itération : 61.5 s
+   it 62 | entropie [1.24, 1.87, 1.56, 1.43] | KL 0.0017 | débit 11,751 coups/s
+[PRINC_SP_A2C_ENT   1.4 min |  1.02 M] agent 0 : aléatoire 84%  glouton 34%
+[PRINC_SP_A2C_ENT   1.4 min |  1.02 M] agent 1 : aléatoire 84%  glouton 31%
+[PRINC_SP_A2C_ENT   1.4 min |  1.02 M] agent 2 : aléatoire 56%  glouton 15%
+[PRINC_SP_A2C_ENT   1.4 min |  1.02 M] agent 3 : aléatoire 62%  glouton 18%
+[PRINC_SP_A2C_ENT] point de contrôle 1 M (1,015,808 coups, 1.8 min), représentant 0
+   it 123 | entropie [1.15, 1.64, 1.63, 0.92] | KL 0.0172 | débit 18,450 coups/s
+[PRINC_SP_A2C_ENT   2.1 min |  2.02 M] agent 0 : aléatoire 70%  glouton 26%
+[PRINC_SP_A2C_ENT   2.1 min |  2.02 M] agent 1 : aléatoire 68%  glouton 25%
+[PRINC_SP_A2C_ENT   2.1 min |  2.02 M] agent 2 : aléatoire 66%  glouton 16%
+[PRINC_SP_A2C_ENT   2.1 min |  2.02 M] agent 3 : aléatoire 65%  glouton 18%
+[PRINC_SP_A2C_ENT] point de contrôle 2 M (2,015,232 coups, 2.5 min), représentant 0
+   it 184 | entropie [1.46, 1.44, 1.62, 1.64] | KL 0.0007 | débit 22,741 coups/s
+[PRINC_SP_A2C_ENT   2.9 min |  3.01 M] agent 0 : aléatoire 77%  glouton 32%
+[PRINC_SP_A2C_ENT   2.9 min |  3.01 M] agent 1 : aléatoire 78%  glouton 26%
+[PRINC_SP_A2C_ENT   2.9 min |  3.01 M] agent 2 : aléatoire 67%  glouton 15%
+[PRINC_SP_A2C_ENT   2.9 min |  3.01 M] agent 3 : aléatoire 76%  glouton 22%
+   it 245 | entropie [1.17, 1.75, 1.6, 1.05] | KL 0.0015 | débit 25,827 coups/s
+[PRINC_SP_A2C_ENT   3.6 min |  4.01 M] agent 0 : aléatoire 84%  glouton 21%
+[PRINC_SP_A2C_ENT   3.6 min |  4.01 M] agent 1 : aléatoire 84%  glouton 22%
+[PRINC_SP_A2C_ENT   3.6 min |  4.01 M] agent 2 : aléatoire 67%  glouton 11%
+[PRINC_SP_A2C_ENT   3.6 min |  4.01 M] agent 3 : aléatoire 71%  glouton 21%
+[PRINC_SP_A2C_ENT] point de contrôle 4 M (4,014,080 coups, 4.0 min), représentant 0
+   it 306 | entropie [0.52, 0.63, 0.6, 0.87] | KL 0.0089 | débit 28,088 coups/s
+[PRINC_SP_A2C_ENT   4.4 min |  5.01 M] agent 0 : aléatoire 71%  glouton 23%
+[PRINC_SP_A2C_ENT   4.4 min |  5.01 M] agent 1 : aléatoire 72%  glouton 18%
+[PRINC_SP_A2C_ENT   4.4 min |  5.01 M] agent 2 : aléatoire 72%  glouton 27%
+[PRINC_SP_A2C_ENT   4.4 min |  5.01 M] agent 3 : aléatoire 81%  glouton 25%
+   it 367 | entropie [0.06, 0.79, 0.38, 0.0] | KL 0.0003 | débit 29,854 coups/s
+[PRINC_SP_A2C_ENT   5.1 min |  6.01 M] agent 0 : aléatoire 73%  glouton 17%
+[PRINC_SP_A2C_ENT   5.1 min |  6.01 M] agent 1 : aléatoire 71%  glouton 19%
+[PRINC_SP_A2C_ENT   5.1 min |  6.01 M] agent 2 : aléatoire 71%  glouton 22%
+[PRINC_SP_A2C_ENT   5.1 min |  6.01 M] agent 3 : aléatoire 71%  glouton 20%
+   it 428 | entropie [0.0, 0.0, 0.0, 0.0] | KL 0.0000 | débit 31,255 coups/s
+[PRINC_SP_A2C_ENT   5.8 min |  7.01 M] agent 0 : aléatoire 74%  glouton 18%
+[PRINC_SP_A2C_ENT   5.8 min |  7.01 M] agent 1 : aléatoire 68%  glouton 19%
+[PRINC_SP_A2C_ENT   5.8 min |  7.01 M] agent 2 : aléatoire 71%  glouton 21%
+[PRINC_SP_A2C_ENT   5.8 min |  7.01 M] agent 3 : aléatoire 70%  glouton 20%
+   it 489 | entropie [0.0, 0.0, 0.0, 0.0] | KL 0.0000 | débit 32,327 coups/s
+[PRINC_SP_A2C_ENT   6.6 min |  8.01 M] agent 0 : aléatoire 70%  glouton 21%
+[PRINC_SP_A2C_ENT   6.6 min |  8.01 M] agent 1 : aléatoire 68%  glouton 19%
+[PRINC_SP_A2C_ENT   6.6 min |  8.01 M] agent 2 : aléatoire 70%  glouton 17%
+[PRINC_SP_A2C_ENT   6.6 min |  8.01 M] agent 3 : aléatoire 68%  glouton 21%
+[PRINC_SP_A2C_ENT] point de contrôle 8 M (8,011,776 coups, 6.9 min), représentant 0
+[PRINC_SP_A2C_ENT   6.9 min |  8.01 M] agent 0 : aléatoire 72%  glouton 16%
+[PRINC_SP_A2C_ENT   6.9 min |  8.01 M] agent 1 : aléatoire 73%  glouton 18%
+[PRINC_SP_A2C_ENT   6.9 min |  8.01 M] agent 2 : aléatoire 70%  glouton 18%
+[PRINC_SP_A2C_ENT   6.9 min |  8.01 M] agent 3 : aléatoire 66%  glouton 23%
+[PRINC_SP_A2C_ENT] fini en 6.9 min, représentant : agent 0
+[X] parts maximales ['0.500']
+[X] compilation + 1re itération : 39.4 s
+[X] fini en 1.7 min, représentant : agent 0
+exploiteur vs /kaggle/working/runs_a2c/PRINC_SP_A2C_ENT_b8M_s4_gpu/final.pkl[0] : 100% (V100%/N0%/D0%)
+modèle Pgx chargé
+5 agents
+PRINC_SP_A2C_ENT_b8M_s4_gpu {'aleatoire': '68%', 'glouton': '18%', 'pgx': '12%'}
+pt_1M {'aleatoire': '82%', 'glouton': '31%', 'pgx': '18%'}
+pt_2M {'aleatoire': '66%', 'glouton': '25%', 'pgx': '16%'}
+pt_4M {'aleatoire': '84%', 'glouton': '21%', 'pgx': '21%'}
+pt_8M {'aleatoire': '67%', 'glouton': '21%', 'pgx': '16%'}

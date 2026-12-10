@@ -1,0 +1,105 @@
+{
+ "ancres": {
+  "A_A2C_ENT_b8M_s2_gpu": {
+   "aleatoire": {
+    "defaites": 0.08203125,
+    "nulles": 0.6484375,
+    "score": 0.59375,
+    "victoires": 0.26953125
+   },
+   "glouton": {
+    "defaites": 0.73046875,
+    "nulles": 0.26171875,
+    "score": 0.138671875,
+    "victoires": 0.0078125
+   },
+   "pgx": {
+    "defaites": 0.53125,
+    "nulles": 0.46875,
+    "score": 0.234375,
+    "victoires": 0.0
+   }
+  },
+  "pt_1M": {
+   "aleatoire": {
+    "defaites": 0.07421875,
+    "nulles": 0.6015625,
+    "score": 0.625,
+    "victoires": 0.32421875
+   },
+   "glouton": {
+    "defaites": 0.84375,
+    "nulles": 0.15234375,
+    "score": 0.080078125,
+    "victoires": 0.00390625
+   },
+   "pgx": {
+    "defaites": 0.703125,
+    "nulles": 0.296875,
+    "score": 0.1484375,
+    "victoires": 0.0
+   }
+  },
+  "pt_2M": {
+   "aleatoire": {
+    "defaites": 0.0546875,
+    "nulles": 0.61328125,
+    "score": 0.638671875,
+    "victoires": 0.33203125
+   },
+   "glouton": {
+    "defaites": 0.73046875,
+    "nulles": 0.2578125,
+    "score": 0.140625,
+    "victoires": 0.01171875
+   },
+   "pgx": {
+    "defaites": 0.4921875,
+    "nulles": 0.5078125,
+    "score": 0.25390625,
+    "victoires": 0.0
+   }
+  },
+  "pt_4M": {
+   "aleatoire": {
+    "defaites": 0.05078125,
+    "nulles": 0.66796875,
+    "score": 0.615234375,
+    "victoires": 0.28125
+   },
+   "glouton": {
+    "defaites": 0.75,
+    "nulles": 0.2421875,
+    "score": 0.12890625,
+    "victoires": 0.0078125
+   },
+   "pgx": {
+    "defaites": 0.484375,
+    "nulles": 0.515625,
+    "score": 0.2578125,
+    "victoires": 0.0
+   }
+  },
+  "pt_8M": {
+   "aleatoire": {
+    "defaites": 0.07421875,
+    "nulles": 0.60546875,
+    "score": 0.623046875,
+    "victoires": 0.3203125
+   },
+   "glouton": {
+    "defaites": 0.7578125,
+    "nulles": 0.234375,
+    "score": 0.125,
+    "victoires": 0.0078125
+   },
+   "pgx": {
+    "defaites": 0.54296875,
+    "nulles": 0.44921875,
+    "score": 0.232421875,
+    "victoires": 0.0078125
+   }
+  }
+ },
+ "croise": {}
+}
