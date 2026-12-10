@@ -293,12 +293,14 @@ def placement(nouveaux: list, ancres: list, unites: int = 3, mode: str = "") -> 
     paires = [(idx[a], idx[b], unites) for a in nouveaux for b in ancres]
     morceaux = [(t, e, mode) for t, e in TE.decouper(noms, paires)]
     print(len(paires), "paires,", len(morceaux), "morceaux", flush=True)
-    res = []
+    res, erreurs = [], []
     for r in tournoi_travail.map(morceaux, return_exceptions=True):
         if isinstance(r, Exception):
             print("ERREUR", repr(r)[:300], flush=True)
+            erreurs.append(repr(r)[:500])
             continue
         res.extend((noms[i], noms[j], v, nu, d) for i, j, v, nu, d in r)
+    assert res, "aucune partie jouée : " + " | ".join(erreurs[:3])
     return base64.b64encode(gzip.compress(json.dumps(res).encode())).decode()
 
 
