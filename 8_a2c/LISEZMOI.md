@@ -43,3 +43,30 @@ Décompresser les deux zips dans `8_a2c/resultats/` (dossiers `<VAR>_b8M_s<g>_gp
 `3_versions_gpu/resultats/modal/`). `liste_reseaux` de `outils/tournoi_elo.py` prend tout dossier `*_b8M_s*_gpu` du
 dossier qu'on lui donne (seuls les `_AZ_` sont exclus) : il suffira de lui passer aussi `8_a2c/resultats/` pour placer
 les agents A2C sur la même échelle Elo que les agents PPO.
+
+## Résultats (11 runs sur 20, première campagne Kaggle)
+
+Tableaux complets : `analyse_a2c.md` ; figures : `fig/a2c_elo_budget.png`, `fig/a2c_entropie_glouton.png` ;
+classement : `resultats/elo_a2c.json` (`PYTHONPATH=. python3 8_a2c/analyse_a2c.py --runs <runs> --elo 8_a2c/resultats/elo_a2c.json --md 8_a2c/analyse_a2c.md --fig 8_a2c/fig`).
+
+* **A2C plafonne sous le glouton.** À 8 M, les représentants A2C valent 129 à 234 Elo (moyenne par version 153 à 177),
+  contre 519 à 583 pour PPO avec les mêmes appariements, et 232 pour le glouton. A2C ne progresse plus après 1 M :
+  à 1 M il vaut déjà 111 à 174 Elo, au niveau de PPO à 1 M pour C_STAB seulement.
+* **Cause : effondrement de la politique.** Avec le coefficient d'entropie de PPO (0,01), l'entropie A2C tombe à 0 avant
+  0,5 M coups en self-play (A, B), avant 2 M en population (C_STAB, PRINC_SP retardent un peu l'effondrement). La politique
+  devient déterministe : en self-play, les 512 parties en cours sont identiques (toutes décisives, ou toutes nulles),
+  la GAE n'apporte plus de signal et l'apprentissage s'arrête. PPO garde une entropie de 0,3 à 0,5 jusqu'à 8 M :
+  l'écrêtage du ratio borne chaque mise à jour (KL ≈ 0,02 par itération, contre 0,1 à 0,4 pour A2C juste avant l'effondrement).
+* **Les appariements ne sauvent pas A2C.** Les variantes de ligue (anciennes versions, population, aides-exploiteurs),
+  qui séparent les versions PPO, ne séparent plus rien avec A2C : toutes finissent entre 153 et 177 Elo en moyenne.
+  La stabilité de l'algorithme d'apprentissage passe avant le choix des adversaires.
+* Essais courts sur CPU (A_A2C, 0,65 M) : un seul pas de gradient par itération ou un lr de 3e-5 retardent l'effondrement
+  sans l'empêcher ; un coefficient d'entropie de 0,05 l'empêche (variantes `*_A2C_ENT`, pas encore lancées sur GPU).
+
+## Ce qui diffère de la comparaison PPO
+
+* Entraînement et mesures contre les ancres : identiques (même commande `outils.ligue`, mêmes réglages).
+* Tournoi : le tournoi principal (266 joueurs) n'est pas rejoué. Les A2C sont placés contre 18 références à Elo fixé
+  (16 agents PPO publiés, en float16, + aléatoire + glouton), avec les mêmes règles de partie et le même modèle
+  Bradley-Terry ; 21 376 parties. Les IC ignorent l'incertitude (≈ ±15) des Elo de référence.
+  Version strictement identique : `complement_modal.sh` (tournoi_complement sur Modal, volume `gardner-runs`).
