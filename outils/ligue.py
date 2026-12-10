@@ -272,17 +272,19 @@ def tailles(part, taille_mb=None):
     return nmb, m
 
 
-def faire_iteration(parts, ents, meme_reseau, idx_az=-1, nb_blocs_az=0, taille_mb=None, mcts=0, algo="ppo"):
+def faire_iteration(parts, ents, meme_reseau, idx_az=-1, nb_blocs_az=0, taille_mb=None, mcts=0, algo="ppo", lr=None):
     """parts[n] : part maximale des coups jouée par l'apprenant n (fixe la taille de son échantillon).
     taille_mb : taille des mini-lots (par défaut CFG) ; plus petite = plus de mises à jour par échantillon.
     mcts : 0 = PPO ; > 0 = AlphaZero (recherche Gumbel de mcts simulations, perte perte_az).
     algo : "ppo" (perte_ppo, CFG["epoques"] époques) ou "a2c" (perte_a2c, EPOQUES_A2C époque) ; ignoré si mcts > 0.
-    A2C garde le rollout, la GAE par siège, les mini-lots et l'optimiseur de PPO : seule la mise à jour change."""
+    A2C garde le rollout, la GAE par siège, les mini-lots et l'optimiseur de PPO : seule la mise à jour change.
+    lr : pas d'apprentissage propre à la variante (par défaut CFG["lr"]) ; l'état d'Adam a la même forme."""
     assert not (mcts and nb_blocs_az), "AlphaZero : pas de blocs contre le modèle Pgx"
     assert algo in ("ppo", "a2c"), algo
     a2c = algo == "a2c" and not mcts
     perte = perte_az if mcts else (perte_a2c if a2c else perte_ppo)
     epoques = EPOQUES_A2C if a2c else CFG["epoques"]
+    opt = optimiseur if lr is None else optax.chain(optax.clip_by_global_norm(CFG["norme_grad_max"]), optax.adam(lr, eps=1e-5))
     L = len(parts)
     dims = [tailles(p, taille_mb) for p in parts]
 
@@ -319,7 +321,7 @@ def faire_iteration(parts, ents, meme_reseau, idx_az=-1, nb_blocs_az=0, taille_m
                 for b in range(nmb):
                     mb = {k: v[perm[b * tmb:(b + 1) * tmb]] for k, v in d.items()}
                     (_, inf), gr = jax.value_and_grad(perte, has_aux=True)(p, mb, ents[n])
-                    up, o = optimiseur.update(gr, o, p)
+                    up, o = opt.update(gr, o, p)
                     p = optax.apply_updates(p, up)
                     inf_n.append(inf)
             nouv_p.append(p)
@@ -598,6 +600,12 @@ for _v in ("A", "B", "C_STAB", "PRINC_SP"):
 for _v in ("A", "B", "C_STAB", "PRINC_SP"):
     VARIANTES[_v + "_A2C"] = dict(VARIANTES[_v], algo="a2c",
                                   desc="A2C (1 époque, sans écrêtage) ; appariements de " + _v + " : " + VARIANTES[_v]["desc"])
+# A2C_ENT : avec le coefficient d'entropie de PPO (0,01), la politique A2C s'effondre (entropie -> 0 vers 0,3 M coups,
+# parties toutes identiques en self-play). Seul changement ici : coefficient d'entropie 0,05 pour chaque apprenant.
+for _v in ("A", "B", "C_STAB", "PRINC_SP"):
+    VARIANTES[_v + "_A2C_ENT"] = dict(VARIANTES[_v + "_A2C"],
+                                      apprenants=[dict(a, ent=0.05) for a in VARIANTES[_v]["apprenants"]],
+                                      desc="A2C, entropie 0,05 ; appariements de " + _v + " : " + VARIANTES[_v]["desc"])
 
 
 @jax.jit
@@ -690,7 +698,7 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
         lg.P, lg.idx_az = 1, 2
         lg.pool_rempli, lg.pool_info = [True], [("cible", 0)]
     iteration = faire_iteration(parts, ents, var.get("meme_reseau", False), lg.idx_az, nb_az, var.get("taille_mb"),
-                                var.get("mcts", 0), var.get("algo", "ppo"))
+                                var.get("mcts", 0), var.get("algo", "ppo"), var.get("lr"))
     cle = jax.random.PRNGKey(graine)
     cle, ke = jax.random.split(cle)
     etats = init_lot(jax.random.split(ke, G))
@@ -830,7 +838,7 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
                 reprise=dict(source=reprise, depart=depart) if reprise else None,
                 etat_reprise=dict(source=etat_reprise, coups=coups) if etat_reprise else None, points=points,
                 parts=parts, ents=ents, cfg=CFG,
-                stab={k: var.get(k) for k in ("taille_mb", "pbt", "moyenne", "aimant", "mcts", "algo") if var.get(k)}))
+                stab={k: var.get(k) for k in ("taille_mb", "pbt", "moyenne", "aimant", "mcts", "algo", "lr") if var.get(k)}))
     print(f"[{nom_var}] parts maximales {['%.3f' % p for p in parts]}", flush=True)
     debut, temps_eval = time.perf_counter(), 0.0
     if journal_eval and not etat_reprise:
