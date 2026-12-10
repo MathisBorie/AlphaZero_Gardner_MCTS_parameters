@@ -221,6 +221,32 @@ def perte_ppo(params, mb, coef_ent):
     return total, dict(perte_val=perte_val, entropie=entropie, kl=moy((ratio - 1) - jnp.log(ratio)))
 
 
+def perte_a2c(params, mb, coef_ent):
+    """A2C (acteur-critique avantage, synchrone) : gradient de politique simple −log π(a|s)·Â, sans ratio
+    d'importance ni écrêtage, chaque transition vue une seule fois (1 époque, cf. EPOQUES_A2C).
+    Mêmes ingrédients que perte_ppo par ailleurs : avantages GAE normalisés, tête de valeur, bonus d'entropie."""
+    logits, valeur = reseau.apply(params, mb["obs"])
+    logits = masquer(logits, mb["masque"])
+    logp_tous = jax.nn.log_softmax(logits)
+    logp = jnp.take_along_axis(logp_tous, mb["action"][:, None], axis=1)[:, 0]
+    w = mb["w"]
+    ws = w.sum() + 1e-8
+    moy = lambda x: (x * w).sum() / ws
+    adv = mb["adv"]
+    mu = moy(adv)
+    adv = (adv - mu) / (jnp.sqrt(moy((adv - mu) ** 2)) + 1e-8)
+    perte_pol = -moy(logp * adv)
+    perte_val = 0.5 * moy((valeur - mb["ret"]) ** 2)
+    entropie = moy(-jnp.where(mb["masque"], jnp.exp(logp_tous) * logp_tous, 0.0).sum(-1))
+    total = perte_pol + CFG["coef_valeur"] * perte_val - coef_ent * entropie
+    # kl : écart à la politique qui a joué (diagnostic seulement ; il n'entre pas dans la perte)
+    ratio = jnp.exp(jax.lax.stop_gradient(logp) - mb["logp"])
+    return total, dict(perte_val=perte_val, entropie=entropie, kl=moy((ratio - 1) - jnp.log(ratio)))
+
+
+EPOQUES_A2C = 1                    # A2C : une seule passe sur l'échantillon (PPO : CFG["epoques"] = 4)
+
+
 def perte_az(params, mb, coef_ent):
     """AlphaZero : entropie croisée vers la politique de la recherche + erreur quadratique de la valeur
     (cible : retour λ, comme le critique de PPO, car les parties continuent d'une itération à l'autre)."""
@@ -246,12 +272,17 @@ def tailles(part, taille_mb=None):
     return nmb, m
 
 
-def faire_iteration(parts, ents, meme_reseau, idx_az=-1, nb_blocs_az=0, taille_mb=None, mcts=0):
+def faire_iteration(parts, ents, meme_reseau, idx_az=-1, nb_blocs_az=0, taille_mb=None, mcts=0, algo="ppo"):
     """parts[n] : part maximale des coups jouée par l'apprenant n (fixe la taille de son échantillon).
     taille_mb : taille des mini-lots (par défaut CFG) ; plus petite = plus de mises à jour par échantillon.
-    mcts : 0 = PPO ; > 0 = AlphaZero (recherche Gumbel de mcts simulations, perte perte_az)."""
+    mcts : 0 = PPO ; > 0 = AlphaZero (recherche Gumbel de mcts simulations, perte perte_az).
+    algo : "ppo" (perte_ppo, CFG["epoques"] époques) ou "a2c" (perte_a2c, EPOQUES_A2C époque) ; ignoré si mcts > 0.
+    A2C garde le rollout, la GAE par siège, les mini-lots et l'optimiseur de PPO : seule la mise à jour change."""
     assert not (mcts and nb_blocs_az), "AlphaZero : pas de blocs contre le modèle Pgx"
-    perte = perte_az if mcts else perte_ppo
+    assert algo in ("ppo", "a2c"), algo
+    a2c = algo == "a2c" and not mcts
+    perte = perte_az if mcts else (perte_a2c if a2c else perte_ppo)
+    epoques = EPOQUES_A2C if a2c else CFG["epoques"]
     L = len(parts)
     dims = [tailles(p, taille_mb) for p in parts]
 
@@ -282,7 +313,7 @@ def faire_iteration(parts, ents, meme_reseau, idx_az=-1, nb_blocs_az=0, taille_m
             d["w"] = (jnp.arange(m) < nb).astype(jnp.float32)
             p, o = apprenants[n], opts[n]
             inf_n = []
-            for _ in range(CFG["epoques"]):
+            for _ in range(epoques):
                 cle, kp = jax.random.split(cle)
                 perm = jax.random.permutation(kp, m)
                 for b in range(nmb):
@@ -562,6 +593,12 @@ for _v in ("A", "B", "C_STAB", "PRINC_SP"):
     VARIANTES[_v + "_AZ"] = dict(VARIANTES[_v], mcts=8,
                                  desc="AlphaZero Gumbel (8 simulations) ; appariements de " + _v + " : " + VARIANTES[_v]["desc"])
 
+# A2C (gradient de politique avec avantage, sans ratio écrêté, 1 époque) avec les mêmes appariements que la variante PPO
+# correspondante : même réseau, même budget, même GAE, mêmes coefficients ; seul l'algorithme d'apprentissage change.
+for _v in ("A", "B", "C_STAB", "PRINC_SP"):
+    VARIANTES[_v + "_A2C"] = dict(VARIANTES[_v], algo="a2c",
+                                  desc="A2C (1 époque, sans écrêtage) ; appariements de " + _v + " : " + VARIANTES[_v]["desc"])
+
 
 @jax.jit
 def moyenner(apprenants, tau):
@@ -653,7 +690,7 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
         lg.P, lg.idx_az = 1, 2
         lg.pool_rempli, lg.pool_info = [True], [("cible", 0)]
     iteration = faire_iteration(parts, ents, var.get("meme_reseau", False), lg.idx_az, nb_az, var.get("taille_mb"),
-                                var.get("mcts", 0))
+                                var.get("mcts", 0), var.get("algo", "ppo"))
     cle = jax.random.PRNGKey(graine)
     cle, ke = jax.random.split(cle)
     etats = init_lot(jax.random.split(ke, G))
@@ -793,7 +830,7 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
                 reprise=dict(source=reprise, depart=depart) if reprise else None,
                 etat_reprise=dict(source=etat_reprise, coups=coups) if etat_reprise else None, points=points,
                 parts=parts, ents=ents, cfg=CFG,
-                stab={k: var.get(k) for k in ("taille_mb", "pbt", "moyenne", "aimant", "mcts") if var.get(k)}))
+                stab={k: var.get(k) for k in ("taille_mb", "pbt", "moyenne", "aimant", "mcts", "algo") if var.get(k)}))
     print(f"[{nom_var}] parts maximales {['%.3f' % p for p in parts]}", flush=True)
     debut, temps_eval = time.perf_counter(), 0.0
     if journal_eval and not etat_reprise:
