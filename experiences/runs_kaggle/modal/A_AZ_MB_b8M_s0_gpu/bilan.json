@@ -1,0 +1,9 @@
+[
+ {
+  "id": "A_AZ_MB_b8M_s0_gpu",
+  "statut": "entrainee",
+  "minutes": 27.661437737941743,
+  "gpu": true,
+  "plateforme": "modal-T4"
+ }
+]
