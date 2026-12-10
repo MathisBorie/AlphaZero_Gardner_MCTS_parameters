@@ -2615,6 +2615,346 @@
    "statut": "faite",
    "acc": "modal",
    "noyau": "modal"
+  },
+  {
+   "id": "A_b8M_s5_gpu",
+   "var": "A",
+   "graine": 5,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_b8M_s5_gpu",
+   "var": "B",
+   "graine": 5,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_b8M_s6_gpu",
+   "var": "A",
+   "graine": 6,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_b8M_s6_gpu",
+   "var": "B",
+   "graine": 6,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_b8M_s7_gpu",
+   "var": "A",
+   "graine": 7,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_b8M_s7_gpu",
+   "var": "B",
+   "graine": 7,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_b8M_s8_gpu",
+   "var": "A",
+   "graine": 8,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_b8M_s8_gpu",
+   "var": "B",
+   "graine": 8,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_b8M_s9_gpu",
+   "var": "A",
+   "graine": 9,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_b8M_s9_gpu",
+   "var": "B",
+   "graine": 9,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_b8M_s10_gpu",
+   "var": "A",
+   "graine": 10,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_b8M_s10_gpu",
+   "var": "B",
+   "graine": 10,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_b8M_s11_gpu",
+   "var": "A",
+   "graine": 11,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_b8M_s11_gpu",
+   "var": "B",
+   "graine": 11,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_b8M_s12_gpu",
+   "var": "A",
+   "graine": 12,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_b8M_s12_gpu",
+   "var": "B",
+   "graine": 12,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_b8M_s13_gpu",
+   "var": "A",
+   "graine": 13,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_b8M_s13_gpu",
+   "var": "B",
+   "graine": 13,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_b8M_s14_gpu",
+   "var": "A",
+   "graine": 14,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_b8M_s14_gpu",
+   "var": "B",
+   "graine": 14,
+   "budget": 8000000.0,
+   "budget_x": 2000000.0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 14,
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
   }
  ],
  "noyaux": {

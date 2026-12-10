@@ -1,0 +1,36 @@
+[A] parts maximales ['1.000']
+[A   0.0 min |  0.00 M] agent 0 : aléatoire 50%  glouton 9%
+[A] compilation + 1re itération : 69.1 s
+   it 62 | entropie [0.62] | KL 0.0224 | débit 9,800 coups/s
+[A   1.7 min |  1.02 M] agent 0 : aléatoire 86%  glouton 68%
+[A] point de contrôle 1 M (1,015,808 coups, 1.8 min), représentant 0
+   it 123 | entropie [0.47] | KL 0.0202 | débit 14,318 coups/s
+[A   2.4 min |  2.02 M] agent 0 : aléatoire 83%  glouton 55%
+[A] point de contrôle 2 M (2,015,232 coups, 2.5 min), représentant 0
+   it 184 | entropie [0.41] | KL 0.0227 | débit 17,028 coups/s
+[A   3.1 min |  3.01 M] agent 0 : aléatoire 84%  glouton 73%
+   it 245 | entropie [0.44] | KL 0.0262 | débit 18,793 coups/s
+[A   3.7 min |  4.01 M] agent 0 : aléatoire 83%  glouton 71%
+[A] point de contrôle 4 M (4,014,080 coups, 3.8 min), représentant 0
+   it 306 | entropie [0.42] | KL 0.0189 | débit 20,053 coups/s
+[A   4.4 min |  5.01 M] agent 0 : aléatoire 84%  glouton 82%
+   it 367 | entropie [0.48] | KL 0.0218 | débit 20,992 coups/s
+[A   5.0 min |  6.01 M] agent 0 : aléatoire 86%  glouton 83%
+   it 428 | entropie [0.41] | KL 0.0261 | débit 21,712 coups/s
+[A   5.7 min |  7.01 M] agent 0 : aléatoire 85%  glouton 82%
+   it 489 | entropie [0.41] | KL 0.0231 | débit 22,295 coups/s
+[A   6.4 min |  8.01 M] agent 0 : aléatoire 88%  glouton 84%
+[A] point de contrôle 8 M (8,011,776 coups, 6.4 min), représentant 0
+[A   6.4 min |  8.01 M] agent 0 : aléatoire 84%  glouton 83%
+[A] fini en 6.4 min, représentant : agent 0
+[X] parts maximales ['0.500']
+[X] compilation + 1re itération : 34.5 s
+[X] fini en 1.5 min, représentant : agent 0
+exploiteur vs /runs/A_b8M_s14_gpu/final.pkl[0] : 71% (V45%/N52%/D3%)
+modèle Pgx chargé
+5 agents
+A_b8M_s14_gpu {'aleatoire': '84%', 'glouton': '82%', 'pgx': '48%'}
+pt_1M {'aleatoire': '87%', 'glouton': '65%', 'pgx': '12%'}
+pt_2M {'aleatoire': '87%', 'glouton': '60%', 'pgx': '22%'}
+pt_4M {'aleatoire': '84%', 'glouton': '72%', 'pgx': '31%'}
+pt_8M {'aleatoire': '88%', 'glouton': '81%', 'pgx': '53%'}

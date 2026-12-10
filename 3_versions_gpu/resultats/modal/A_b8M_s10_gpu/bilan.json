@@ -1,0 +1,9 @@
+[
+ {
+  "id": "A_b8M_s10_gpu",
+  "statut": "finie",
+  "minutes": 8.23620448509852,
+  "gpu": true,
+  "plateforme": "modal-T4"
+ }
+]
