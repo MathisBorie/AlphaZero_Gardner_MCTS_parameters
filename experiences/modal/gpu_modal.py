@@ -120,20 +120,23 @@ ENV_GPU = dict(JAX_PLATFORMS="cuda,cpu", XLA_PYTHON_CLIENT_PREALLOCATE="false", 
 _MOTEUR = {}
 
 
-def _moteur():
+def _moteur(mode=""):
+    """mode "az" : configuration du tournoi AlphaZero (variable TOURNOI lue par tournoi_elo à l'import)."""
     import os
-    os.environ.update(ENV_GPU)
+    os.environ.update(ENV_GPU, TOURNOI=mode)
     sys.path.insert(0, "/root/code")
-    if "m" not in _MOTEUR:
+    if mode not in _MOTEUR:
+        import importlib
         import tournoi_elo as TE
-        _MOTEUR["m"] = TE.moteur("/runs")
-    return _MOTEUR["m"]
+        TE = importlib.reload(TE)
+        _MOTEUR[mode] = TE.moteur("/runs")
+    return _MOTEUR[mode]
 
 
 @app.function(gpu="T4", timeout=3 * 3600, volumes={"/runs": vol}, max_containers=10)
 def tournoi_travail(morceau) -> list:
-    t, entrees = morceau
-    _, _, jouer = _moteur()
+    t, entrees, *mode = morceau
+    _, _, jouer = _moteur(mode[0] if mode else "")
     return jouer(t, [tuple(e) for e in entrees])
 
 
@@ -225,10 +228,13 @@ def tournoi_chef(parties_phase2: int = 100000, tours: int = 3) -> str:
 
 @app.function(timeout=12 * 3600, volumes={"/runs": vol})
 def tournoi_complement(parties_phase2: int = 30000, tours: int = 2, partenaires_mcts: int = None,
-                       source: str = "resultats.json") -> str:
+                       source: str = "resultats.json", sortie: str = "", mode: str = "") -> str:
     """Ajoute au tournoi les joueurs nouveaux du volume : leurs paires contre tout le monde (1 unité), puis des tours
-    au prorata de p(1-p) restreints aux paires qui les touchent. Les anciens résultats sont gardés (réindexés par nom)."""
+    au prorata de p(1-p) restreints aux paires qui les touchent. Les anciens résultats sont gardés (réindexés par nom).
+    sortie : suffixe des fichiers écrits (resultats<sortie>.json, elo<sortie>.json) ; mode "az" : tournoi AlphaZero."""
+    import os
     import numpy as np
+    os.environ["TOURNOI"] = mode
     sys.path.insert(0, "/root/code")
     import tournoi_elo as TE
     vol.reload()
@@ -252,21 +258,21 @@ def tournoi_complement(parties_phase2: int = 30000, tours: int = 2, partenaires_
         else:
             R = TE.bradley_terry(*TE.agreger(resultats, M), ref)
             paires = TE.phase2(noms, R, parties_phase2 / tours, rng, sous=nouveaux)
-        morceaux = TE.decouper(noms, paires)
+        morceaux = [(t, e, mode) for t, e in TE.decouper(noms, paires)]
         print("complément", k, len(paires), "paires,", len(morceaux), "morceaux", flush=True)
         for r in tournoi_travail.map(morceaux, return_exceptions=True):
             if isinstance(r, Exception):
                 print("ERREUR", repr(r)[:300], flush=True)
                 continue
             resultats.extend(r)
-        (d / "resultats.json").write_text(json.dumps(dict(noms=noms, resultats=resultats)))
+        (d / f"resultats{sortie}.json").write_text(json.dumps(dict(noms=noms, resultats=resultats)))
         vol.commit()
         print("complément", k, "fini, parties", sum(v + nu + dd for _, _, v, nu, dd in resultats), flush=True)
     S, n = TE.agreger(resultats, M)
     R = TE.bradley_terry(S, n, ref)
     lo, hi = TE.bootstrap(resultats, M, ref)
-    (d / "elo.json").write_text(json.dumps(dict(noms=noms, elo=R.tolist(), bas=lo.tolist(), haut=hi.tolist(),
-                                                parties=n.sum(1).tolist(), phase="fini+complement")))
+    (d / f"elo{sortie}.json").write_text(json.dumps(dict(noms=noms, elo=R.tolist(), bas=lo.tolist(), haut=hi.tolist(),
+                                                         parties=n.sum(1).tolist(), phase="fini+complement")))
     vol.commit()
     return "fini"
 
