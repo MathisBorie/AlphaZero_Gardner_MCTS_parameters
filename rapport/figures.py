@@ -48,8 +48,19 @@ def elo(fichier):
         int(sum(e["parties"]) // 2), len(e["noms"])
 
 
-E, NB_PARTIES, NB_JOUEURS = elo("elo.json")
-EAZ, NB_PARTIES_AZ, NB_JOUEURS_AZ = elo("elo_avec_az.json")
+# Deux modes. Par défaut (rapport.tex actuel) : rien ne change, deux tournois, fichiers d'origine.
+# ECHELLE=fusion (rapport_propose.tex, revue) : une seule échelle. Les deux tournois partagent leurs 266 584 premières
+# parties ; 4_tournoi_elo/fusion_tournois.py les réunit. Les sorties portent alors le suffixe « _fusion » et
+# n'écrasent aucun fichier existant.
+import os
+FUSION = os.environ.get("ECHELLE") == "fusion"
+SUF = "_fusion" if FUSION else ""
+if FUSION:
+    E, NB_PARTIES, NB_JOUEURS = elo("elo_fusion.json")
+    EAZ, NB_PARTIES_AZ, NB_JOUEURS_AZ = E, NB_PARTIES, NB_JOUEURS
+else:
+    E, NB_PARTIES, NB_JOUEURS = elo("elo.json")
+    EAZ, NB_PARTIES_AZ, NB_JOUEURS_AZ = elo("elo_avec_az.json")
 BASES = {b: E[b]["elo"] for b in ["aleatoire", "glouton", "minimax2", "pgx", "pgx_mcts8", "pgx_mcts32"]}
 
 
@@ -102,7 +113,7 @@ def fig_appariements():
     h = [plt.Rectangle((0, 0), 1, 1, color=c) for _, c in T.values()]
     ax.legend(h, [l for l, _ in T.values()], ncol=3, loc="upper center", bbox_to_anchor=(.45, .02), frameon=False,
               handlelength=1, columnspacing=1)
-    fig.savefig(FIG / "appariements.pdf")
+    fig.savefig(FIG / f"appariements{SUF}.pdf")
     plt.close(fig)
 
 
@@ -137,7 +148,7 @@ def fig_courbes():
         ax.grid(alpha=.2, lw=.5)
         ax.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="none", framealpha=.9, fontsize=6.8)
     fig.tight_layout(w_pad=.8)
-    fig.savefig(FIG / "courbes.pdf")
+    fig.savefig(FIG / f"courbes{SUF}.pdf")
     plt.close(fig)
 
 
@@ -164,7 +175,7 @@ def fig_elo_budget():
         ax.legend(loc="upper left", frameon=False, ncol=1 if len(vs) < 4 else 2)
     axs[0].set_ylabel("Elo (aléatoire = 0)")
     fig.tight_layout(w_pad=.5)
-    fig.savefig(FIG / "elo_budget.pdf")
+    fig.savefig(FIG / f"elo_budget{SUF}.pdf")
     plt.close(fig)
 
 
@@ -189,7 +200,7 @@ def fig_mcts():
     ax.set_xlabel("recherche au moment de jouer $(n, m)$")
     ax.grid(alpha=.2, lw=.5, axis="y")
     ax.legend(loc="upper left", frameon=False)
-    fig.savefig(FIG / "mcts.pdf")
+    fig.savefig(FIG / f"mcts{SUF}.pdf")
     plt.close(fig)
 
 
@@ -216,7 +227,7 @@ def fig_az():
     ax.xaxis.set_major_locator(FixedLocator([1, 2, 5, 10, 20, 35]))
     ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda x, _: f"{x:g}"))
     ax.xaxis.set_minor_formatter(NullFormatter())
-    fig.savefig(FIG / "az.pdf")
+    fig.savefig(FIG / f"az{SUF}.pdf")
     plt.close(fig)
 
 
@@ -242,12 +253,14 @@ def tableaux():
             d = "---"
         else:
             m, lo, hi = diff_bootstrap(elos(v), a8)
+            from scipy import stats
+            pw = stats.ttest_ind(elos(v), a8, equal_var=False).pvalue   # Welch : le bootstrap à 5 graines est trop étroit
             d = f"${m:+.0f}$ \\textcolor{{gris}}{{[{lo:+.0f}, {hi:+.0f}]}}"
-            if lo > 0 or hi < 0:
+            if (pw < 0.05) if FUSION else (lo > 0 or hi < 0):    # fusion : gras selon Welch
                 d = "\\textbf{" + d + "}"
         best = elos(v).max()
         L.append(f"{TEX[v]} & {part[v]}\\,\\% & " + " & ".join(cells) + f" & {d} \\\\")
-    (RACINE / "rapport" / "tableau_elo.tex").write_text("\n".join(L) + "\n")
+    (RACINE / "rapport" / f"tableau_elo{SUF}.tex").write_text("\n".join(L) + "\n")
     # recherche au moment de jouer
     R = [("", "réseau seul"), ("+M8x8", "(8, 8)"), ("+M16x8", "(16, 8)"), ("+M32x16", "(32, 16)"), ("+M32x8", "(32, 8)")]
     L = []
@@ -255,14 +268,14 @@ def tableaux():
         L.append(f"{TEX[v]} & " + " & ".join(ms(elos(v, "8M", r)) for r, _ in R) + " \\\\")
     g = [np.mean([elos(v, "8M", r).mean() - elos(v, "8M").mean() for v in ["A", "B", "C_STAB", "PRINC_SP"]]) for r, _ in R[1:]]
     L.append("\\midrule\ngain moyen & --- & " + " & ".join(f"${x:+.0f}$" for x in g) + " \\\\")
-    (RACINE / "rapport" / "tableau_mcts.tex").write_text("\n".join(L) + "\n")
+    (RACINE / "rapport" / f"tableau_mcts{SUF}.tex").write_text("\n".join(L) + "\n")
     # chiffres cités dans le texte
     C = dict(nb_parties=NB_PARTIES, nb_joueurs=NB_JOUEURS, nb_parties_az=NB_PARTIES_AZ, nb_joueurs_az=NB_JOUEURS_AZ,
              **{f"base_{k}": round(v) for k, v in BASES.items()})
     for v in ["A", "B", "C_STAB", "PRINC_SP"]:
         for suf, lab in [("", "ppo"), ("_AZ", "az")]:
             C[f"az_{v}_{lab}"] = round(np.mean([EAZ[f"{v}{suf}_s{s}@8M"]["elo"] for s in GRAINES]))
-    (RACINE / "rapport" / "chiffres.json").write_text(json.dumps(C, indent=1))
+    (RACINE / "rapport" / f"chiffres{SUF}.json").write_text(json.dumps(C, indent=1))
     print(json.dumps(C, indent=1))
 
 
@@ -345,3 +358,115 @@ def tableau_cpu():
 
 if __name__ == "__main__":
     tableau_cpu()
+
+
+# ------------------------------------------------------------------ figure 6 : Elo selon les données propres à l'agent (T4)
+def rho_mesure(v):
+    """Part moyenne des transitions qui entraînent l'agent évalué (représentant final), mesurée dans les journaux,
+    moyenne sur les graines (16 384 transitions par itération)."""
+    r = []
+    for s in GRAINES:
+        d = dossier(v, s)
+        rep = json.load(open(d + "/resume.json")).get("representant", 0)
+        it = [json.loads(l) for l in open(d + "/journal.jsonl") if l.startswith('{"type": "iter"')]
+        r.append(np.mean([x["agents"][rep]["nb_trans"] for x in it]) / 16384)
+    return float(np.mean(r))
+
+
+def biais_selection(v):
+    """Écart d'Elo entre le représentant et la moyenne des 4 membres, estimé par Bradley-Terry sur le round-robin
+    interne de fin de run (128 parties par paire). Mesuré sur les parties mêmes qui ont servi à choisir : il
+    surestime l'avantage réel (malédiction du vainqueur) et sert de borne haute du biais de sélection."""
+    from outils.elo import bradley_terry
+    ecarts = []
+    for s in GRAINES:
+        r = json.load(open(dossier(v, s) + "/resume.json"))
+        S, n = np.zeros((4, 4)), np.zeros((4, 4))
+        for k, x in r["round_robin"].items():
+            a, b = map(int, k.split("|"))
+            S[a, b] += 128 * x["score"]; S[b, a] += 128 * (1 - x["score"]); n[a, b] = n[b, a] = 128
+        R = bradley_terry(S, n, 0)
+        ecarts.append(R[r["representant"]] - R.mean())
+    return float(np.mean(ecarts)), float(np.std(ecarts, ddof=1))
+
+
+def donnees_propres():
+    """Elo à chaque sauvegarde en fonction de rho * budget ; écart à la courbe de A interpolée (en log2 des données)
+    là où rho * budget est dans [1 M, 8 M] (pas d'extrapolation)."""
+    xa = np.log2(BUDGETS)
+    ya = np.array([elos("A", f"{b}M").mean() for b in BUDGETS])
+    res = {}
+    for v in VERSIONS:
+        rho = rho_mesure(v)
+        pts = []
+        for b in BUDGETS:
+            e = elos(v, f"{b}M")
+            x = rho * b
+            ref = float(np.interp(np.log2(x), xa, ya)) if 1 - 1e-9 <= x <= 8 + 1e-9 else None
+            pts.append(dict(budget=b, donnees=x, elo=float(e.mean()), et=float(e.std(ddof=1)),
+                            ecart_A=None if ref is None else float(e.mean() - ref)))
+        res[v] = dict(rho=rho, points=pts)
+    return res
+
+
+def fig_rho():
+    D = donnees_propres()
+    fig, ax = plt.subplots(figsize=(4.6, 2.8))
+    for v in VERSIONS:
+        x = np.array([p["donnees"] for p in D[v]["points"]])
+        y = np.array([p["elo"] for p in D[v]["points"]])
+        s = np.array([p["et"] for p in D[v]["points"]])
+        sel = v in ("C", "C_STAB")
+        ax.errorbar(x, y, yerr=s, color=COUL[v], marker="s" if sel else "o", ms=3, capsize=1.5,
+                    lw=2.2 if v == "A" else 1.1, elinewidth=.6, ls="--" if sel else "-", zorder=3 if v == "A" else 2,
+                    label=f"{v} ($\\rho$={100 * D[v]['rho']:.0f} %)")
+    for b in ("glouton", "pgx", "minimax2"):
+        ax.axhline(BASES[b], color="#999", lw=.7, ls=(0, (4, 3)), zorder=0)
+    tracer_base(ax, BASES)
+    ax.set_xscale("log", base=2)
+    tk = [.25, .5, 1, 2, 4, 8]
+    ax.set_xticks(tk, [f"{t:g} M" for t in tk])
+    ax.minorticks_off()
+    ax.set_xlabel(r"demi-coups qui entraînent l'agent évalué ($\rho \times$ budget)")
+    ax.set_ylabel("Elo (aléatoire = 0)")
+    ax.grid(alpha=.2, lw=.5)
+    ax.legend(loc="lower right", frameon=False, ncol=2, fontsize=6.3, columnspacing=.8, handlelength=1.6)
+    fig.savefig(FIG / "elo_rho.pdf")
+    plt.close(fig)
+    return D
+
+
+def chiffres_revue():
+    """Chiffres ajoutés par la revue (T2 à T5), fusionnés dans chiffres.json."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("bca", TOURNOI / "b_contre_a.py")
+    bca = importlib.util.module_from_spec(spec); spec.loader.exec_module(bca)
+    C = json.loads((RACINE / "rapport" / f"chiffres{SUF}.json").read_text())
+    D = donnees_propres()
+    C["rho"] = {v: round(100 * D[v]["rho"], 1) for v in VERSIONS}
+    C["ecart_A_donnees_egales"] = {v: [[p["donnees"], None if p["ecart_A"] is None else round(p["ecart_A"])]
+                                       for p in D[v]["points"]] for v in VERSIONS}
+    C["biais_selection"] = {v: [round(x) for x in biais_selection(v)] for v in ("C", "C_STAB")}
+    ft5 = TOURNOI / "resultats" / "elo_fusion_t5.json"          # graines 5 à 14 (T5) si disponibles
+    if ft5.exists():
+        e5 = json.loads(ft5.read_text())
+        flat = dict(zip(e5["noms"], e5["elo"]))
+        C["decalage_t5"] = round(float(np.max(np.abs([flat[n] - x["elo"] for n, x in E.items() if n in flat]))))
+    else:
+        flat = {n: x["elo"] for n, x in E.items()}
+    toutes = sorted({int(re.search(r"_s(\d+)@", n)[1]) for n in flat if re.match(r"[AB]_s\d+@8M$", n)})
+    C["b_contre_a"] = {k: {kk: (np.round(vv, 3).tolist() if isinstance(vv, (list, float)) else vv) for kk, vv in r.items()}
+                       for k, r in bca.analyse(flat, toutes).items()}
+    C["b_contre_a"]["graines"] = toutes
+    # PPO + MCTS 8 sur 5 graines (réglage (8, 8)) et AlphaZero + MCTS 8 (8 simulations, 16 candidats), même échelle
+    for v in ["A", "B", "C_STAB", "PRINC_SP"]:
+        C[f"az_{v}_ppo_m8"] = round(elos(v, "8M", "+M8x8").mean())
+        C[f"az_{v}_az_m8"] = round(np.mean([E[f"{v}_AZ_s{s}@8M+MCTS8"]["elo"] for s in GRAINES]))
+        C[f"az_{v}_az_m8_et"] = round(np.std([E[f"{v}_AZ_s{s}@8M+MCTS8"]["elo"] for s in GRAINES], ddof=1))
+    (RACINE / "rapport" / f"chiffres{SUF}.json").write_text(json.dumps(C, indent=1, ensure_ascii=False))
+    return C
+
+
+if __name__ == "__main__" and FUSION:                         # figure et chiffres de la revue : mode fusion seulement
+    fig_rho()
+    print(json.dumps(chiffres_revue(), indent=1, ensure_ascii=False))
