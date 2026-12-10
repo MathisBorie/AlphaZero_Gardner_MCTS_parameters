@@ -1,0 +1,12 @@
+{
+ "variante": "B_A2C",
+ "graine": 4,
+ "budget": 8000000.0,
+ "coups": 8011776,
+ "minutes": 3.991461303100001,
+ "roles": [
+  "membre"
+ ],
+ "representant": 0,
+ "round_robin": {}
+}

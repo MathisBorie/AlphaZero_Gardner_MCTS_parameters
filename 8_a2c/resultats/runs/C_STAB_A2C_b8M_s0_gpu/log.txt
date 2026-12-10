@@ -1,0 +1,122 @@
+/usr/local/lib/python3.13/dist-packages/jaxlib/plugin_support.py:99: RuntimeWarning: JAX plugin jax_cuda13_plugin version 0.11.1 is installed, but it is not compatible with the installed jaxlib version 0.12.1, so it will not be used.
+  warnings.warn(
+Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda13.initialize()
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py", line 520, in discover_pjrt_plugins
+    plugin_module.initialize()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/jax_plugins/xla_cuda13/__init__.py", line 373, in initialize
+    c_api = xb.register_plugin(
+        'cuda', priority=500, library_path=str(path), options=options
+    )
+  File "/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py", line 662, in register_plugin
+    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)
+  File "/usr/local/lib/python3.13/dist-packages/jaxlib/xla_client.py", line 115, in load_pjrt_plugin_dynamically
+    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: ALREADY_EXISTS: PJRT_Api already exists for device type cuda
+[C_STAB_A2C] parts maximales ['0.375', '0.375', '0.375', '0.375']
+[C_STAB_A2C   0.0 min |  0.00 M] agent 0 : aléatoire 50%  glouton 7%
+[C_STAB_A2C   0.0 min |  0.00 M] agent 1 : aléatoire 47%  glouton 9%
+[C_STAB_A2C   0.0 min |  0.00 M] agent 2 : aléatoire 47%  glouton 9%
+[C_STAB_A2C   0.0 min |  0.00 M] agent 3 : aléatoire 51%  glouton 10%
+[C_STAB_A2C] compilation + 1re itération : 114.9 s
+[C_STAB_A2C] PBT à 1.02 M : agent 0 (0.27) <- agent 3 (0.59)
+   it 62 | entropie [0.0, 0.0, 0.0, 0.0] | KL nan | débit 7,158 coups/s
+[C_STAB_A2C   2.4 min |  1.02 M] agent 0 : aléatoire 62%  glouton 16%
+[C_STAB_A2C   2.4 min |  1.02 M] agent 1 : aléatoire 62%  glouton 18%
+[C_STAB_A2C   2.4 min |  1.02 M] agent 2 : aléatoire 52%  glouton 16%
+[C_STAB_A2C   2.4 min |  1.02 M] agent 3 : aléatoire 65%  glouton 18%
+[C_STAB_A2C] point de contrôle 1 M (1,015,808 coups, 2.7 min), représentant 2
+   it 123 | entropie [0.0, 0.0, 0.0, 0.0] | KL inf | débit 11,948 coups/s
+[C_STAB_A2C   3.2 min |  2.02 M] agent 0 : aléatoire 61%  glouton 28%
+[C_STAB_A2C   3.2 min |  2.02 M] agent 1 : aléatoire 71%  glouton 10%
+[C_STAB_A2C   3.2 min |  2.02 M] agent 2 : aléatoire 55%  glouton 12%
+[C_STAB_A2C   3.2 min |  2.02 M] agent 3 : aléatoire 69%  glouton 18%
+[C_STAB_A2C] point de contrôle 2 M (2,015,232 coups, 3.6 min), représentant 0
+[C_STAB_A2C] PBT à 3.01 M : agent 3 (0.39) <- agent 1 (0.63)
+   it 184 | entropie [0.0, 0.0, 0.0, 0.0] | KL 0.0000 | débit 15,373 coups/s
+[C_STAB_A2C   4.0 min |  3.01 M] agent 0 : aléatoire 60%  glouton 22%
+[C_STAB_A2C   4.0 min |  3.01 M] agent 1 : aléatoire 64%  glouton 21%
+[C_STAB_A2C   4.0 min |  3.01 M] agent 2 : aléatoire 64%  glouton 20%
+[C_STAB_A2C   4.0 min |  3.01 M] agent 3 : aléatoire 64%  glouton 23%
+[C_STAB_A2C] PBT à 4.01 M : agent 3 (0.42) <- agent 2 (0.57)
+   it 245 | entropie [0.0, 0.0, 0.0, 0.0] | KL 0.0000 | débit 17,894 coups/s
+[C_STAB_A2C   4.9 min |  4.01 M] agent 0 : aléatoire 68%  glouton 22%
+[C_STAB_A2C   4.9 min |  4.01 M] agent 1 : aléatoire 61%  glouton 22%
+[C_STAB_A2C   4.9 min |  4.01 M] agent 2 : aléatoire 62%  glouton 22%
+[C_STAB_A2C   4.9 min |  4.01 M] agent 3 : aléatoire 69%  glouton 21%
+[C_STAB_A2C] point de contrôle 4 M (4,014,080 coups, 5.2 min), représentant 1
+[C_STAB_A2C] PBT à 5.01 M : agent 0 (0.45) <- agent 1 (0.56)
+   it 306 | entropie [0.0, 0.0, 0.0, 0.0] | KL 0.0000 | débit 19,851 coups/s
+[C_STAB_A2C   5.7 min |  5.01 M] agent 0 : aléatoire 62%  glouton 25%
+[C_STAB_A2C   5.7 min |  5.01 M] agent 1 : aléatoire 67%  glouton 22%
+[C_STAB_A2C   5.7 min |  5.01 M] agent 2 : aléatoire 64%  glouton 27%
+[C_STAB_A2C   5.7 min |  5.01 M] agent 3 : aléatoire 64%  glouton 20%
+   it 367 | entropie [0.0, 0.0, 0.0, 0.0] | KL 0.0000 | débit 21,395 coups/s
+[C_STAB_A2C   6.5 min |  6.01 M] agent 0 : aléatoire 62%  glouton 25%
+[C_STAB_A2C   6.5 min |  6.01 M] agent 1 : aléatoire 61%  glouton 19%
+[C_STAB_A2C   6.5 min |  6.01 M] agent 2 : aléatoire 65%  glouton 18%
+[C_STAB_A2C   6.5 min |  6.01 M] agent 3 : aléatoire 63%  glouton 23%
+[C_STAB_A2C] PBT à 7.01 M : agent 1 (0.43) <- agent 2 (0.59)
+   it 428 | entropie [0.0, 0.0, 0.0, 0.0] | KL 0.0000 | débit 22,647 coups/s
+[C_STAB_A2C   7.3 min |  7.01 M] agent 0 : aléatoire 67%  glouton 23%
+[C_STAB_A2C   7.3 min |  7.01 M] agent 1 : aléatoire 68%  glouton 20%
+[C_STAB_A2C   7.3 min |  7.01 M] agent 2 : aléatoire 71%  glouton 29%
+[C_STAB_A2C   7.3 min |  7.01 M] agent 3 : aléatoire 68%  glouton 23%
+   it 489 | entropie [0.0, 0.0, 0.0, 0.0] | KL 0.0000 | débit 23,677 coups/s
+[C_STAB_A2C   8.1 min |  8.01 M] agent 0 : aléatoire 62%  glouton 23%
+[C_STAB_A2C   8.1 min |  8.01 M] agent 1 : aléatoire 60%  glouton 22%
+[C_STAB_A2C   8.1 min |  8.01 M] agent 2 : aléatoire 58%  glouton 27%
+[C_STAB_A2C   8.1 min |  8.01 M] agent 3 : aléatoire 63%  glouton 28%
+[C_STAB_A2C] point de contrôle 8 M (8,011,776 coups, 8.5 min), représentant 1
+[C_STAB_A2C   8.5 min |  8.01 M] agent 0 : aléatoire 61%  glouton 23%
+[C_STAB_A2C   8.5 min |  8.01 M] agent 1 : aléatoire 66%  glouton 23%
+[C_STAB_A2C   8.5 min |  8.01 M] agent 2 : aléatoire 69%  glouton 26%
+[C_STAB_A2C   8.5 min |  8.01 M] agent 3 : aléatoire 64%  glouton 24%
+[C_STAB_A2C] fini en 8.5 min, représentant : agent 2
+/usr/local/lib/python3.13/dist-packages/jaxlib/plugin_support.py:99: RuntimeWarning: JAX plugin jax_cuda13_plugin version 0.11.1 is installed, but it is not compatible with the installed jaxlib version 0.12.1, so it will not be used.
+  warnings.warn(
+Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda13.initialize()
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py", line 520, in discover_pjrt_plugins
+    plugin_module.initialize()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/jax_plugins/xla_cuda13/__init__.py", line 373, in initialize
+    c_api = xb.register_plugin(
+        'cuda', priority=500, library_path=str(path), options=options
+    )
+  File "/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py", line 662, in register_plugin
+    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)
+  File "/usr/local/lib/python3.13/dist-packages/jaxlib/xla_client.py", line 115, in load_pjrt_plugin_dynamically
+    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: ALREADY_EXISTS: PJRT_Api already exists for device type cuda
+[X] parts maximales ['0.500']
+[X] compilation + 1re itération : 36.6 s
+[X] fini en 1.7 min, représentant : agent 0
+exploiteur vs /kaggle/working/runs_a2c/C_STAB_A2C_b8M_s0_gpu/final.pkl[2] : 100% (V100%/N0%/D0%)
+/usr/local/lib/python3.13/dist-packages/jaxlib/plugin_support.py:99: RuntimeWarning: JAX plugin jax_cuda13_plugin version 0.11.1 is installed, but it is not compatible with the installed jaxlib version 0.12.1, so it will not be used.
+  warnings.warn(
+Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda13.initialize()
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py", line 520, in discover_pjrt_plugins
+    plugin_module.initialize()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/jax_plugins/xla_cuda13/__init__.py", line 373, in initialize
+    c_api = xb.register_plugin(
+        'cuda', priority=500, library_path=str(path), options=options
+    )
+  File "/usr/local/lib/python3.13/dist-packages/jax/_src/xla_bridge.py", line 662, in register_plugin
+    c_api = xla_client.load_pjrt_plugin_dynamically(plugin_name, library_path)
+  File "/usr/local/lib/python3.13/dist-packages/jaxlib/xla_client.py", line 115, in load_pjrt_plugin_dynamically
+    return _xla.load_pjrt_plugin(plugin_name, library_path, c_api=None)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: ALREADY_EXISTS: PJRT_Api already exists for device type cuda
+modèle Pgx chargé
+5 agents
+C_STAB_A2C_b8M_s0_gpu {'aleatoire': '64%', 'glouton': '26%', 'pgx': '16%'}
+pt_1M {'aleatoire': '56%', 'glouton': '18%', 'pgx': '14%'}
+pt_2M {'aleatoire': '60%', 'glouton': '28%', 'pgx': '10%'}
+pt_4M {'aleatoire': '63%', 'glouton': '24%', 'pgx': '16%'}
+pt_8M {'aleatoire': '61%', 'glouton': '24%', 'pgx': '14%'}

@@ -1,0 +1,9 @@
+[
+ {
+  "id": "B_A2C_b8M_s4_gpu",
+  "statut": "erreur_x_1",
+  "minutes": 4.4233601252237955,
+  "gpu": true,
+  "plateforme": "kaggle-T4"
+ }
+]
