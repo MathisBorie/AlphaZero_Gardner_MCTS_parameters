@@ -56,7 +56,7 @@ def ajuster(res, E, a_priori=0.1):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--motif", required=True, help="sous-chaîne des runs à placer, ex. _NC_")
+    ap.add_argument("--motif", required=True, help="regex sur le nom du dossier de run, ex. ^C_(MB_)?AZ_b8M")
     ap.add_argument("--classement", default="elo.json")
     ap.add_argument("--mode", default="")
     ap.add_argument("--unites", type=int, default=1, help="paquets de 8 parties par ancre")
@@ -65,7 +65,7 @@ def main():
     a = ap.parse_args()
     e = json.loads((TOURNOI / a.classement).read_text())
     E = dict(zip(e["noms"], e["elo"]))
-    runs = sorted({p.name for p in (ICI / "runs_kaggle" / "modal").glob("*_b8M_s*_gpu") if a.motif in p.name + "_"})
+    runs = sorted({p.name for p in (ICI / "runs_kaggle" / "modal").glob("*_b8M_s*_gpu") if re.search(a.motif, p.name)})
     nouveaux = [re.sub(r"_b8M(_s\d)_gpu", r"\1", r) + "@" + pt for r in runs for pt in POINTS]
     if a.mcts8:
         nouveaux += [n + "+MCTS8" for n in nouveaux if n.endswith("@8M")]
