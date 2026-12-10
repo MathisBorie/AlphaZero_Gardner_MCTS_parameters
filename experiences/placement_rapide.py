@@ -65,7 +65,7 @@ def main():
     a = ap.parse_args()
     e = json.loads((TOURNOI / a.classement).read_text())
     E = dict(zip(e["noms"], e["elo"]))
-    runs = sorted({p.name for p in (ICI / "runs_kaggle" / "modal").glob(f"*{a.motif}*_b8M_s*_gpu")})
+    runs = sorted({p.name for p in (ICI / "runs_kaggle" / "modal").glob("*_b8M_s*_gpu") if a.motif in p.name + "_"})
     nouveaux = [re.sub(r"_b8M(_s\d)_gpu", r"\1", r) + "@" + pt for r in runs for pt in POINTS]
     if a.mcts8:
         nouveaux += [n + "+MCTS8" for n in nouveaux if n.endswith("@8M")]

@@ -2799,7 +2799,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "modal",
    "noyau": "modal"
   },
@@ -2816,7 +2816,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "modal",
    "noyau": "modal"
   },
@@ -2833,7 +2833,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "modal",
    "noyau": "modal"
   },
@@ -2850,7 +2850,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "modal",
    "noyau": "modal"
   },
@@ -2867,7 +2867,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "modal",
    "noyau": "modal"
   },
@@ -2884,7 +2884,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "modal",
    "noyau": "modal"
   },
@@ -2901,7 +2901,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "modal",
    "noyau": "modal"
   },
@@ -2918,7 +2918,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "modal",
    "noyau": "modal"
   },
@@ -2935,7 +2935,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "modal",
    "noyau": "modal"
   },
@@ -2952,7 +2952,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "modal",
    "noyau": "modal"
   },
@@ -2969,7 +2969,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "modal",
    "noyau": "modal"
   },
@@ -2986,7 +2986,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "modal",
    "noyau": "modal"
   },
@@ -3003,7 +3003,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "modal",
    "noyau": "modal"
   },
@@ -3020,7 +3020,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "modal",
    "noyau": "modal"
   },
@@ -3037,7 +3037,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "modal",
    "noyau": "modal"
   },
@@ -3054,7 +3054,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "modal",
    "noyau": "modal"
   },
@@ -3071,7 +3071,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "modal",
    "noyau": "modal"
   },
@@ -3088,7 +3088,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "modal",
    "noyau": "modal"
   },
@@ -3105,7 +3105,7 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "modal",
    "noyau": "modal"
   },
@@ -3122,7 +3122,347 @@
     8000000.0
    ],
    "prio": 10,
-   "statut": "lancee",
+   "statut": "faite",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_A2C_b8M_s0_gpu",
+   "var": "A_A2C",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_A2C_b8M_s1_gpu",
+   "var": "A_A2C",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_A2C_b8M_s2_gpu",
+   "var": "A_A2C",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_A2C_b8M_s3_gpu",
+   "var": "A_A2C",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "A_A2C_b8M_s4_gpu",
+   "var": "A_A2C",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_A2C_b8M_s0_gpu",
+   "var": "B_A2C",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_A2C_b8M_s1_gpu",
+   "var": "B_A2C",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_A2C_b8M_s2_gpu",
+   "var": "B_A2C",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_A2C_b8M_s3_gpu",
+   "var": "B_A2C",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "B_A2C_b8M_s4_gpu",
+   "var": "B_A2C",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "C_STAB_A2C_b8M_s0_gpu",
+   "var": "C_STAB_A2C",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "C_STAB_A2C_b8M_s1_gpu",
+   "var": "C_STAB_A2C",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "C_STAB_A2C_b8M_s2_gpu",
+   "var": "C_STAB_A2C",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "C_STAB_A2C_b8M_s3_gpu",
+   "var": "C_STAB_A2C",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "C_STAB_A2C_b8M_s4_gpu",
+   "var": "C_STAB_A2C",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_SP_A2C_b8M_s0_gpu",
+   "var": "PRINC_SP_A2C",
+   "graine": 0,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_SP_A2C_b8M_s1_gpu",
+   "var": "PRINC_SP_A2C",
+   "graine": 1,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_SP_A2C_b8M_s2_gpu",
+   "var": "PRINC_SP_A2C",
+   "graine": 2,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_SP_A2C_b8M_s3_gpu",
+   "var": "PRINC_SP_A2C",
+   "graine": 3,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
+   "acc": "modal",
+   "noyau": "modal"
+  },
+  {
+   "id": "PRINC_SP_A2C_b8M_s4_gpu",
+   "var": "PRINC_SP_A2C",
+   "graine": 4,
+   "budget": 8000000.0,
+   "budget_x": 0,
+   "points": [
+    1000000.0,
+    2000000.0,
+    4000000.0,
+    8000000.0
+   ],
+   "prio": 10,
+   "statut": "attente",
    "acc": "modal",
    "noyau": "modal"
   }

@@ -1,0 +1,105 @@
+{
+ "ancres": {
+  "PRINC_SP_NC_b8M_s1_gpu": {
+   "aleatoire": {
+    "defaites": 0.08984375,
+    "nulles": 0.734375,
+    "score": 0.54296875,
+    "victoires": 0.17578125
+   },
+   "glouton": {
+    "defaites": 0.7734375,
+    "nulles": 0.2265625,
+    "score": 0.11328125,
+    "victoires": 0.0
+   },
+   "pgx": {
+    "defaites": 0.6953125,
+    "nulles": 0.30078125,
+    "score": 0.154296875,
+    "victoires": 0.00390625
+   }
+  },
+  "pt_1M": {
+   "aleatoire": {
+    "defaites": 0.11328125,
+    "nulles": 0.65625,
+    "score": 0.55859375,
+    "victoires": 0.23046875
+   },
+   "glouton": {
+    "defaites": 0.65625,
+    "nulles": 0.33984375,
+    "score": 0.173828125,
+    "victoires": 0.00390625
+   },
+   "pgx": {
+    "defaites": 0.77734375,
+    "nulles": 0.22265625,
+    "score": 0.111328125,
+    "victoires": 0.0
+   }
+  },
+  "pt_2M": {
+   "aleatoire": {
+    "defaites": 0.078125,
+    "nulles": 0.73828125,
+    "score": 0.552734375,
+    "victoires": 0.18359375
+   },
+   "glouton": {
+    "defaites": 0.67578125,
+    "nulles": 0.32421875,
+    "score": 0.162109375,
+    "victoires": 0.0
+   },
+   "pgx": {
+    "defaites": 0.62109375,
+    "nulles": 0.37890625,
+    "score": 0.189453125,
+    "victoires": 0.0
+   }
+  },
+  "pt_4M": {
+   "aleatoire": {
+    "defaites": 0.08984375,
+    "nulles": 0.75390625,
+    "score": 0.533203125,
+    "victoires": 0.15625
+   },
+   "glouton": {
+    "defaites": 0.8125,
+    "nulles": 0.18359375,
+    "score": 0.095703125,
+    "victoires": 0.00390625
+   },
+   "pgx": {
+    "defaites": 0.7109375,
+    "nulles": 0.2890625,
+    "score": 0.14453125,
+    "victoires": 0.0
+   }
+  },
+  "pt_8M": {
+   "aleatoire": {
+    "defaites": 0.1171875,
+    "nulles": 0.71484375,
+    "score": 0.525390625,
+    "victoires": 0.16796875
+   },
+   "glouton": {
+    "defaites": 0.75390625,
+    "nulles": 0.24609375,
+    "score": 0.123046875,
+    "victoires": 0.0
+   },
+   "pgx": {
+    "defaites": 0.66796875,
+    "nulles": 0.328125,
+    "score": 0.16796875,
+    "victoires": 0.00390625
+   }
+  }
+ },
+ "croise": {}
+}

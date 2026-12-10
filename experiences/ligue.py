@@ -295,7 +295,7 @@ def tailles(part, taille_mb=None):
     return nmb, m
 
 
-def faire_iteration(parts, ents, meme_reseau, idx_az=-1, nb_blocs_az=0, taille_mb=None, mcts=0, clip=None):
+def faire_iteration(parts, ents, meme_reseau, idx_az=-1, nb_blocs_az=0, taille_mb=None, mcts=0, clip=None, epoques=None):
     """parts[n] : part maximale des coups jouée par l'apprenant n (fixe la taille de son échantillon).
     taille_mb : taille des mini-lots (par défaut CFG) ; plus petite = plus de mises à jour par échantillon.
     mcts : 0 = PPO ; > 0 = AlphaZero (recherche Gumbel de mcts simulations, perte perte_az)."""
@@ -331,7 +331,7 @@ def faire_iteration(parts, ents, meme_reseau, idx_az=-1, nb_blocs_az=0, taille_m
             d["w"] = (jnp.arange(m) < nb).astype(jnp.float32)
             p, o = apprenants[n], opts[n]
             inf_n = []
-            for _ in range(CFG["epoques"]):
+            for _ in range(epoques or CFG["epoques"]):
                 cle, kp = jax.random.split(cle)
                 perm = jax.random.permutation(kp, m)
                 for b in range(nmb):
@@ -614,6 +614,9 @@ for _v in ("A", "B", "C_STAB", "PRINC_SP"):
 # PPO sans clip : la population (ou les anciennes versions) peut-elle remplacer ce garde-fou ?
 for _v in ("A", "B", "C_STAB", "PRINC_SP"):
     VARIANTES[_v + "_NC"] = dict(VARIANTES[_v], clip=1e9, desc="sans clip (objectif r·Â) ; " + VARIANTES[_v]["desc"])
+for _v in ("A", "B", "C_STAB", "PRINC_SP"):
+    VARIANTES[_v + "_A2C"] = dict(VARIANTES[_v], clip=1e9, epoques=1,
+                                  desc="A2C (1 époque, sans clip : chaque transition sert une fois) ; " + VARIANTES[_v]["desc"])
 VARIANTES["A_AZ_MB"] = dict(VARIANTES["A_AZ"], taille_mb=512,
                             desc="A_AZ avec des mini-lots de 512 (autant de mises à jour par donnée que C_STAB)")
 VARIANTES["C_STAB_SM_AZ"] = dict(VARIANTES["C_STAB_SM"], mcts=8,
@@ -759,7 +762,7 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
         lg.P, lg.idx_az = 1, 2
         lg.pool_rempli, lg.pool_info = [True], [("cible", 0)]
     iteration = faire_iteration(parts, ents, var.get("meme_reseau", False), lg.idx_az, nb_az, var.get("taille_mb"),
-                                var.get("mcts", 0), var.get("clip"))
+                                var.get("mcts", 0), var.get("clip"), var.get("epoques"))
     cle = jax.random.PRNGKey(graine)
     cle, ke = jax.random.split(cle)
     etats = init_lot(jax.random.split(ke, G))
