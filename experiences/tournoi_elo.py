@@ -38,6 +38,16 @@ LOT_MCTS = 32
 EXCLURE = ("_AZ_",)                                              # runs AlphaZero retirés du classement
 PLAFOND_TOUR = {"minimax2": 150}                                 # unités de 8 parties max. par tour de phase 2 (coût)
 
+# Tournoi « AlphaZero » (TOURNOI=az) : la configuration du tournoi complémentaire à 294 joueurs (elo_avec_az.json),
+# pour y ajouter des joueurs sur la même échelle. Runs AlphaZero inclus ; joueurs « +MCTS8 » (8 simulations, 16 coups
+# considérés, le défaut de mctx à l'époque) pour tous les runs AlphaZero à 8 M et la meilleure graine PPO de chaque version.
+TOURNOI_AZ = os.environ.get("TOURNOI") == "az"
+SUFFIXE_MCTS8 = "+MCTS8"
+MCTS8_PPO = ["A_s0", "B_s2", "C_STAB_s3", "C_s0", "PRINC2_s2", "PRINCN_s1", "PRINC_AIDES_s2", "PRINC_SP_s2", "PRINC_s1"]
+if TOURNOI_AZ:
+    BASES = ["aleatoire", "glouton", "minimax2", "pgx", "pgx_mcts8"]
+    EXCLURE = ()
+
 
 # ----------------------------------------------------------------------------- joueurs
 def liste_reseaux(racine):
@@ -58,6 +68,12 @@ def liste_reseaux(racine):
 def liste_mcts(reseaux):
     """[(nom du joueur MCTS, indice du réseau dans reseaux)] : versions MCTS_VERSIONS à 8 M, tous les réglages."""
     res = []
+    if TOURNOI_AZ:
+        for k, (n, _, _) in enumerate(reseaux):
+            base, point = n.split("@")
+            if point == "8M" and ("_AZ" in base or base in MCTS8_PPO):
+                res.append((n + SUFFIXE_MCTS8, k))
+        return res
     for n_sim, m in MCTS_REGLAGES:
         for k, (n, _, _) in enumerate(reseaux):
             base, point = n.split("@")
@@ -123,6 +139,8 @@ def genre(nom):
     """'b' (baseline), 'n' (réseau brut) ou 'm<n>x<m>' (réseau + MCTS)."""
     if nom in BASES:
         return "b"
+    if nom.endswith(SUFFIXE_MCTS8):
+        return "m8x16"
     r = re.search(r"\+(M\d+x\d+)$", nom)
     return r[1].lower() if r else "n"
 

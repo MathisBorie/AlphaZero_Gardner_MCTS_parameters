@@ -607,6 +607,11 @@ VARIANTES = {
 for _v in ("A", "B", "C_STAB", "PRINC_SP"):
     VARIANTES[_v + "_AZ"] = dict(VARIANTES[_v], mcts=8,
                                  desc="AlphaZero Gumbel (8 simulations) ; appariements de " + _v + " : " + VARIANTES[_v]["desc"])
+# Pourquoi la population gagne en AlphaZero : plus de mises à jour par donnée, ou effet d'ensemble de la moyenne des poids ?
+VARIANTES["A_AZ_MB"] = dict(VARIANTES["A_AZ"], taille_mb=512,
+                            desc="A_AZ avec des mini-lots de 512 (autant de mises à jour par donnée que C_STAB)")
+VARIANTES["C_STAB_SM_AZ"] = dict(VARIANTES["C_STAB_SM"], mcts=8,
+                                 desc="C_STAB_AZ sans la moyenne douce des poids (mini-lots 512 + PBT + appariement adaptatif)")
 
 
 @jax.jit
