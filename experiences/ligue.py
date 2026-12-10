@@ -17,6 +17,7 @@ import os
 os.environ.setdefault("JAX_PLATFORMS", "cpu")
 
 import argparse
+import functools
 import glob
 import json
 import pickle
@@ -248,7 +249,9 @@ def gae_par_siege(traj, boot):
 
 
 # ----------------------------------------------------------------------------- PPO
-def perte_ppo(params, mb, coef_ent):
+def perte_ppo(params, mb, coef_ent, clip=None):
+    """clip : ε du ratio (None = CFG ; 1e9 = sans clip, objectif r·Â)."""
+    eps = CFG["clip"] if clip is None else clip
     logits, valeur = reseau.apply(params, mb["obs"])
     logits = masquer(logits, mb["masque"])
     logp_tous = jax.nn.log_softmax(logits)
@@ -260,7 +263,7 @@ def perte_ppo(params, mb, coef_ent):
     mu = moy(adv)
     adv = (adv - mu) / (jnp.sqrt(moy((adv - mu) ** 2)) + 1e-8)
     ratio = jnp.exp(logp - mb["logp"])
-    perte_pol = -moy(jnp.minimum(ratio * adv, jnp.clip(ratio, 1 - CFG["clip"], 1 + CFG["clip"]) * adv))
+    perte_pol = -moy(jnp.minimum(ratio * adv, jnp.clip(ratio, 1 - eps, 1 + eps) * adv))
     perte_val = 0.5 * moy((valeur - mb["ret"]) ** 2)
     entropie = moy(-jnp.where(mb["masque"], jnp.exp(logp_tous) * logp_tous, 0.0).sum(-1))
     total = perte_pol + CFG["coef_valeur"] * perte_val - coef_ent * entropie
@@ -292,12 +295,12 @@ def tailles(part, taille_mb=None):
     return nmb, m
 
 
-def faire_iteration(parts, ents, meme_reseau, idx_az=-1, nb_blocs_az=0, taille_mb=None, mcts=0):
+def faire_iteration(parts, ents, meme_reseau, idx_az=-1, nb_blocs_az=0, taille_mb=None, mcts=0, clip=None):
     """parts[n] : part maximale des coups jouée par l'apprenant n (fixe la taille de son échantillon).
     taille_mb : taille des mini-lots (par défaut CFG) ; plus petite = plus de mises à jour par échantillon.
     mcts : 0 = PPO ; > 0 = AlphaZero (recherche Gumbel de mcts simulations, perte perte_az)."""
     assert not (mcts and nb_blocs_az), "AlphaZero : pas de blocs contre le modèle Pgx"
-    perte = perte_az if mcts else perte_ppo
+    perte = perte_az if mcts else functools.partial(perte_ppo, clip=clip)
     L = len(parts)
     dims = [tailles(p, taille_mb) for p in parts]
 
@@ -608,6 +611,9 @@ for _v in ("A", "B", "C_STAB", "PRINC_SP"):
     VARIANTES[_v + "_AZ"] = dict(VARIANTES[_v], mcts=8,
                                  desc="AlphaZero Gumbel (8 simulations) ; appariements de " + _v + " : " + VARIANTES[_v]["desc"])
 # Pourquoi la population gagne en AlphaZero : plus de mises à jour par donnée, ou effet d'ensemble de la moyenne des poids ?
+# PPO sans clip : la population (ou les anciennes versions) peut-elle remplacer ce garde-fou ?
+for _v in ("A", "B", "C_STAB", "PRINC_SP"):
+    VARIANTES[_v + "_NC"] = dict(VARIANTES[_v], clip=1e9, desc="sans clip (objectif r·Â) ; " + VARIANTES[_v]["desc"])
 VARIANTES["A_AZ_MB"] = dict(VARIANTES["A_AZ"], taille_mb=512,
                             desc="A_AZ avec des mini-lots de 512 (autant de mises à jour par donnée que C_STAB)")
 VARIANTES["C_STAB_SM_AZ"] = dict(VARIANTES["C_STAB_SM"], mcts=8,
@@ -753,7 +759,7 @@ def entrainer(nom_var, budget, dossier, graine=0, cible=None, journal_eval=True,
         lg.P, lg.idx_az = 1, 2
         lg.pool_rempli, lg.pool_info = [True], [("cible", 0)]
     iteration = faire_iteration(parts, ents, var.get("meme_reseau", False), lg.idx_az, nb_az, var.get("taille_mb"),
-                                var.get("mcts", 0))
+                                var.get("mcts", 0), var.get("clip"))
     cle = jax.random.PRNGKey(graine)
     cle, ke = jax.random.split(cle)
     etats = init_lot(jax.random.split(ke, G))
