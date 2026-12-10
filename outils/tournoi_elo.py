@@ -33,6 +33,7 @@ LOTS_PAR_MORCEAU = {"minimax2": 1, "minimax3": 1}              # types lents : u
 # n simulations et m coups considérés à la racine ; nom : <réseau>+M<n>x<m>
 MCTS_VERSIONS = ["A", "B", "C_STAB", "PRINC_SP"]
 MCTS_REGLAGES = [(8, 8), (16, 8), (32, 16), (32, 8)]
+MCTS_GRAINES = range(5)                  # graines 5 à 14 de A et B (T5) : réseaux bruts seulement, pas de joueurs MCTS
 LOT_MCTS = 32
 EXCLURE = ("_AZ_",)                                              # runs AlphaZero retirés du classement
 PLAFOND_TOUR = {"minimax2": 150}                                 # unités de 8 parties max. par tour de phase 2 (coût)
@@ -60,7 +61,8 @@ def liste_mcts(reseaux):
     for n_sim, m in MCTS_REGLAGES:
         for k, (n, _, _) in enumerate(reseaux):
             base, point = n.split("@")
-            if point == "8M" and re.fullmatch(r"(.+)_s\d", base)[1] in MCTS_VERSIONS:
+            v, g = re.fullmatch(r"(.+)_s(\d+)", base).groups()        # graines à 2 chiffres (s10…) acceptées
+            if point == "8M" and v in MCTS_VERSIONS and int(g) in MCTS_GRAINES:
                 res.append((f"{n}+M{n_sim}x{m}", k))
     return res
 
