@@ -277,6 +277,31 @@ def tournoi_complement(parties_phase2: int = 30000, tours: int = 2, partenaires_
     return "fini"
 
 
+@app.function(timeout=3600, volumes={"/runs": vol})
+def placement(nouveaux: list, ancres: list, unites: int = 3, mode: str = "") -> str:
+    """Placement rapide : chaque nouveau joueur joue `unites` × 8 parties contre chaque ancre (Elo déjà connu).
+    Renvoie [(nom_i, nom_j, V, N, D)] (gzip + base64). À lancer quand plus aucun run ne se termine (ordre des joueurs)."""
+    import base64, gzip, os
+    os.environ["TOURNOI"] = mode
+    sys.path.insert(0, "/root/code")
+    import tournoi_elo as TE
+    vol.reload()
+    noms = TE.joueurs("/runs")
+    idx = {n: k for k, n in enumerate(noms)}
+    manquants = [n for n in nouveaux + ancres if n not in idx]
+    assert not manquants, f"joueurs introuvables : {manquants[:5]}"
+    paires = [(idx[a], idx[b], unites) for a in nouveaux for b in ancres]
+    morceaux = [(t, e, mode) for t, e in TE.decouper(noms, paires)]
+    print(len(paires), "paires,", len(morceaux), "morceaux", flush=True)
+    res = []
+    for r in tournoi_travail.map(morceaux, return_exceptions=True):
+        if isinstance(r, Exception):
+            print("ERREUR", repr(r)[:300], flush=True)
+            continue
+        res.extend((noms[i], noms[j], v, nu, d) for i, j, v, nu, d in r)
+    return base64.b64encode(gzip.compress(json.dumps(res).encode())).decode()
+
+
 def cmd_lancer(a):
     e = json.loads(ETAT.read_text())
     if a.essai:
