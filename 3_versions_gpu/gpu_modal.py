@@ -230,6 +230,33 @@ def tournoi_chef(parties_phase2: int = 100000, tours: int = 3) -> str:
     return "fini"
 
 
+@app.function(gpu="T4", timeout=3 * 3600, volumes={"/runs": vol})
+def evaluer_points(taches: str) -> str:
+    """Ancres (score contre aléatoire, glouton et Pgx) des sauvegardes intermédiaires pt_* de runs interrompus
+    (ex. coupés par la limite de 3 h) : écrit /runs/<tache>/ancres_points.json. taches : identifiants séparés par
+    des virgules. Ajout de la revue (déc. 2026) ; ne touche à aucun autre fichier."""
+    import os
+    import subprocess
+    vol.reload()
+    env = dict(os.environ, JAX_PLATFORMS="cuda,cpu", XLA_PYTHON_CLIENT_PREALLOCATE="false",
+               DOSSIER_PGX="/root/code/baselines", PYTHONUNBUFFERED="1")
+    bilan = []
+    for tid in taches.split(","):
+        d = pathlib.Path("/runs") / tid
+        pts = sorted(str(x) for x in d.glob("pt_*") if (x / "final.pkl").exists())
+        if not pts:
+            bilan.append(f"{tid} : aucune sauvegarde")
+            continue
+        with open(d / "log_eval_points.txt", "a") as j:
+            rc = subprocess.run([sys.executable, "-m", "outils.ligue", "eval", "--runs"] + pts
+                                + ["--out", str(d / "ancres_points.json")], stdout=j, stderr=subprocess.STDOUT,
+                                env=env).returncode
+        vol.commit()
+        bilan.append(f"{tid} : {len(pts)} sauvegardes, rc={rc}")
+    print("\n".join(bilan), flush=True)
+    return "\n".join(bilan)
+
+
 @app.function(timeout=12 * 3600, volumes={"/runs": vol})
 def tournoi_complement(parties_phase2: int = 30000, tours: int = 2, partenaires_mcts: int = None,
                        source: str = "resultats.json") -> str:

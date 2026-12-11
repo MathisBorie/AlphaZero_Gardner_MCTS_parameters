@@ -43,11 +43,19 @@ PLAFOND_TOUR = {"minimax2": 150}                                 # unités de 8 
 def liste_reseaux(racine):
     """[(nom, dossier, indice du représentant)] dans un ordre fixe."""
     res = []
-    for d in sorted(glob.glob(os.path.join(racine, "*_b8M_s*_gpu"))):
-        base = os.path.basename(d).replace("_b8M", "").replace("_gpu", "")
+    for d in sorted(glob.glob(os.path.join(racine, "*_b*M_s*_gpu"))):
+        m = re.fullmatch(r"(.+)_b(\d+)M_(s\d+)_gpu", os.path.basename(d))
+        if not m:
+            continue
+        var, bud, graine = m.groups()
+        if bud == "8":                                       # runs à 8 M : noms et sauvegardes inchangés
+            base, points = f"{var}_{graine}", POINTS
+        else:                                                # autres budgets (ex. 32 M) : budget dans le nom
+            base = f"{var}_b{bud}M_{graine}"
+            points = [(f"pt_{x}M", f"{x}M") for x in (1, 2, 4, 8, 16, 32, 64) if x < int(bud)] + [("", f"{bud}M")]
         if any(x in base + "_" for x in EXCLURE):
             continue
-        for sous, etiquette in POINTS:
+        for sous, etiquette in points:
             dd = os.path.join(d, sous) if sous else d
             if os.path.exists(os.path.join(dd, "final.pkl")) and os.path.exists(os.path.join(dd, "resume.json")):
                 rep = json.load(open(os.path.join(dd, "resume.json"))).get("representant", 0)

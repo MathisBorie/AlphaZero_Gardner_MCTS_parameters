@@ -561,6 +561,13 @@ VARIANTES = {
 for _v in ("A", "B", "C_STAB", "PRINC_SP"):
     VARIANTES[_v + "_AZ"] = dict(VARIANTES[_v], mcts=8,
                                  desc="AlphaZero Gumbel (8 simulations) ; appariements de " + _v + " : " + VARIANTES[_v]["desc"])
+# Revue (déc. 2026), ajouts purs : les variantes ci-dessus ne changent pas.
+VARIANTES["A_AZ_MB512"] = dict(VARIANTES["A_AZ"], taille_mb=512,
+                               desc="A_AZ avec des mini-lots de 512 (plus de pas de gradient par donnée, comme C_STAB_AZ)")
+VARIANTES["C_STAB_AZ_MB2048"] = dict(VARIANTES["C_STAB_AZ"], taille_mb=None, moyenne=None,
+                                     desc="C_STAB_AZ avec des mini-lots de 2048 et sans moyenne des poids (comme A_AZ)")
+VARIANTES["A_AZ_S32"] = dict(VARIANTES["A_AZ"], mcts=32,
+                             desc="A_AZ avec une recherche de 32 simulations pendant l'entraînement (au lieu de 8)")
 
 
 @jax.jit
