@@ -34,6 +34,8 @@ MIN_6M = {k: round(v * 1.42) for k, v in dict(
 # variantes de stabilisation (estimées : C plus le coût des mini-lots de 512 et des moyennes de poids)
 MIN_6M.update(PRINC=220, PRINCN=225, LIGUE=145, PRINC2=200, PRINCMIX=225, PRINC_SP=215)  # mesurés / estimés
 MIN_6M.update(C_MB=200, C_PBT=190, C_ADAPT=215, C_MOY=185, C_EMA=195, C_STAB=255, C_STAB_SM=250, HOF_STAB=260)  # mesurés sur Kaggle
+# AlphaZero (Gumbel, 8 simulations) : équivalent CPU de 25 et 39 min / 8 M mesurées sur T4 (Modal), marge 15 %
+MIN_6M.update(A_AZ=175, C_STAB_AZ=270)
 MIN_X_2M = 20
 MIN_ANCRES = 10
 
@@ -94,7 +96,7 @@ def ok():
 GPU = __GPU__
 TPU = __TPU__
 if not ok():
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pgx==2.6.0", "flax", "optax", "dm-haiku"], check=False)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pgx==2.6.0", "flax", "optax", "dm-haiku", "mctx"], check=False)
 def plateforme():
     r = subprocess.run([sys.executable, "-c", "import jax; print('@@PLAT', jax.default_backend(), jax.__version__)"],
                        capture_output=True, text=True, env=dict(os.environ, JAX_PLATFORMS=""))
@@ -305,7 +307,7 @@ def cmd_suivre(a):
         e = lire()
         actifs = dict(cpu=0, gpu=0, tpu=0)
         for slug, k in e["noyaux"].items():
-            if k["statut"] in ("fini", "rate"):
+            if k["statut"] in ("fini", "rate", "supprime"):
                 continue
             s = statut(slug)
             if s in ("complete", "error", "cancel"):
