@@ -1,0 +1,1 @@
+[{"id": "trou", "statut": "finie", "runs": ["C_STAB_AZ_2048_b8M_s0_gpu", "C_STAB_AZ_2048_b8M_s1_gpu", "C_STAB_AZ_2048_b8M_s2_gpu", "C_STAB_AZ_2048_b8M_s3_gpu"], "minutes": 88.83398770888647, "gpu": true}]
