@@ -1,0 +1,12 @@
+{
+ "variante": "A_AZ_MB512",
+ "graine": 1,
+ "budget": 8000000.0,
+ "minutes": 26.37512252165,
+ "roles": [
+  "membre"
+ ],
+ "representant": 0,
+ "round_robin": {},
+ "debit": 5136.5503110281825
+}

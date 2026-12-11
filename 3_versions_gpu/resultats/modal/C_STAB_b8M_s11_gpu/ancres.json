@@ -1,0 +1,105 @@
+{
+ "ancres": {
+  "C_STAB_b8M_s11_gpu": {
+   "aleatoire": {
+    "defaites": 0.0,
+    "nulles": 0.25,
+    "score": 0.875,
+    "victoires": 0.75
+   },
+   "glouton": {
+    "defaites": 0.0390625,
+    "nulles": 0.25,
+    "score": 0.8359375,
+    "victoires": 0.7109375
+   },
+   "pgx": {
+    "defaites": 0.4609375,
+    "nulles": 0.34375,
+    "score": 0.3671875,
+    "victoires": 0.1953125
+   }
+  },
+  "pt_1M": {
+   "aleatoire": {
+    "defaites": 0.01953125,
+    "nulles": 0.35546875,
+    "score": 0.802734375,
+    "victoires": 0.625
+   },
+   "glouton": {
+    "defaites": 0.23828125,
+    "nulles": 0.21484375,
+    "score": 0.654296875,
+    "victoires": 0.546875
+   },
+   "pgx": {
+    "defaites": 0.6953125,
+    "nulles": 0.28125,
+    "score": 0.1640625,
+    "victoires": 0.0234375
+   }
+  },
+  "pt_2M": {
+   "aleatoire": {
+    "defaites": 0.0078125,
+    "nulles": 0.25,
+    "score": 0.8671875,
+    "victoires": 0.7421875
+   },
+   "glouton": {
+    "defaites": 0.12890625,
+    "nulles": 0.29296875,
+    "score": 0.724609375,
+    "victoires": 0.578125
+   },
+   "pgx": {
+    "defaites": 0.55859375,
+    "nulles": 0.390625,
+    "score": 0.24609375,
+    "victoires": 0.05078125
+   }
+  },
+  "pt_4M": {
+   "aleatoire": {
+    "defaites": 0.00390625,
+    "nulles": 0.171875,
+    "score": 0.91015625,
+    "victoires": 0.82421875
+   },
+   "glouton": {
+    "defaites": 0.13671875,
+    "nulles": 0.3203125,
+    "score": 0.703125,
+    "victoires": 0.54296875
+   },
+   "pgx": {
+    "defaites": 0.58203125,
+    "nulles": 0.30859375,
+    "score": 0.263671875,
+    "victoires": 0.109375
+   }
+  },
+  "pt_8M": {
+   "aleatoire": {
+    "defaites": 0.0,
+    "nulles": 0.25390625,
+    "score": 0.873046875,
+    "victoires": 0.74609375
+   },
+   "glouton": {
+    "defaites": 0.0546875,
+    "nulles": 0.24609375,
+    "score": 0.822265625,
+    "victoires": 0.69921875
+   },
+   "pgx": {
+    "defaites": 0.390625,
+    "nulles": 0.3828125,
+    "score": 0.41796875,
+    "victoires": 0.2265625
+   }
+  }
+ },
+ "croise": {}
+}

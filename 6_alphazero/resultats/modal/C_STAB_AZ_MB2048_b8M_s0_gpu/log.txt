@@ -1,0 +1,66 @@
+[C_STAB_AZ_MB2048] parts maximales ['0.375', '0.375', '0.375', '0.375']
+[C_STAB_AZ_MB2048   0.0 min |  0.00 M] agent 0 : aléatoire 50%  glouton 7%
+[C_STAB_AZ_MB2048   0.0 min |  0.00 M] agent 1 : aléatoire 47%  glouton 9%
+[C_STAB_AZ_MB2048   0.0 min |  0.00 M] agent 2 : aléatoire 47%  glouton 9%
+[C_STAB_AZ_MB2048   0.0 min |  0.00 M] agent 3 : aléatoire 51%  glouton 10%
+[C_STAB_AZ_MB2048] compilation + 1re itération : 103.1 s
+   it 62 | entropie [0.81, 0.66, 0.69, 0.92] | KL 0.3337 | débit 3,180 coups/s
+[C_STAB_AZ_MB2048   5.3 min |  1.02 M] agent 0 : aléatoire 80%  glouton 37%
+[C_STAB_AZ_MB2048   5.3 min |  1.02 M] agent 1 : aléatoire 81%  glouton 28%
+[C_STAB_AZ_MB2048   5.3 min |  1.02 M] agent 2 : aléatoire 77%  glouton 38%
+[C_STAB_AZ_MB2048   5.3 min |  1.02 M] agent 3 : aléatoire 77%  glouton 40%
+[C_STAB_AZ_MB2048] point de contrôle 1 M (1,015,808 coups, 5.6 min), représentant 3
+   it 123 | entropie [0.63, 0.64, 0.59, 0.65] | KL 0.2693 | débit 3,737 coups/s
+[C_STAB_AZ_MB2048   9.3 min |  2.02 M] agent 0 : aléatoire 80%  glouton 55%
+[C_STAB_AZ_MB2048   9.3 min |  2.02 M] agent 1 : aléatoire 77%  glouton 55%
+[C_STAB_AZ_MB2048   9.3 min |  2.02 M] agent 2 : aléatoire 77%  glouton 51%
+[C_STAB_AZ_MB2048   9.3 min |  2.02 M] agent 3 : aléatoire 80%  glouton 46%
+[C_STAB_AZ_MB2048] point de contrôle 2 M (2,015,232 coups, 9.6 min), représentant 3
+[C_STAB_AZ_MB2048] PBT à 3.01 M : agent 1 (0.42) <- agent 2 (0.59)
+   it 184 | entropie [0.59, 0.51, 0.64, 0.64] | KL 0.2508 | débit 3,976 coups/s
+[C_STAB_AZ_MB2048  13.2 min |  3.01 M] agent 0 : aléatoire 85%  glouton 66%
+[C_STAB_AZ_MB2048  13.2 min |  3.01 M] agent 1 : aléatoire 82%  glouton 61%
+[C_STAB_AZ_MB2048  13.2 min |  3.01 M] agent 2 : aléatoire 84%  glouton 63%
+[C_STAB_AZ_MB2048  13.2 min |  3.01 M] agent 3 : aléatoire 81%  glouton 61%
+   it 245 | entropie [0.56, 0.53, 0.52, 0.57] | KL 0.2139 | débit 4,110 coups/s
+[C_STAB_AZ_MB2048  17.1 min |  4.01 M] agent 0 : aléatoire 76%  glouton 64%
+[C_STAB_AZ_MB2048  17.1 min |  4.01 M] agent 1 : aléatoire 82%  glouton 68%
+[C_STAB_AZ_MB2048  17.1 min |  4.01 M] agent 2 : aléatoire 79%  glouton 72%
+[C_STAB_AZ_MB2048  17.1 min |  4.01 M] agent 3 : aléatoire 86%  glouton 71%
+[C_STAB_AZ_MB2048] point de contrôle 4 M (4,014,080 coups, 17.2 min), représentant 1
+[C_STAB_AZ_MB2048] PBT à 5.01 M : agent 3 (0.43) <- agent 1 (0.53)
+   it 306 | entropie [0.56, 0.34, 0.45, 0.59] | KL 0.1737 | débit 4,196 coups/s
+[C_STAB_AZ_MB2048  20.9 min |  5.01 M] agent 0 : aléatoire 86%  glouton 70%
+[C_STAB_AZ_MB2048  20.9 min |  5.01 M] agent 1 : aléatoire 83%  glouton 75%
+[C_STAB_AZ_MB2048  20.9 min |  5.01 M] agent 2 : aléatoire 87%  glouton 67%
+[C_STAB_AZ_MB2048  20.9 min |  5.01 M] agent 3 : aléatoire 85%  glouton 72%
+[C_STAB_AZ_MB2048] PBT à 6.01 M : agent 0 (0.42) <- agent 3 (0.55)
+   it 367 | entropie [0.48, 0.4, 0.37, 0.48] | KL 0.1541 | débit 4,256 coups/s
+[C_STAB_AZ_MB2048  24.7 min |  6.01 M] agent 0 : aléatoire 88%  glouton 83%
+[C_STAB_AZ_MB2048  24.7 min |  6.01 M] agent 1 : aléatoire 84%  glouton 76%
+[C_STAB_AZ_MB2048  24.7 min |  6.01 M] agent 2 : aléatoire 85%  glouton 76%
+[C_STAB_AZ_MB2048  24.7 min |  6.01 M] agent 3 : aléatoire 86%  glouton 82%
+[C_STAB_AZ_MB2048] PBT à 7.01 M : agent 0 (0.37) <- agent 3 (0.63)
+   it 428 | entropie [0.45, 0.45, 0.54, 0.4] | KL 0.1655 | débit 4,299 coups/s
+[C_STAB_AZ_MB2048  28.5 min |  7.01 M] agent 0 : aléatoire 85%  glouton 79%
+[C_STAB_AZ_MB2048  28.5 min |  7.01 M] agent 1 : aléatoire 87%  glouton 75%
+[C_STAB_AZ_MB2048  28.5 min |  7.01 M] agent 2 : aléatoire 81%  glouton 62%
+[C_STAB_AZ_MB2048  28.5 min |  7.01 M] agent 3 : aléatoire 85%  glouton 79%
+   it 489 | entropie [0.51, 0.53, 0.56, 0.46] | KL 0.1786 | débit 4,332 coups/s
+[C_STAB_AZ_MB2048  32.3 min |  8.01 M] agent 0 : aléatoire 90%  glouton 62%
+[C_STAB_AZ_MB2048  32.3 min |  8.01 M] agent 1 : aléatoire 86%  glouton 77%
+[C_STAB_AZ_MB2048  32.3 min |  8.01 M] agent 2 : aléatoire 86%  glouton 76%
+[C_STAB_AZ_MB2048  32.3 min |  8.01 M] agent 3 : aléatoire 88%  glouton 81%
+[C_STAB_AZ_MB2048] point de contrôle 8 M (8,011,776 coups, 32.5 min), représentant 3
+[C_STAB_AZ_MB2048  32.5 min |  8.01 M] agent 0 : aléatoire 82%  glouton 72%
+[C_STAB_AZ_MB2048  32.5 min |  8.01 M] agent 1 : aléatoire 91%  glouton 76%
+[C_STAB_AZ_MB2048  32.5 min |  8.01 M] agent 2 : aléatoire 83%  glouton 71%
+[C_STAB_AZ_MB2048  32.5 min |  8.01 M] agent 3 : aléatoire 85%  glouton 78%
+[C_STAB_AZ_MB2048] fini en 32.5 min, représentant : agent 3
+modèle Pgx chargé
+5 agents
+C_STAB_AZ_MB2048_b8M_s0_gpu {'aleatoire': '90%', 'glouton': '78%', 'pgx': '24%'}
+pt_1M {'aleatoire': '73%', 'glouton': '42%', 'pgx': '20%'}
+pt_2M {'aleatoire': '78%', 'glouton': '52%', 'pgx': '19%'}
+pt_4M {'aleatoire': '84%', 'glouton': '64%', 'pgx': '31%'}
+pt_8M {'aleatoire': '87%', 'glouton': '77%', 'pgx': '23%'}

@@ -1,0 +1,9 @@
+[
+ {
+  "id": "C_STAB_b8M_s7_gpu",
+  "statut": "finie",
+  "minutes": 18.801524424552916,
+  "gpu": true,
+  "plateforme": "modal-T4"
+ }
+]

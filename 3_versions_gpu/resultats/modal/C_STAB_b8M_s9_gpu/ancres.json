@@ -1,0 +1,105 @@
+{
+ "ancres": {
+  "C_STAB_b8M_s9_gpu": {
+   "aleatoire": {
+    "defaites": 0.00390625,
+    "nulles": 0.34375,
+    "score": 0.82421875,
+    "victoires": 0.65234375
+   },
+   "glouton": {
+    "defaites": 0.046875,
+    "nulles": 0.35546875,
+    "score": 0.775390625,
+    "victoires": 0.59765625
+   },
+   "pgx": {
+    "defaites": 0.359375,
+    "nulles": 0.33984375,
+    "score": 0.470703125,
+    "victoires": 0.30078125
+   }
+  },
+  "pt_1M": {
+   "aleatoire": {
+    "defaites": 0.03515625,
+    "nulles": 0.43359375,
+    "score": 0.748046875,
+    "victoires": 0.53125
+   },
+   "glouton": {
+    "defaites": 0.21484375,
+    "nulles": 0.24609375,
+    "score": 0.662109375,
+    "victoires": 0.5390625
+   },
+   "pgx": {
+    "defaites": 0.59375,
+    "nulles": 0.39453125,
+    "score": 0.208984375,
+    "victoires": 0.01171875
+   }
+  },
+  "pt_2M": {
+   "aleatoire": {
+    "defaites": 0.02734375,
+    "nulles": 0.3515625,
+    "score": 0.796875,
+    "victoires": 0.62109375
+   },
+   "glouton": {
+    "defaites": 0.1953125,
+    "nulles": 0.6171875,
+    "score": 0.49609375,
+    "victoires": 0.1875
+   },
+   "pgx": {
+    "defaites": 0.45703125,
+    "nulles": 0.5234375,
+    "score": 0.28125,
+    "victoires": 0.01953125
+   }
+  },
+  "pt_4M": {
+   "aleatoire": {
+    "defaites": 0.0078125,
+    "nulles": 0.3515625,
+    "score": 0.81640625,
+    "victoires": 0.640625
+   },
+   "glouton": {
+    "defaites": 0.11328125,
+    "nulles": 0.5390625,
+    "score": 0.6171875,
+    "victoires": 0.34765625
+   },
+   "pgx": {
+    "defaites": 0.48828125,
+    "nulles": 0.41796875,
+    "score": 0.302734375,
+    "victoires": 0.09375
+   }
+  },
+  "pt_8M": {
+   "aleatoire": {
+    "defaites": 0.00390625,
+    "nulles": 0.25390625,
+    "score": 0.869140625,
+    "victoires": 0.7421875
+   },
+   "glouton": {
+    "defaites": 0.046875,
+    "nulles": 0.3203125,
+    "score": 0.79296875,
+    "victoires": 0.6328125
+   },
+   "pgx": {
+    "defaites": 0.3515625,
+    "nulles": 0.3671875,
+    "score": 0.46484375,
+    "victoires": 0.28125
+   }
+  }
+ },
+ "croise": {}
+}
