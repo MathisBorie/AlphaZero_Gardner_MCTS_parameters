@@ -3661,8 +3661,9 @@
     16000000.0,
     32000000.0
    ],
-   "statut": "attente",
-   "acc": "gpu"
+   "statut": "lancee",
+   "acc": "gpu",
+   "noyau": "ligue-071"
   },
   {
    "id": "C_STAB_AZ_b32M_s0_gpu",
@@ -3679,8 +3680,9 @@
     16000000.0,
     32000000.0
    ],
-   "statut": "attente",
-   "acc": "gpu"
+   "statut": "lancee",
+   "acc": "gpu",
+   "noyau": "ligue-071"
   },
   {
    "id": "A_AZ_b32M_s1_gpu",
@@ -3697,8 +3699,9 @@
     16000000.0,
     32000000.0
    ],
-   "statut": "attente",
-   "acc": "gpu"
+   "statut": "lancee",
+   "acc": "gpu",
+   "noyau": "ligue-071"
   },
   {
    "id": "C_STAB_AZ_b32M_s1_gpu",
@@ -3715,8 +3718,9 @@
     16000000.0,
     32000000.0
    ],
-   "statut": "attente",
-   "acc": "gpu"
+   "statut": "lancee",
+   "acc": "gpu",
+   "noyau": "ligue-072"
   },
   {
    "id": "A_AZ_b32M_s2_gpu",
@@ -3733,8 +3737,9 @@
     16000000.0,
     32000000.0
    ],
-   "statut": "attente",
-   "acc": "gpu"
+   "statut": "lancee",
+   "acc": "gpu",
+   "noyau": "ligue-072"
   },
   {
    "id": "C_STAB_AZ_b32M_s2_gpu",
@@ -3751,8 +3756,9 @@
     16000000.0,
     32000000.0
    ],
-   "statut": "attente",
-   "acc": "gpu"
+   "statut": "lancee",
+   "acc": "gpu",
+   "noyau": "ligue-072"
   }
  ],
  "noyaux": {
@@ -4484,7 +4490,27 @@
    "pousse": 1796617322.1437714,
    "acc": "gpu",
    "dernier": "queued"
+  },
+  "ligue-071": {
+   "taches": [
+    "A_AZ_b32M_s0_gpu",
+    "C_STAB_AZ_b32M_s0_gpu",
+    "A_AZ_b32M_s1_gpu"
+   ],
+   "statut": "pousse",
+   "pousse": 1796967460.708887,
+   "acc": "gpu"
+  },
+  "ligue-072": {
+   "taches": [
+    "C_STAB_AZ_b32M_s1_gpu",
+    "A_AZ_b32M_s2_gpu",
+    "C_STAB_AZ_b32M_s2_gpu"
+   ],
+   "statut": "pousse",
+   "pousse": 1796967463.2652423,
+   "acc": "gpu"
   }
  },
- "compteur": 70
+ "compteur": 72
 }
