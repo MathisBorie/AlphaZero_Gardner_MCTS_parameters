@@ -1,0 +1,145 @@
+{
+ "ancres": {
+  "C_STAB_AZ_b32M_s2_gpu": {
+   "aleatoire": {
+    "defaites": 0.01171875,
+    "nulles": 0.21484375,
+    "score": 0.880859375,
+    "victoires": 0.7734375
+   },
+   "glouton": {
+    "defaites": 0.015625,
+    "nulles": 0.171875,
+    "score": 0.8984375,
+    "victoires": 0.8125
+   },
+   "pgx": {
+    "defaites": 0.16796875,
+    "nulles": 0.296875,
+    "score": 0.68359375,
+    "victoires": 0.53515625
+   }
+  },
+  "pt_16M": {
+   "aleatoire": {
+    "defaites": 0.0,
+    "nulles": 0.3046875,
+    "score": 0.84765625,
+    "victoires": 0.6953125
+   },
+   "glouton": {
+    "defaites": 0.046875,
+    "nulles": 0.1953125,
+    "score": 0.85546875,
+    "victoires": 0.7578125
+   },
+   "pgx": {
+    "defaites": 0.4140625,
+    "nulles": 0.40625,
+    "score": 0.3828125,
+    "victoires": 0.1796875
+   }
+  },
+  "pt_1M": {
+   "aleatoire": {
+    "defaites": 0.01171875,
+    "nulles": 0.4375,
+    "score": 0.76953125,
+    "victoires": 0.55078125
+   },
+   "glouton": {
+    "defaites": 0.2734375,
+    "nulles": 0.546875,
+    "score": 0.453125,
+    "victoires": 0.1796875
+   },
+   "pgx": {
+    "defaites": 0.3984375,
+    "nulles": 0.49609375,
+    "score": 0.353515625,
+    "victoires": 0.10546875
+   }
+  },
+  "pt_2M": {
+   "aleatoire": {
+    "defaites": 0.02734375,
+    "nulles": 0.359375,
+    "score": 0.79296875,
+    "victoires": 0.61328125
+   },
+   "glouton": {
+    "defaites": 0.3125,
+    "nulles": 0.40625,
+    "score": 0.484375,
+    "victoires": 0.28125
+   },
+   "pgx": {
+    "defaites": 0.62109375,
+    "nulles": 0.30078125,
+    "score": 0.228515625,
+    "victoires": 0.078125
+   }
+  },
+  "pt_32M": {
+   "aleatoire": {
+    "defaites": 0.0,
+    "nulles": 0.21484375,
+    "score": 0.892578125,
+    "victoires": 0.78515625
+   },
+   "glouton": {
+    "defaites": 0.0390625,
+    "nulles": 0.15625,
+    "score": 0.8828125,
+    "victoires": 0.8046875
+   },
+   "pgx": {
+    "defaites": 0.18359375,
+    "nulles": 0.2734375,
+    "score": 0.6796875,
+    "victoires": 0.54296875
+   }
+  },
+  "pt_4M": {
+   "aleatoire": {
+    "defaites": 0.00390625,
+    "nulles": 0.26953125,
+    "score": 0.861328125,
+    "victoires": 0.7265625
+   },
+   "glouton": {
+    "defaites": 0.03125,
+    "nulles": 0.35546875,
+    "score": 0.791015625,
+    "victoires": 0.61328125
+   },
+   "pgx": {
+    "defaites": 0.47265625,
+    "nulles": 0.44921875,
+    "score": 0.302734375,
+    "victoires": 0.078125
+   }
+  },
+  "pt_8M": {
+   "aleatoire": {
+    "defaites": 0.00390625,
+    "nulles": 0.21875,
+    "score": 0.88671875,
+    "victoires": 0.77734375
+   },
+   "glouton": {
+    "defaites": 0.0625,
+    "nulles": 0.2890625,
+    "score": 0.79296875,
+    "victoires": 0.6484375
+   },
+   "pgx": {
+    "defaites": 0.34765625,
+    "nulles": 0.4140625,
+    "score": 0.4453125,
+    "victoires": 0.23828125
+   }
+  }
+ },
+ "croise": {}
+}

@@ -1,0 +1,12 @@
+{
+ "variante": "A_AZ",
+ "graine": 2,
+ "budget": 32000000.0,
+ "minutes": 98.51668598078335,
+ "roles": [
+  "membre"
+ ],
+ "representant": 0,
+ "round_robin": {},
+ "debit": 5505.304393533408
+}
