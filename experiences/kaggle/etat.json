@@ -3807,7 +3807,7 @@
    "budget": 64000000.0,
    "budget_x": 0,
    "prio": 2,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "gpu",
    "points": [
     48000000.0,
@@ -3847,7 +3847,7 @@
    "budget": 64000000.0,
    "budget_x": 0,
    "prio": 1,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "gpu",
    "points": [
     48000000.0,
@@ -3867,7 +3867,7 @@
    "budget": 64000000.0,
    "budget_x": 0,
    "prio": 2,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "gpu",
    "points": [
     48000000.0,
@@ -4652,10 +4652,11 @@
     "A_AZ_b64M_s2_gpu",
     "C_STAB_AZ_b64M_s2_gpu"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796996412.356866,
    "acc": "gpu",
-   "dernier": "running"
+   "dernier": "running",
+   "fin": 1797020142.8573253
   }
  },
  "compteur": 74
