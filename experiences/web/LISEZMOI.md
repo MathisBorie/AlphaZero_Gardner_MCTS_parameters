@@ -66,4 +66,4 @@ puis ouvrir http://localhost:8000 (un module JS ne se charge pas en `file://`).
 ## Mise en ligne
 
 Sur GitHub : *Settings → Pages → Build and deployment → Source : Deploy from a branch*, choisir la branche et le
-dossier `/docs`. Le site est alors servi à https://mathisborie.github.io/Gardner_Minichess_RL/.
+dossier `/docs`. Le site est alors servi à https://mathisborie.github.io/Gardner_Chess_RL_Population_Study/.

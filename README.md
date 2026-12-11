@@ -3,10 +3,10 @@
 Projet du cours INF8250AE (apprentissage par renforcement, Polytechnique Montréal).
 Mathis Borie, Thomas Chanu, Zakariya Boumenad, Rahim Ouedraogo.
 
-**▶ [Jouer contre nos IA](https://mathisborie.github.io/Gardner_Minichess_RL/)** (dans le navigateur, rien à installer) ·
+**▶ [Jouer contre nos IA](https://mathisborie.github.io/Gardner_Chess_RL_Population_Study/)** (dans le navigateur, rien à installer) ·
 **[Rapport (PDF)](rapport/rapport.pdf)**
 
-[![Jouer contre nos IA](docs/capture.png)](https://mathisborie.github.io/Gardner_Minichess_RL/)
+[![Jouer contre nos IA](docs/capture.png)](https://mathisborie.github.io/Gardner_Chess_RL_Population_Study/)
 
 Nous entraînons des agents PPO aux échecs de Gardner ([Pgx](https://github.com/sotetsuk/pgx), JAX) avec un budget
 fixe de 8 M demi-coups, et nous comparons les adversaires d'entraînement. Les agents sont classés par un tournoi
