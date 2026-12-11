@@ -56,6 +56,7 @@ def estimer(t):
         m = 10 * n + (3.5 * n * (n - 1) / 2 if "--croise" in t.get("args_eval", []) else 0)
         return m / (FACTEUR_GPU if t.get("acc") in ("gpu", "tpu") else 1)
     entr = t["budget"] - (t.get("reprise") or {}).get("depart", 0)      # une reprise ne refait que la fin
+    entr -= (t.get("etat_reprise") or {}).get("point", 0)
     m = MIN_6M.get(t["var"], 100) * entr / 6e6 + MIN_X_2M * t["budget_x"] / 2e6 + MIN_ANCRES
     return m / FACTEUR_GPU if t.get("acc") in ("gpu", "tpu") else m
 

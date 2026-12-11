@@ -3759,6 +3759,126 @@
    "statut": "faite",
    "acc": "gpu",
    "noyau": "ligue-072"
+  },
+  {
+   "id": "A_AZ_b64M_s0_gpu",
+   "var": "A_AZ",
+   "graine": 0,
+   "budget": 64000000.0,
+   "budget_x": 0,
+   "prio": 0,
+   "statut": "lancee",
+   "acc": "gpu",
+   "points": [
+    48000000.0,
+    64000000.0
+   ],
+   "etat_reprise": {
+    "noyau": "ligue-071",
+    "tache": "A_AZ_b32M_s0_gpu",
+    "point": 32000000.0
+   },
+   "noyau": "ligue-073"
+  },
+  {
+   "id": "A_AZ_b64M_s1_gpu",
+   "var": "A_AZ",
+   "graine": 1,
+   "budget": 64000000.0,
+   "budget_x": 0,
+   "prio": 1,
+   "statut": "lancee",
+   "acc": "gpu",
+   "points": [
+    48000000.0,
+    64000000.0
+   ],
+   "etat_reprise": {
+    "noyau": "ligue-071",
+    "tache": "A_AZ_b32M_s1_gpu",
+    "point": 32000000.0
+   },
+   "noyau": "ligue-073"
+  },
+  {
+   "id": "A_AZ_b64M_s2_gpu",
+   "var": "A_AZ",
+   "graine": 2,
+   "budget": 64000000.0,
+   "budget_x": 0,
+   "prio": 2,
+   "statut": "lancee",
+   "acc": "gpu",
+   "points": [
+    48000000.0,
+    64000000.0
+   ],
+   "etat_reprise": {
+    "noyau": "ligue-072",
+    "tache": "A_AZ_b32M_s2_gpu",
+    "point": 32000000.0
+   },
+   "noyau": "ligue-074"
+  },
+  {
+   "id": "C_STAB_AZ_b64M_s0_gpu",
+   "var": "C_STAB_AZ",
+   "graine": 0,
+   "budget": 64000000.0,
+   "budget_x": 0,
+   "prio": 0,
+   "statut": "lancee",
+   "acc": "gpu",
+   "points": [
+    48000000.0,
+    64000000.0
+   ],
+   "etat_reprise": {
+    "noyau": "ligue-071",
+    "tache": "C_STAB_AZ_b32M_s0_gpu",
+    "point": 32000000.0
+   },
+   "noyau": "ligue-073"
+  },
+  {
+   "id": "C_STAB_AZ_b64M_s1_gpu",
+   "var": "C_STAB_AZ",
+   "graine": 1,
+   "budget": 64000000.0,
+   "budget_x": 0,
+   "prio": 1,
+   "statut": "lancee",
+   "acc": "gpu",
+   "points": [
+    48000000.0,
+    64000000.0
+   ],
+   "etat_reprise": {
+    "noyau": "ligue-072",
+    "tache": "C_STAB_AZ_b32M_s1_gpu",
+    "point": 32000000.0
+   },
+   "noyau": "ligue-074"
+  },
+  {
+   "id": "C_STAB_AZ_b64M_s2_gpu",
+   "var": "C_STAB_AZ",
+   "graine": 2,
+   "budget": 64000000.0,
+   "budget_x": 0,
+   "prio": 2,
+   "statut": "lancee",
+   "acc": "gpu",
+   "points": [
+    48000000.0,
+    64000000.0
+   ],
+   "etat_reprise": {
+    "noyau": "ligue-072",
+    "tache": "C_STAB_AZ_b32M_s2_gpu",
+    "point": 32000000.0
+   },
+   "noyau": "ligue-074"
   }
  ],
  "noyaux": {
@@ -4514,7 +4634,27 @@
    "acc": "gpu",
    "dernier": "running",
    "fin": 1796993447.6266081
+  },
+  "ligue-073": {
+   "taches": [
+    "A_AZ_b64M_s0_gpu",
+    "C_STAB_AZ_b64M_s0_gpu",
+    "A_AZ_b64M_s1_gpu"
+   ],
+   "statut": "pousse",
+   "pousse": 1796996409.7884336,
+   "acc": "gpu"
+  },
+  "ligue-074": {
+   "taches": [
+    "C_STAB_AZ_b64M_s1_gpu",
+    "A_AZ_b64M_s2_gpu",
+    "C_STAB_AZ_b64M_s2_gpu"
+   ],
+   "statut": "pousse",
+   "pousse": 1796996412.356866,
+   "acc": "gpu"
   }
  },
- "compteur": 72
+ "compteur": 74
 }
