@@ -4499,7 +4499,8 @@
    ],
    "statut": "pousse",
    "pousse": 1796967460.708887,
-   "acc": "gpu"
+   "acc": "gpu",
+   "dernier": "running"
   },
   "ligue-072": {
    "taches": [
@@ -4509,7 +4510,8 @@
    ],
    "statut": "pousse",
    "pousse": 1796967463.2652423,
-   "acc": "gpu"
+   "acc": "gpu",
+   "dernier": "running"
   }
  },
  "compteur": 72
