@@ -42,33 +42,37 @@
   #promo { display:none; gap:6px; margin-top:10px; align-items:center; }
   .note { font-size:12px; color:#666; margin-top:10px; max-width:470px; line-height:1.45; }
   .petit { font-size:12px; color:#777; }
+  #classement { width:270px; flex:none; align-self:flex-start; position:sticky; top:12px; max-height:calc(100vh - 24px);
+                 display:flex; flex-direction:column; padding:12px 10px 10px; }
+  #classement h2 { padding:0 6px; }
+  #liste { overflow:auto; display:flex; flex-direction:column; gap:2px; }
+  .ent { display:grid; grid-template-columns:1fr 40px; gap:2px 8px; align-items:center; padding:5px 6px; border-radius:6px;
+         cursor:pointer; border:none; background:none; text-align:left; font:inherit; color:inherit; width:100%; }
+  .ent:hover { background:#eef2f8; } .ent.actif { background:#1f5aa6; color:#fff; }
+  .ent .nom { font-size:13px; font-weight:600; } .ent .elo { font-size:13px; font-weight:600; text-align:right; }
+  .ent .det { font-size:11px; color:#777; grid-column:1 / 3; display:flex; gap:8px; align-items:center; }
+  .ent.actif .det { color:#dbe6f6; }
+  .ent .jauge { flex:1; height:4px; background:#e3e7ee; border-radius:2px; overflow:hidden; }
+  .ent .jauge i { display:block; height:100%; background:#1f5aa6; } .ent.actif .jauge { background:rgba(255,255,255,.3); }
+  .ent.actif .jauge i { background:#fff; }
+  #adversaire { font-size:14px; margin-bottom:10px; } #adversaire b { color:#1f5aa6; }
+  @media (max-width: 1000px) { #classement { order:2; width:100%; position:static; max-height:420px; } .colonne-droite { order:3; } }
   .colonne-droite { display:flex; flex-direction:column; gap:16px; width:min(380px, 100%); }
 </style>
 </head>
 <body>
 <header>
   <h1>Échecs de Gardner 5×5 — joue contre nos IA</h1>
-  <a href="https://github.com/MathisBorie/Gardner_Chess_RL_Population_Study">code et résultats sur GitHub</a>
+  <a href="https://github.com/MathisBorie/Gardner_Chess_RL_Population_Study">code et rapport</a>
 </header>
 <main>
+  <aside id="classement" class="panneau"><h2>Choisis ton adversaire</h2>
+    <div class="petit" style="padding:0 6px 8px">Elo de notre tournoi (aléatoire = 0)</div>
+    <div id="liste"></div></aside>
   <section style="max-width:480px">
+    <div id="adversaire"></div>
     <div class="commandes">
-      <label>Réflexion de l'IA
-        <select id="recherche">
-          <option value="">aucune : réseau seul</option>
-          <option value="8x8">8 simulations, 8 coups</option>
-          <option value="16x8">16 simulations, 8 coups</option>
-          <option value="32x16">32 simulations, 16 coups</option>
-          <option value="32x8">32 simulations, 8 coups (la plus forte)</option>
-        </select></label>
-      <label>Adversaire <select id="agent"></select></label>
-      <label>Tu joues <select id="couleur"><option value="0">les blancs</option><option value="1">les noirs</option></select></label>
-      <label id="style">Style de l'IA
-        <select id="temperature">
-          <option value="0.5">comme au tournoi (T = 0,5)</option>
-          <option value="0">toujours son meilleur coup (T = 0)</option>
-          <option value="1">plus varié (T = 1)</option>
-        </select></label>
+      <label>Tu joues <select id="couleur"><option value="hasard">au hasard</option><option value="0">les blancs</option><option value="1">les noirs</option></select></label>
       <button class="primaire" id="nouvelle">Nouvelle partie</button>
       <button id="annuler">Annuler mon coup</button>
     </div>
@@ -77,19 +81,15 @@
       <button data-p="D">Dame</button><button data-p="T">Tour</button><button data-p="F">Fou</button><button data-p="C">Cavalier</button>
     </div>
     <div id="statut"></div>
-    <div class="note">Clique sur une de tes pièces puis sur sa case d'arrivée. Pas de roque ni de prise en passant ; un pion
-      avance d'une seule case. Partie nulle par pat, triple répétition, matériel insuffisant, 100 demi-coups sans prise
-      ni coup de pion, ou après 256 demi-coups.</div>
+    <div class="note">Clique sur une pièce puis sur sa case d'arrivée. Pas de roque ; un pion avance d'une case.</div>
   </section>
   <section class="colonne-droite">
     <div class="panneau"><h2>Ce que pense l'IA (son dernier coup)</h2>
-      <div id="elo" style="font-size:13px;color:#555;margin-bottom:8px"></div><div id="analyse">—</div></div>
+      <div id="analyse">—</div></div>
     <div class="panneau"><h2>Coups joués</h2><div id="journal"></div></div>
     <div class="panneau petit">
-      Les agents sont des réseaux entraînés par renforcement (PPO, auto-jeu) ; l'Elo vient de notre tournoi
-      (aléatoire = 0). Avec « réflexion », l'IA fait une recherche Gumbel MuZero (n simulations, m coups candidats
-      à la racine) guidée par son réseau. Tout tourne dans ton navigateur : règles, réseau et recherche sont réécrits
-      en JavaScript et vérifiés coup par coup contre pgx, jax et mctx. Modèle Pgx : © The Pgx Authors (Apache 2.0).
+      Agents entraînés par PPO ; Elo de notre tournoi (aléatoire = 0). « Réflexion n / m » = recherche Gumbel MuZero de n simulations sur m coups candidats ; sans réflexion, coup tiré à température 0,5 comme au tournoi.
+      Tout tourne dans ton navigateur. Modèle Pgx : © The Pgx Authors (Apache 2.0).
     </div>
   </section>
 </main>

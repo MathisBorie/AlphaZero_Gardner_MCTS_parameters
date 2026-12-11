@@ -1,0 +1,62 @@
+[C_MB_AZ] parts maximales ['0.250', '0.250', '0.250', '0.250']
+[C_MB_AZ   0.0 min |  0.00 M] agent 0 : aléatoire 48%  glouton 9%
+[C_MB_AZ   0.0 min |  0.00 M] agent 1 : aléatoire 51%  glouton 10%
+[C_MB_AZ   0.0 min |  0.00 M] agent 2 : aléatoire 48%  glouton 7%
+[C_MB_AZ   0.0 min |  0.00 M] agent 3 : aléatoire 48%  glouton 7%
+[C_MB_AZ] compilation + 1re itération : 199.6 s
+   it 62 | entropie [0.55, 0.48, 0.47, 0.43] | KL 0.1820 | débit 2,498 coups/s
+[C_MB_AZ   6.8 min |  1.02 M] agent 0 : aléatoire 80%  glouton 64%
+[C_MB_AZ   6.8 min |  1.02 M] agent 1 : aléatoire 73%  glouton 29%
+[C_MB_AZ   6.8 min |  1.02 M] agent 2 : aléatoire 76%  glouton 58%
+[C_MB_AZ   6.8 min |  1.02 M] agent 3 : aléatoire 77%  glouton 46%
+[C_MB_AZ] point de contrôle 1 M (1,015,808 coups, 7.0 min), représentant 3
+   it 123 | entropie [0.58, 0.63, 0.45, 0.46] | KL 0.1932 | débit 3,279 coups/s
+[C_MB_AZ  10.5 min |  2.02 M] agent 0 : aléatoire 80%  glouton 58%
+[C_MB_AZ  10.5 min |  2.02 M] agent 1 : aléatoire 84%  glouton 49%
+[C_MB_AZ  10.5 min |  2.02 M] agent 2 : aléatoire 84%  glouton 27%
+[C_MB_AZ  10.5 min |  2.02 M] agent 3 : aléatoire 79%  glouton 67%
+[C_MB_AZ] point de contrôle 2 M (2,015,232 coups, 10.8 min), représentant 2
+   it 184 | entropie [0.67, 0.64, 0.63, 0.48] | KL 0.2197 | débit 3,665 coups/s
+[C_MB_AZ  14.2 min |  3.01 M] agent 0 : aléatoire 82%  glouton 57%
+[C_MB_AZ  14.2 min |  3.01 M] agent 1 : aléatoire 80%  glouton 38%
+[C_MB_AZ  14.2 min |  3.01 M] agent 2 : aléatoire 82%  glouton 47%
+[C_MB_AZ  14.2 min |  3.01 M] agent 3 : aléatoire 85%  glouton 52%
+   it 245 | entropie [0.64, 0.44, 0.48, 0.4] | KL 0.1724 | débit 3,895 coups/s
+[C_MB_AZ  17.9 min |  4.01 M] agent 0 : aléatoire 85%  glouton 60%
+[C_MB_AZ  17.9 min |  4.01 M] agent 1 : aléatoire 87%  glouton 78%
+[C_MB_AZ  17.9 min |  4.01 M] agent 2 : aléatoire 85%  glouton 65%
+[C_MB_AZ  17.9 min |  4.01 M] agent 3 : aléatoire 90%  glouton 81%
+[C_MB_AZ] point de contrôle 4 M (4,014,080 coups, 18.1 min), représentant 3
+   it 306 | entropie [0.61, 0.56, 0.4, 0.47] | KL 0.1771 | débit 4,047 coups/s
+[C_MB_AZ  21.5 min |  5.01 M] agent 0 : aléatoire 82%  glouton 64%
+[C_MB_AZ  21.5 min |  5.01 M] agent 1 : aléatoire 88%  glouton 66%
+[C_MB_AZ  21.5 min |  5.01 M] agent 2 : aléatoire 84%  glouton 71%
+[C_MB_AZ  21.5 min |  5.01 M] agent 3 : aléatoire 90%  glouton 77%
+   it 367 | entropie [0.6, 0.41, 0.45, 0.34] | KL 0.1553 | débit 4,154 coups/s
+[C_MB_AZ  25.2 min |  6.01 M] agent 0 : aléatoire 88%  glouton 69%
+[C_MB_AZ  25.2 min |  6.01 M] agent 1 : aléatoire 89%  glouton 72%
+[C_MB_AZ  25.2 min |  6.01 M] agent 2 : aléatoire 90%  glouton 75%
+[C_MB_AZ  25.2 min |  6.01 M] agent 3 : aléatoire 85%  glouton 68%
+   it 428 | entropie [0.39, 0.42, 0.39, 0.33] | KL 0.1303 | débit 4,234 coups/s
+[C_MB_AZ  28.9 min |  7.01 M] agent 0 : aléatoire 88%  glouton 69%
+[C_MB_AZ  28.9 min |  7.01 M] agent 1 : aléatoire 88%  glouton 63%
+[C_MB_AZ  28.9 min |  7.01 M] agent 2 : aléatoire 86%  glouton 84%
+[C_MB_AZ  28.9 min |  7.01 M] agent 3 : aléatoire 86%  glouton 84%
+   it 489 | entropie [0.52, 0.39, 0.41, 0.35] | KL 0.1496 | débit 4,296 coups/s
+[C_MB_AZ  32.5 min |  8.01 M] agent 0 : aléatoire 88%  glouton 78%
+[C_MB_AZ  32.5 min |  8.01 M] agent 1 : aléatoire 91%  glouton 79%
+[C_MB_AZ  32.5 min |  8.01 M] agent 2 : aléatoire 89%  glouton 80%
+[C_MB_AZ  32.5 min |  8.01 M] agent 3 : aléatoire 88%  glouton 81%
+[C_MB_AZ] point de contrôle 8 M (8,011,776 coups, 32.7 min), représentant 3
+[C_MB_AZ  32.7 min |  8.01 M] agent 0 : aléatoire 85%  glouton 78%
+[C_MB_AZ  32.7 min |  8.01 M] agent 1 : aléatoire 90%  glouton 78%
+[C_MB_AZ  32.7 min |  8.01 M] agent 2 : aléatoire 89%  glouton 80%
+[C_MB_AZ  32.7 min |  8.01 M] agent 3 : aléatoire 87%  glouton 84%
+[C_MB_AZ] fini en 32.7 min, représentant : agent 3
+modèle Pgx chargé
+5 agents
+C_MB_AZ_b8M_s2_gpu {'aleatoire': '86%', 'glouton': '82%', 'pgx': '31%'}
+pt_1M {'aleatoire': '78%', 'glouton': '46%', 'pgx': '16%'}
+pt_2M {'aleatoire': '80%', 'glouton': '29%', 'pgx': '15%'}
+pt_4M {'aleatoire': '88%', 'glouton': '79%', 'pgx': '26%'}
+pt_8M {'aleatoire': '89%', 'glouton': '84%', 'pgx': '40%'}

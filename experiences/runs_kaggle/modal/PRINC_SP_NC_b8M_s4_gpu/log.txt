@@ -1,0 +1,62 @@
+[PRINC_SP_NC] parts maximales ['0.812', '0.062', '0.062', '0.062']
+[PRINC_SP_NC   0.0 min |  0.00 M] agent 0 : aléatoire 50%  glouton 8%
+[PRINC_SP_NC   0.0 min |  0.00 M] agent 1 : aléatoire 50%  glouton 11%
+[PRINC_SP_NC   0.0 min |  0.00 M] agent 2 : aléatoire 51%  glouton 9%
+[PRINC_SP_NC   0.0 min |  0.00 M] agent 3 : aléatoire 51%  glouton 8%
+[PRINC_SP_NC] compilation + 1re itération : 79.5 s
+   it 62 | entropie [0.01, 0.1, 0.06, 0.14] | KL 0.0759 | débit 8,448 coups/s
+[PRINC_SP_NC   2.0 min |  1.02 M] agent 0 : aléatoire 63%  glouton 25%
+[PRINC_SP_NC   2.0 min |  1.02 M] agent 1 : aléatoire 62%  glouton 25%
+[PRINC_SP_NC   2.0 min |  1.02 M] agent 2 : aléatoire 62%  glouton 11%
+[PRINC_SP_NC   2.0 min |  1.02 M] agent 3 : aléatoire 52%  glouton 5%
+[PRINC_SP_NC] point de contrôle 1 M (1,015,808 coups, 2.2 min), représentant 0
+   it 123 | entropie [0.01, 0.02, 0.01, 0.0] | KL 0.1388 | débit 12,605 coups/s
+[PRINC_SP_NC   2.9 min |  2.02 M] agent 0 : aléatoire 46%  glouton 14%
+[PRINC_SP_NC   2.9 min |  2.02 M] agent 1 : aléatoire 44%  glouton 13%
+[PRINC_SP_NC   2.9 min |  2.02 M] agent 2 : aléatoire 61%  glouton 17%
+[PRINC_SP_NC   2.9 min |  2.02 M] agent 3 : aléatoire 48%  glouton 15%
+[PRINC_SP_NC] point de contrôle 2 M (2,015,232 coups, 3.3 min), représentant 0
+   it 184 | entropie [0.0, 0.06, 0.06, 0.01] | KL 0.1357 | débit 15,130 coups/s
+[PRINC_SP_NC   3.9 min |  3.01 M] agent 0 : aléatoire 54%  glouton 7%
+[PRINC_SP_NC   3.9 min |  3.01 M] agent 1 : aléatoire 49%  glouton 7%
+[PRINC_SP_NC   3.9 min |  3.01 M] agent 2 : aléatoire 55%  glouton 12%
+[PRINC_SP_NC   3.9 min |  3.01 M] agent 3 : aléatoire 53%  glouton 7%
+   it 245 | entropie [0.0, 0.01, 0.0, 0.01] | KL 0.0019 | débit 16,834 coups/s
+[PRINC_SP_NC   4.8 min |  4.01 M] agent 0 : aléatoire 57%  glouton 5%
+[PRINC_SP_NC   4.8 min |  4.01 M] agent 1 : aléatoire 48%  glouton 3%
+[PRINC_SP_NC   4.8 min |  4.01 M] agent 2 : aléatoire 51%  glouton 6%
+[PRINC_SP_NC   4.8 min |  4.01 M] agent 3 : aléatoire 48%  glouton 9%
+[PRINC_SP_NC] point de contrôle 4 M (4,014,080 coups, 5.0 min), représentant 0
+   it 306 | entropie [0.03, 0.03, 0.02, 0.07] | KL 0.0214 | débit 18,049 coups/s
+[PRINC_SP_NC   5.6 min |  5.01 M] agent 0 : aléatoire 52%  glouton 15%
+[PRINC_SP_NC   5.6 min |  5.01 M] agent 1 : aléatoire 51%  glouton 14%
+[PRINC_SP_NC   5.6 min |  5.01 M] agent 2 : aléatoire 50%  glouton 17%
+[PRINC_SP_NC   5.6 min |  5.01 M] agent 3 : aléatoire 59%  glouton 11%
+   it 367 | entropie [0.0, 0.05, 0.02, 0.0] | KL 0.0553 | débit 18,974 coups/s
+[PRINC_SP_NC   6.6 min |  6.01 M] agent 0 : aléatoire 68%  glouton 20%
+[PRINC_SP_NC   6.6 min |  6.01 M] agent 1 : aléatoire 67%  glouton 18%
+[PRINC_SP_NC   6.6 min |  6.01 M] agent 2 : aléatoire 54%  glouton 9%
+[PRINC_SP_NC   6.6 min |  6.01 M] agent 3 : aléatoire 57%  glouton 16%
+   it 428 | entropie [0.0, 0.0, 0.0, 0.0] | KL 0.0000 | débit 19,721 coups/s
+[PRINC_SP_NC   7.5 min |  7.01 M] agent 0 : aléatoire 68%  glouton 14%
+[PRINC_SP_NC   7.5 min |  7.01 M] agent 1 : aléatoire 62%  glouton 16%
+[PRINC_SP_NC   7.5 min |  7.01 M] agent 2 : aléatoire 63%  glouton 21%
+[PRINC_SP_NC   7.5 min |  7.01 M] agent 3 : aléatoire 63%  glouton 15%
+   it 489 | entropie [0.0, 0.0, 0.0, 0.0] | KL 0.0000 | débit 20,323 coups/s
+[PRINC_SP_NC   8.4 min |  8.01 M] agent 0 : aléatoire 64%  glouton 19%
+[PRINC_SP_NC   8.4 min |  8.01 M] agent 1 : aléatoire 65%  glouton 15%
+[PRINC_SP_NC   8.4 min |  8.01 M] agent 2 : aléatoire 63%  glouton 17%
+[PRINC_SP_NC   8.4 min |  8.01 M] agent 3 : aléatoire 69%  glouton 16%
+[PRINC_SP_NC] point de contrôle 8 M (8,011,776 coups, 8.7 min), représentant 0
+[PRINC_SP_NC   8.7 min |  8.01 M] agent 0 : aléatoire 61%  glouton 18%
+[PRINC_SP_NC   8.7 min |  8.01 M] agent 1 : aléatoire 64%  glouton 17%
+[PRINC_SP_NC   8.7 min |  8.01 M] agent 2 : aléatoire 59%  glouton 19%
+[PRINC_SP_NC   8.7 min |  8.01 M] agent 3 : aléatoire 66%  glouton 15%
+[PRINC_SP_NC] fini en 8.7 min, représentant : agent 0
+modèle Pgx chargé
+5 agents
+PRINC_SP_NC_b8M_s4_gpu {'aleatoire': '64%', 'glouton': '18%', 'pgx': '14%'}
+pt_1M {'aleatoire': '60%', 'glouton': '23%', 'pgx': '10%'}
+pt_2M {'aleatoire': '50%', 'glouton': '13%', 'pgx': '6%'}
+pt_4M {'aleatoire': '50%', 'glouton': '6%', 'pgx': '18%'}
+pt_8M {'aleatoire': '64%', 'glouton': '18%', 'pgx': '10%'}

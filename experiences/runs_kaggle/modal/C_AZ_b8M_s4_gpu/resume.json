@@ -1,0 +1,52 @@
+{
+ "variante": "C_AZ",
+ "graine": 4,
+ "budget": 8000000.0,
+ "minutes": 30.63652056715,
+ "roles": [
+  "membre",
+  "membre",
+  "membre",
+  "membre"
+ ],
+ "representant": 3,
+ "round_robin": {
+  "0|1": {
+   "defaites": 0.140625,
+   "nulles": 0.390625,
+   "score": 0.6640625,
+   "victoires": 0.46875
+  },
+  "0|2": {
+   "defaites": 0.203125,
+   "nulles": 0.375,
+   "score": 0.609375,
+   "victoires": 0.421875
+  },
+  "0|3": {
+   "defaites": 0.375,
+   "nulles": 0.484375,
+   "score": 0.3828125,
+   "victoires": 0.140625
+  },
+  "1|2": {
+   "defaites": 0.2265625,
+   "nulles": 0.453125,
+   "score": 0.546875,
+   "victoires": 0.3203125
+  },
+  "1|3": {
+   "defaites": 0.3203125,
+   "nulles": 0.359375,
+   "score": 0.5,
+   "victoires": 0.3203125
+  },
+  "2|3": {
+   "defaites": 0.59375,
+   "nulles": 0.2734375,
+   "score": 0.26953125,
+   "victoires": 0.1328125
+  }
+ },
+ "debit": 4654.787587859395
+}

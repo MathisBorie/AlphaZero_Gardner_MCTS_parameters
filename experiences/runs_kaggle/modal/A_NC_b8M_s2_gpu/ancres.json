@@ -1,0 +1,105 @@
+{
+ "ancres": {
+  "A_NC_b8M_s2_gpu": {
+   "aleatoire": {
+    "defaites": 0.078125,
+    "nulles": 0.7109375,
+    "score": 0.56640625,
+    "victoires": 0.2109375
+   },
+   "glouton": {
+    "defaites": 0.859375,
+    "nulles": 0.140625,
+    "score": 0.0703125,
+    "victoires": 0.0
+   },
+   "pgx": {
+    "defaites": 0.6796875,
+    "nulles": 0.31640625,
+    "score": 0.162109375,
+    "victoires": 0.00390625
+   }
+  },
+  "pt_1M": {
+   "aleatoire": {
+    "defaites": 0.08984375,
+    "nulles": 0.83203125,
+    "score": 0.494140625,
+    "victoires": 0.078125
+   },
+   "glouton": {
+    "defaites": 0.6875,
+    "nulles": 0.3125,
+    "score": 0.15625,
+    "victoires": 0.0
+   },
+   "pgx": {
+    "defaites": 0.7109375,
+    "nulles": 0.2890625,
+    "score": 0.14453125,
+    "victoires": 0.0
+   }
+  },
+  "pt_2M": {
+   "aleatoire": {
+    "defaites": 0.21484375,
+    "nulles": 0.703125,
+    "score": 0.43359375,
+    "victoires": 0.08203125
+   },
+   "glouton": {
+    "defaites": 0.87109375,
+    "nulles": 0.12890625,
+    "score": 0.064453125,
+    "victoires": 0.0
+   },
+   "pgx": {
+    "defaites": 0.80859375,
+    "nulles": 0.1875,
+    "score": 0.09765625,
+    "victoires": 0.00390625
+   }
+  },
+  "pt_4M": {
+   "aleatoire": {
+    "defaites": 0.09375,
+    "nulles": 0.68359375,
+    "score": 0.564453125,
+    "victoires": 0.22265625
+   },
+   "glouton": {
+    "defaites": 0.8125,
+    "nulles": 0.17578125,
+    "score": 0.099609375,
+    "victoires": 0.01171875
+   },
+   "pgx": {
+    "defaites": 0.7109375,
+    "nulles": 0.28515625,
+    "score": 0.146484375,
+    "victoires": 0.00390625
+   }
+  },
+  "pt_8M": {
+   "aleatoire": {
+    "defaites": 0.07421875,
+    "nulles": 0.71875,
+    "score": 0.56640625,
+    "victoires": 0.20703125
+   },
+   "glouton": {
+    "defaites": 0.8359375,
+    "nulles": 0.1640625,
+    "score": 0.08203125,
+    "victoires": 0.0
+   },
+   "pgx": {
+    "defaites": 0.6796875,
+    "nulles": 0.296875,
+    "score": 0.171875,
+    "victoires": 0.0234375
+   }
+  }
+ },
+ "croise": {}
+}

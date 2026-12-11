@@ -1,0 +1,75 @@
+[A_AZ] reprise exacte à 32,014,336 coups depuis /kaggle/input/notebooks/mathisborie/ligue-072/A_AZ_b32M_s2_gpu/pt_32M/etat.pkl
+[A_AZ] parts maximales ['1.000']
+   it 2015 | entropie [0.26] | KL 0.0955 | débit 140,904 coups/s
+[A_AZ   3.9 min | 33.01 M] agent 0 : aléatoire 84%  glouton 82%
+   it 2076 | entropie [0.26] | KL 0.0759 | débit 82,319 coups/s
+[A_AZ   7.1 min | 34.01 M] agent 0 : aléatoire 88%  glouton 86%
+   it 2137 | entropie [0.27] | KL 0.0964 | débit 59,214 coups/s
+[A_AZ  10.2 min | 35.01 M] agent 0 : aléatoire 89%  glouton 89%
+   it 2198 | entropie [0.33] | KL 0.1138 | débit 46,791 coups/s
+[A_AZ  13.2 min | 36.01 M] agent 0 : aléatoire 89%  glouton 85%
+   it 2259 | entropie [0.37] | KL 0.1157 | débit 39,182 coups/s
+[A_AZ  16.1 min | 37.01 M] agent 0 : aléatoire 91%  glouton 88%
+   it 2320 | entropie [0.28] | KL 0.0814 | débit 33,794 coups/s
+[A_AZ  19.2 min | 38.01 M] agent 0 : aléatoire 87%  glouton 89%
+   it 2381 | entropie [0.06] | KL 0.0056 | débit 29,902 coups/s
+[A_AZ  22.2 min | 39.01 M] agent 0 : aléatoire 94%  glouton 84%
+   it 2442 | entropie [0.07] | KL 0.0002 | débit 26,945 coups/s
+[A_AZ  25.3 min | 40.01 M] agent 0 : aléatoire 88%  glouton 86%
+   it 2503 | entropie [0.09] | KL 0.0001 | débit 24,793 coups/s
+[A_AZ  28.1 min | 41.01 M] agent 0 : aléatoire 89%  glouton 84%
+   it 2564 | entropie [0.08] | KL 0.0003 | débit 23,003 coups/s
+[A_AZ  31.1 min | 42.01 M] agent 0 : aléatoire 87%  glouton 88%
+   it 2625 | entropie [0.08] | KL 0.0002 | débit 21,553 coups/s
+[A_AZ  33.9 min | 43.01 M] agent 0 : aléatoire 91%  glouton 87%
+   it 2686 | entropie [0.16] | KL 0.0294 | débit 20,284 coups/s
+[A_AZ  36.9 min | 44.01 M] agent 0 : aléatoire 91%  glouton 89%
+   it 2747 | entropie [0.29] | KL 0.0827 | débit 19,168 coups/s
+[A_AZ  39.9 min | 45.01 M] agent 0 : aléatoire 89%  glouton 93%
+   it 2808 | entropie [0.37] | KL 0.1167 | débit 18,221 coups/s
+[A_AZ  42.9 min | 46.01 M] agent 0 : aléatoire 93%  glouton 84%
+   it 2869 | entropie [0.22] | KL 0.0499 | débit 17,395 coups/s
+[A_AZ  45.9 min | 47.01 M] agent 0 : aléatoire 89%  glouton 93%
+   it 2930 | entropie [0.33] | KL 0.1160 | débit 16,670 coups/s
+[A_AZ  48.9 min | 48.01 M] agent 0 : aléatoire 92%  glouton 88%
+[A_AZ] point de contrôle 48 M (48,005,120 coups, 48.9 min), représentant 0
+   it 2991 | entropie [0.33] | KL 0.1022 | débit 16,070 coups/s
+[A_AZ  51.8 min | 49.00 M] agent 0 : aléatoire 90%  glouton 86%
+   it 3052 | entropie [0.03] | KL 0.0001 | débit 15,516 coups/s
+[A_AZ  54.7 min | 50.00 M] agent 0 : aléatoire 92%  glouton 84%
+   it 3113 | entropie [0.03] | KL 0.0000 | débit 15,026 coups/s
+[A_AZ  57.6 min | 51.00 M] agent 0 : aléatoire 91%  glouton 84%
+   it 3174 | entropie [0.05] | KL 0.0000 | débit 14,583 coups/s
+[A_AZ  60.5 min | 52.00 M] agent 0 : aléatoire 84%  glouton 85%
+   it 3235 | entropie [0.16] | KL 0.0060 | débit 14,179 coups/s
+[A_AZ  63.4 min | 53.00 M] agent 0 : aléatoire 89%  glouton 82%
+   it 3296 | entropie [0.12] | KL 0.0110 | débit 13,808 coups/s
+[A_AZ  66.3 min | 54.00 M] agent 0 : aléatoire 86%  glouton 84%
+   it 3357 | entropie [0.08] | KL 0.0007 | débit 13,469 coups/s
+[A_AZ  69.3 min | 55.00 M] agent 0 : aléatoire 89%  glouton 77%
+   it 3418 | entropie [0.27] | KL 0.0679 | débit 13,150 coups/s
+[A_AZ  72.2 min | 56.00 M] agent 0 : aléatoire 89%  glouton 89%
+   it 3480 | entropie [0.21] | KL 0.0479 | débit 12,847 coups/s
+[A_AZ  75.3 min | 57.02 M] agent 0 : aléatoire 91%  glouton 91%
+   it 3541 | entropie [0.31] | KL 0.1001 | débit 12,570 coups/s
+[A_AZ  78.3 min | 58.02 M] agent 0 : aléatoire 89%  glouton 87%
+   it 3602 | entropie [0.37] | KL 0.1088 | débit 12,315 coups/s
+[A_AZ  81.3 min | 59.02 M] agent 0 : aléatoire 90%  glouton 85%
+   it 3663 | entropie [0.05] | KL 0.0067 | débit 12,075 coups/s
+[A_AZ  84.3 min | 60.01 M] agent 0 : aléatoire 88%  glouton 82%
+   it 3724 | entropie [0.14] | KL 0.0221 | débit 11,858 coups/s
+[A_AZ  87.3 min | 61.01 M] agent 0 : aléatoire 87%  glouton 85%
+   it 3785 | entropie [0.17] | KL 0.0164 | débit 11,652 coups/s
+[A_AZ  90.3 min | 62.01 M] agent 0 : aléatoire 82%  glouton 85%
+   it 3846 | entropie [0.07] | KL 0.0003 | débit 11,459 coups/s
+[A_AZ  93.2 min | 63.01 M] agent 0 : aléatoire 87%  glouton 84%
+   it 3907 | entropie [0.08] | KL 0.0029 | débit 11,276 coups/s
+[A_AZ  96.2 min | 64.01 M] agent 0 : aléatoire 86%  glouton 80%
+[A_AZ] point de contrôle 64 M (64,012,288 coups, 96.3 min), représentant 0
+[A_AZ  96.3 min | 64.01 M] agent 0 : aléatoire 88%  glouton 86%
+[A_AZ] fini en 96.3 min, représentant : agent 0
+modèle Pgx chargé
+3 agents
+A_AZ_b64M_s2_gpu {'aleatoire': '88%', 'glouton': '85%', 'pgx': '60%'}
+pt_48M {'aleatoire': '89%', 'glouton': '86%', 'pgx': '58%'}
+pt_64M {'aleatoire': '85%', 'glouton': '85%', 'pgx': '58%'}

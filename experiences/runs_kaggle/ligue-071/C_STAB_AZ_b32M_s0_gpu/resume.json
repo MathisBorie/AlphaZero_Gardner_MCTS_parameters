@@ -1,0 +1,52 @@
+{
+ "variante": "C_STAB_AZ",
+ "graine": 0,
+ "budget": 32000000.0,
+ "minutes": 137.55283888480002,
+ "roles": [
+  "membre",
+  "membre",
+  "membre",
+  "membre"
+ ],
+ "representant": 1,
+ "round_robin": {
+  "0|1": {
+   "defaites": 0.1171875,
+   "nulles": 0.8359375,
+   "score": 0.46484375,
+   "victoires": 0.046875
+  },
+  "0|2": {
+   "defaites": 0.078125,
+   "nulles": 0.75,
+   "score": 0.546875,
+   "victoires": 0.171875
+  },
+  "0|3": {
+   "defaites": 0.0390625,
+   "nulles": 0.9140625,
+   "score": 0.50390625,
+   "victoires": 0.046875
+  },
+  "1|2": {
+   "defaites": 0.140625,
+   "nulles": 0.7890625,
+   "score": 0.46484375,
+   "victoires": 0.0703125
+  },
+  "1|3": {
+   "defaites": 0.125,
+   "nulles": 0.1640625,
+   "score": 0.79296875,
+   "victoires": 0.7109375
+  },
+  "2|3": {
+   "defaites": 0.0078125,
+   "nulles": 0.5625,
+   "score": 0.7109375,
+   "victoires": 0.4296875
+  }
+ },
+ "debit": 4064.217335912007
+}

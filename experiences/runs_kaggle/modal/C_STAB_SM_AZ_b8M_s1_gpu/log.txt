@@ -1,0 +1,67 @@
+[C_STAB_SM_AZ] parts maximales ['0.375', '0.375', '0.375', '0.375']
+[C_STAB_SM_AZ   0.0 min |  0.00 M] agent 0 : aléatoire 50%  glouton 6%
+[C_STAB_SM_AZ   0.0 min |  0.00 M] agent 1 : aléatoire 50%  glouton 7%
+[C_STAB_SM_AZ   0.0 min |  0.00 M] agent 2 : aléatoire 53%  glouton 11%
+[C_STAB_SM_AZ   0.0 min |  0.00 M] agent 3 : aléatoire 51%  glouton 7%
+[C_STAB_SM_AZ] compilation + 1re itération : 316.7 s
+[C_STAB_SM_AZ] PBT à 1.02 M : agent 2 (0.34) <- agent 1 (0.58)
+   it 62 | entropie [0.83, 0.68, 0.71, 0.6] | KL 0.2613 | débit 1,889 coups/s
+[C_STAB_SM_AZ   9.0 min |  1.02 M] agent 0 : aléatoire 81%  glouton 51%
+[C_STAB_SM_AZ   9.0 min |  1.02 M] agent 1 : aléatoire 77%  glouton 46%
+[C_STAB_SM_AZ   9.0 min |  1.02 M] agent 2 : aléatoire 77%  glouton 39%
+[C_STAB_SM_AZ   9.0 min |  1.02 M] agent 3 : aléatoire 79%  glouton 32%
+[C_STAB_SM_AZ] point de contrôle 1 M (1,015,808 coups, 9.2 min), représentant 3
+   it 123 | entropie [0.53, 0.37, 0.49, 0.44] | KL 0.1536 | débit 2,652 coups/s
+[C_STAB_SM_AZ  13.0 min |  2.02 M] agent 0 : aléatoire 80%  glouton 65%
+[C_STAB_SM_AZ  13.0 min |  2.02 M] agent 1 : aléatoire 81%  glouton 68%
+[C_STAB_SM_AZ  13.0 min |  2.02 M] agent 2 : aléatoire 84%  glouton 65%
+[C_STAB_SM_AZ  13.0 min |  2.02 M] agent 3 : aléatoire 79%  glouton 55%
+[C_STAB_SM_AZ] point de contrôle 2 M (2,015,232 coups, 13.2 min), représentant 2
+[C_STAB_SM_AZ] PBT à 3.01 M : agent 3 (0.41) <- agent 2 (0.59)
+   it 184 | entropie [0.41, 0.45, 0.52, 0.51] | KL 0.1608 | débit 3,071 coups/s
+[C_STAB_SM_AZ  16.9 min |  3.01 M] agent 0 : aléatoire 82%  glouton 72%
+[C_STAB_SM_AZ  16.9 min |  3.01 M] agent 1 : aléatoire 90%  glouton 66%
+[C_STAB_SM_AZ  16.9 min |  3.01 M] agent 2 : aléatoire 87%  glouton 76%
+[C_STAB_SM_AZ  16.9 min |  3.01 M] agent 3 : aléatoire 82%  glouton 79%
+[C_STAB_SM_AZ] PBT à 4.01 M : agent 1 (0.37) <- agent 3 (0.58)
+   it 245 | entropie [0.45, 0.46, 0.44, 0.35] | KL 0.1502 | débit 3,338 coups/s
+[C_STAB_SM_AZ  20.8 min |  4.01 M] agent 0 : aléatoire 81%  glouton 77%
+[C_STAB_SM_AZ  20.8 min |  4.01 M] agent 1 : aléatoire 86%  glouton 80%
+[C_STAB_SM_AZ  20.8 min |  4.01 M] agent 2 : aléatoire 88%  glouton 81%
+[C_STAB_SM_AZ  20.8 min |  4.01 M] agent 3 : aléatoire 85%  glouton 76%
+[C_STAB_SM_AZ] point de contrôle 4 M (4,014,080 coups, 20.9 min), représentant 3
+   it 306 | entropie [0.45, 0.39, 0.4, 0.42] | KL 0.1382 | débit 3,521 coups/s
+[C_STAB_SM_AZ  24.6 min |  5.01 M] agent 0 : aléatoire 85%  glouton 79%
+[C_STAB_SM_AZ  24.6 min |  5.01 M] agent 1 : aléatoire 87%  glouton 79%
+[C_STAB_SM_AZ  24.6 min |  5.01 M] agent 2 : aléatoire 87%  glouton 79%
+[C_STAB_SM_AZ  24.6 min |  5.01 M] agent 3 : aléatoire 88%  glouton 81%
+[C_STAB_SM_AZ] PBT à 6.01 M : agent 0 (0.42) <- agent 3 (0.56)
+   it 367 | entropie [0.37, 0.39, 0.32, 0.42] | KL 0.1183 | débit 3,655 coups/s
+[C_STAB_SM_AZ  28.5 min |  6.01 M] agent 0 : aléatoire 84%  glouton 79%
+[C_STAB_SM_AZ  28.5 min |  6.01 M] agent 1 : aléatoire 87%  glouton 65%
+[C_STAB_SM_AZ  28.5 min |  6.01 M] agent 2 : aléatoire 85%  glouton 82%
+[C_STAB_SM_AZ  28.5 min |  6.01 M] agent 3 : aléatoire 85%  glouton 78%
+   it 428 | entropie [0.39, 0.36, 0.36, 0.31] | KL 0.1162 | débit 3,757 coups/s
+[C_STAB_SM_AZ  32.4 min |  7.01 M] agent 0 : aléatoire 84%  glouton 82%
+[C_STAB_SM_AZ  32.4 min |  7.01 M] agent 1 : aléatoire 86%  glouton 82%
+[C_STAB_SM_AZ  32.4 min |  7.01 M] agent 2 : aléatoire 88%  glouton 81%
+[C_STAB_SM_AZ  32.4 min |  7.01 M] agent 3 : aléatoire 82%  glouton 84%
+[C_STAB_SM_AZ] PBT à 8.01 M : agent 1 (0.45) <- agent 3 (0.55)
+   it 489 | entropie [0.4, 0.42, 0.38, 0.42] | KL 0.1333 | débit 3,837 coups/s
+[C_STAB_SM_AZ  36.3 min |  8.01 M] agent 0 : aléatoire 83%  glouton 80%
+[C_STAB_SM_AZ  36.3 min |  8.01 M] agent 1 : aléatoire 92%  glouton 82%
+[C_STAB_SM_AZ  36.3 min |  8.01 M] agent 2 : aléatoire 88%  glouton 84%
+[C_STAB_SM_AZ  36.3 min |  8.01 M] agent 3 : aléatoire 88%  glouton 86%
+[C_STAB_SM_AZ] point de contrôle 8 M (8,011,776 coups, 36.5 min), représentant 3
+[C_STAB_SM_AZ  36.5 min |  8.01 M] agent 0 : aléatoire 84%  glouton 83%
+[C_STAB_SM_AZ  36.5 min |  8.01 M] agent 1 : aléatoire 90%  glouton 82%
+[C_STAB_SM_AZ  36.5 min |  8.01 M] agent 2 : aléatoire 88%  glouton 82%
+[C_STAB_SM_AZ  36.5 min |  8.01 M] agent 3 : aléatoire 86%  glouton 82%
+[C_STAB_SM_AZ] fini en 36.5 min, représentant : agent 0
+modèle Pgx chargé
+5 agents
+C_STAB_SM_AZ_b8M_s1_gpu {'aleatoire': '85%', 'glouton': '83%', 'pgx': '33%'}
+pt_1M {'aleatoire': '78%', 'glouton': '38%', 'pgx': '17%'}
+pt_2M {'aleatoire': '83%', 'glouton': '72%', 'pgx': '19%'}
+pt_4M {'aleatoire': '87%', 'glouton': '77%', 'pgx': '39%'}
+pt_8M {'aleatoire': '88%', 'glouton': '84%', 'pgx': '48%'}
