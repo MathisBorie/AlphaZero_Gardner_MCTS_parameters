@@ -65,6 +65,7 @@ for run in C["runs_nouveaux"]:
             print("POINT INTROUVABLE", run, x, flush=True); continue
         relier(os.path.dirname(src[0]), f"{var}X{x}M_b8M_s{g}_gpu")
 print("runs :", sorted(os.listdir(R)), flush=True)
+os.environ["TOURNOI"] = "az"                       # joueurs +MCTS8 pour les réseaux _AZ à « 8M »
 import tournoi_elo as TE
 if C["pont"] and C["pont"] not in TE.BASES:
     TE.BASES.append(C["pont"])
