@@ -3,11 +3,12 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage[french]{babel}
-\usepackage[a4paper,hmargin=3.3cm,top=2.6cm,bottom=2.8cm]{geometry}
+\usepackage[a4paper,hmargin=3.4cm,top=2.6cm,bottom=2.8cm]{geometry}
 \usepackage{microtype}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{float}
 \usepackage{xcolor}
 \usepackage{caption}
 \usepackage{enumitem}
@@ -18,11 +19,11 @@
 \frenchsetup{StandardItemLabels=true}
 \setlength{\parskip}{2pt}
 \makeatletter\newcommand{\tabinput}[1]{\@@input #1.tex }\makeatother
-\newcommand{\V}[1]{\textsf{#1}}            % nom d'une version
-\newcommand{\depot}{\url{https://github.com/MathisBorie/AlphaZero_Gardner_MCTS_parameters}}
+\newcommand{\V}[1]{\textsf{#1}}            % nom d'une population
+\newcommand{\depot}{\url{https://github.com/MathisBorie/Gardner_Chess_RL_Population_Study}}
 
 \title{\textbf{Contre qui faire jouer l'agent ?}\\[2pt]
-\large Choisir les adversaires d'entraînement d'un agent d'échecs de Gardner\\ sous budget de calcul fixe}
+\large Choisir les adversaires d'entraînement d'un agent d'échecs de Gardner\\ avec un budget de calcul fixe}
 \author{Mathis Borie \and Thomas Chanu \and Zakariya Boumenad \and Rahim Ouedraogo\\[2pt]
 \small INF8250AE --- Apprentissage par renforcement, Polytechnique Montréal}
 \date{Décembre 2026}
@@ -31,451 +32,599 @@
 \maketitle
 
 \begin{abstract}
-\noindent
-Nous entraînons des agents d'échecs de Gardner ($5\times5$) sur un seul GPU, avec un budget fixe de $8$ millions de
-demi-coups compté sur \emph{tous} les joueurs. Plutôt que de faire varier le nombre de simulations MCTS, comme prévu
-dans notre proposition, nous étudions l'« environnement » d'entraînement : contre qui l'agent joue-t-il ? Nous
-comparons neuf manières d'apparier les parties (self-play, population, anciennes versions, agent principal et
-aides), cinq graines chacune, dans un tournoi de $266$ joueurs et $362\,896$ parties classés sur une échelle Elo.
-Une population naïve s'effondre ($-307$ Elo par rapport au self-play) ; une fois stabilisée, elle reste
-légèrement derrière. Ajouter au self-play $25\,\%$ de parties contre d'anciennes versions donne la meilleure
-moyenne ($+32$ Elo, à la limite de la significativité). Le facteur qui explique le mieux les écarts est la part
-des demi-coups qui servent à entraîner l'agent évalué. Enfin, une recherche Gumbel MuZero de $32$ simulations au
-moment de jouer ajoute $+245$ Elo sans réentraînement, alors que la même recherche pendant l'entraînement
-(AlphaZero) coûte $3$ à $5$ fois plus de temps pour un agent moins bon.
+  \noindent
+  Un agent qui apprend en jouant à un jeu à deux joueurs n'a pas d'environnement fixe : son environnement, c'est son
+  adversaire. Nous
+  étudions ce choix pour les échecs de Gardner ($5\times5$), avec PPO et un budget fixe de $8$
+  millions de demi-coups. Partant du self-play et d'une population de quatre membres, nous construisons pas à pas
+  neuf manières de choisir les adversaires, entraînées chacune sur cinq graines et classées par un tournoi Elo de
+  $362\,896$ parties. La population s'effondre ($-307$ Elo) ; stabilisée, elle reste derrière le self-play, car
+  chaque membre ne reçoit qu'un quart des données. Un agent unique qui consacre $25\,\%$ de ses parties à ses
+  sauvegardes obtient la meilleure moyenne ($+32$ Elo).
 \end{abstract}
 
 % =====================================================================
+% =====================================================================
 \section{Introduction}
 
-L'apprentissage par renforcement combiné à la recherche arborescente est devenu fondamental pour les jeux de
-plateau à deux joueurs. AlphaZero~\cite{silver2018} part d'un réseau aléatoire qui ne connaît que les règles et
-apprend uniquement en jouant contre lui-même, jusqu'à surpasser les meilleurs programmes d'échecs, de shogi et de
-go. Ce succès repose sur une puissance de calcul hors de portée : $44$ millions de parties d'auto-jeu pour les
-seuls échecs. Reproduire ce protocole, et à plus forte raison étudier ses choix de conception, est inaccessible
-sans ressources industrielles.
-
-Notre projet se place dans le régime contraint : un seul GPU (T4, sur Kaggle puis Modal), un budget de calcul fixe,
-et la variante $5\times5$ de Gardner~\cite{gardner1969} simulée par Pgx~\cite{pgx}. La proposition prévoyait de
-faire varier le nombre $N$ de simulations MCTS par coup pendant l'auto-jeu. Les premières mesures ont montré que,
-même avec $N=8$, la recherche multiplie le temps par demi-coup par $2{,}7$ à $4{,}9$ (section~\ref{sec:az}) : sur
-nos budgets, les variantes MCTS auraient vu trop peu de parties pour être comparées entre elles. Nous avons donc
-gardé le cadre (budget fixe, Gardner, Pgx, classement Elo) mais déplacé la question vers un choix tout aussi
-central et moins coûteux à étudier : \textbf{contre qui l'agent s'entraîne-t-il ?} La recherche MCTS revient
-ensuite là où elle est bon marché, au moment de jouer (le $N_\text{eval}$ de la proposition,
-section~\ref{sec:mcts}), puis dans une comparaison finale avec AlphaZero (section~\ref{sec:az}).
-
-\paragraph{Contributions.}
-(i)~Un protocole d'entraînement où le budget compte les demi-coups de tous les joueurs, ce qui rend comparables le
-self-play, les populations et les ligues ; (ii)~neuf versions entraînées chacune sur cinq graines, plus une
-campagne exploratoire de $28$ variantes ; (iii)~un tournoi adaptatif de $362\,896$ parties classé par
-Bradley-Terry sur une échelle Elo, avec intervalles de confiance ; (iv)~l'effet de la recherche Gumbel MuZero au
-moment de jouer, et une comparaison à temps égal avec un entraînement de type AlphaZero ; (v)~un site où l'on peut
-jouer contre nos agents, vérifié coup par coup contre Pgx.
+AlphaZero~\cite{silver2018} a montré qu'un agent partant de zéro, qui ne
+connaît que les règles, peut atteindre un niveau surhumain aux échecs en jouant
+uniquement contre lui-même (\emph{self-play}). Après avoir commencé à étudier
+AlphaZero et plus généralement l'apprentissage par renforcement dans les jeux à
+deux joueurs, nous nous sommes demandé pourquoi l'entraînement se faisait en
+self-play. Si un joueur d'échecs jouait seul toute sa vie, son niveau lors de
+sa première compétition serait sûrement faible. L'adversaire aux échecs est,
+durant l'entraînement, la source de diversité. Nous avons donc dans ce projet
+exploré plusieurs manières de choisir les adversaires d'entraînement.
 
 % =====================================================================
 \section{Définition du problème}\label{sec:probleme}
 
-\paragraph{Le jeu.} Les échecs de Gardner se jouent sur un plateau $5\times5$ avec les règles des échecs
-classiques, sans roque (et, sur ce plateau, sans double pas du pion ni prise en passant). Chaque camp a un roi, une dame, une tour, un
-fou, un cavalier et cinq pions. Le jeu a été résolu faiblement : la position initiale est nulle~\cite{mhalla2013},
-ce qui explique le grand nombre de nulles dans nos parties. L'agent reçoit $+1$ en cas de victoire, $0$ en cas de
-nulle et $-1$ en cas de défaite, uniquement en fin de partie. Pgx arrête une partie après $256$ demi-coups et
-encode les coups en $25\times49=1225$ actions.
+\begin{minipage}[t]{.69\linewidth}
+  \paragraph{Pourquoi Gardner.} Pour que l'entraînement tienne dans notre budget, nous remplaçons les échecs
+  $8\times8$ par leur variante $5\times5$ de Gardner (figure~\ref{fig:plateau}).
+  Les règles sont celles des échecs classiques, sans roque, ni double pas du
+  pion, ni prise en passant. Le jeu reste riche (chaque camp a ses six types de
+  pièces), mais les parties sont courtes et l'espace d'états beaucoup plus petit.
+  On sait d'ailleurs que la position initiale est nulle avec un jeu
+  parfait~\cite{mhalla2013}, ce qui explique le grand nombre de nulles entre bons
+  joueurs. La bibliothèque Pgx~\cite{pgx}, écrite en JAX, simule des milliers de
+  parties de Gardner en parallèle sur GPU et fournit un modèle AlphaZero
+  pré-entraîné qui nous sert de référence.
+\end{minipage}\hfill
+\begin{minipage}[t]{.27\linewidth}
+  \vspace{4pt}\centering
+  \includegraphics[width=\linewidth]{fig/plateau.pdf}
+  \captionof{figure}{Position initiale des échecs de Gardner.}\label{fig:plateau}
+\end{minipage}
 
-\paragraph{L'environnement d'entraînement.} Pour un agent qui apprend par auto-jeu, l'environnement n'est pas fixé :
-c'est l'adversaire. Chaque itération joue $512$ parties en parallèle, groupées en $16$ blocs de $32$. Une
-\emph{version} décide, pour chaque bloc, quels réseaux occupent les deux sièges (figure~\ref{fig:appariements}) :
-le même réseau des deux côtés (self-play), deux membres d'une population, l'agent contre un instantané gelé, etc.
-Chaque réseau apprend uniquement des coups qu'il a joués. Le problème est le suivant : \emph{à budget égal, quelle
-distribution d'adversaires produit l'agent le plus fort ?}
+\paragraph{Le processus de décision.} Un état est une position, une action est un coup légal. Les deux joueurs jouent
+à tour de rôle ; l'agent reçoit $+1$ s'il gagne, $0$ en cas de nulle et $-1$
+s'il perd, uniquement en fin de partie ($\gamma=1$). Pgx déclare la partie
+nulle après $256$ demi-coups.
 
-\paragraph{Un budget compté sur tous les joueurs.} Le budget est $B = 8\cdot10^6$ demi-coups, joués par l'ensemble
-des réseaux. C'est le coût réel, puisque chaque demi-coup demande un passage du réseau. Il en découle une
-grandeur centrale, la \emph{part des données} $\rho$ de l'agent évalué : la fraction des sièges qu'il occupe.
-L'agent apprend donc sur $\rho B$ demi-coups. En self-play, $\rho=100\,\%$ ; dans une population de quatre
-réseaux, chacun n'en voit que $\rho=25\,\%$.
+\paragraph{La population.} Nous appellerons \emph{population} un ensemble de réseaux qui apprennent, ses
+\emph{membres}, accompagné d'une \emph{règle d'appariement} qui décide qui
+affronte qui pendant l'entraînement (la règle peut aussi faire jouer des copies
+figées d'anciens membres).
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=.86\linewidth]{fig/appariements.pdf}
-\caption{Les neuf versions. Chaque case est un bloc de $32$ parties d'une itération, colorée selon les
-adversaires qui s'y affrontent. La dernière colonne donne $\rho$, la part des demi-coups qui entraînent l'agent
-évalué (le principal, ou le vainqueur du tournoi interne pour \V{C} et \V{C\_STAB}).}
-\label{fig:appariements}
-\end{figure}
+\paragraph{L'entraînement.} $512$ parties sont jouées en parallèle ; tous les
+$32$ demi-coups, les réseaux sont mis à jour à partir des coups qu'ils ont
+eux-mêmes joués, puis les parties reprennent (une partie terminée est aussitôt
+remplacée par une nouvelle). Les $512$ parties sont réparties en $16$ blocs de
+$32$. À chaque itération, la règle d'appariement attribue à chaque bloc ses deux
+joueurs : un bloc peut faire jouer un membre contre lui-même, un autre deux
+membres différents.
 
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=.86\linewidth]{fig/iteration.pdf}
+  \captionof{figure}{Déroulement de l'entraînement. Chaque case est un bloc de $32$ parties ; la règle d'appariement choisit qui joue dans
+    chaque bloc, et on recommence jusqu'à épuiser le budget.}
+  \label{fig:iteration}
+\end{minipage}\par\medskip
+
+\paragraph{Un budget fixe.} Chaque population est entraînée avec le même budget de $8$ millions de
+demi-coups, soit environ $490$ itérations, ce qui permet de comparer les
+différentes manières de choisir les adversaires. Le budget étant compté sur
+tous les membres de la population, plus il y a de membres, moins chaque membre
+reçoit de demi-coups pour s'entraîner. Dans la suite, nous noterons $\rho$ la
+part des demi-coups que l'agent a joués durant l'entraînement. Par exemple,
+dans une population de quatre membres, chacun ne joue que $\rho=25\,\%$ des
+demi-coups, en self-play, $\rho=100\,\%$.
+
+\textbf{Question étudiée :} \emph{à budget égal, quelle population produit l'agent le plus fort ?}
 % =====================================================================
 \section{Travaux antérieurs}
 
-\paragraph{Self-play et adversaires passés.} AlphaZero~\cite{silver2018} s'entraîne uniquement contre sa dernière
-version. Le self-play pur peut tourner en rond quand le jeu admet des stratégies non transitives, chacune battue
-par une autre~\cite{balduzzi2019}. Une parade classique consiste à jouer aussi contre d'anciennes versions :
-Bansal et al.~\cite{bansal2018} tirent l'adversaire parmi des instantanés passés, et OpenAI Five~\cite{openaifive}
-joue $80\,\%$ de ses parties contre lui-même et $20\,\%$ contre ses versions passées. Le \emph{fictitious
-self-play}~\cite{heinrich2015} répond en moyenne à l'historique des stratégies adverses.
+\paragraph{Self-play.} AlphaZero~\cite{silver2018} s'entraîne uniquement contre sa version courante.
+C'est simple et efficace, mais rien ne garantit la progression : si le jeu
+admet des stratégies qui se battent en cycle (comme pierre-feuille-ciseaux),
+l'agent peut passer de l'une à l'autre et oublier comment battre les
+précédentes.
 
-\paragraph{Populations et ligues.} AlphaStar~\cite{alphastar} entraîne une ligue : des agents principaux, des
-exploiteurs qui ne cherchent qu'à battre les principaux, et un tirage d'adversaires priorisé, le PFSP, qui choisit
-plus souvent ceux contre qui l'agent perd. Le \emph{population-based training}~\cite{jaderberg2017} recopie
-périodiquement les meilleurs membres d'une population à la place des moins bons. PSRO~\cite{lanctot2017} unifie
-ces approches comme des calculs d'équilibre sur une population de politiques.
+\paragraph{Anciennes versions et ligues.} OpenAI Five~\cite{openaifive}, pour Dota~2, joue $80\,\%$ de ses parties contre
+lui-même et $20\,\%$ contre des versions passées, pour ne pas oublier.
+AlphaStar~\cite{alphastar}, pour StarCraft~II, va plus loin : une ligue mêle
+des agents principaux, des \emph{exploiteurs} qui ne cherchent qu'à trouver
+leurs faiblesses, et un tirage des adversaires qui privilégie ceux contre qui
+l'agent perd. Le \emph{population-based training}~\cite{jaderberg2017} (PBT)
+entraîne une population et remplace périodiquement les moins bons membres par
+une copie des meilleurs. Ces travaux disposent de milliers de processeurs ;
+nous cherchons ce qui reste de ces idées quand le budget est minuscule et
+compté sur tous les joueurs.
 
-\paragraph{Outils.} Nous apprenons par PPO~\cite{schulman2017} avec avantages GAE~\cite{schulman2016}. Pgx~\cite{pgx}
-simule des milliers de parties en parallèle sur GPU avec JAX~\cite{jax} et fournit un modèle AlphaZero
-pré-entraîné pour Gardner, que nous utilisons comme référence. Pour la recherche, nous utilisons Gumbel
-MuZero~\cite{danihelka2022}, implémenté dans mctx~\cite{mctx}. Cet algorithme garantit une amélioration de la
-politique même avec très peu de simulations. Le classement Elo~\cite{elo1978} est une paramétrisation du modèle de
-Bradley-Terry~\cite{bradley1952}, que nous ajustons par l'algorithme MM de Hunter~\cite{hunter2004}.
-
-% =====================================================================
-\section{Protocole commun}\label{sec:protocole}
-
-Toutes les versions partagent le même réseau acteur-critique : $32$ canaux, $2$ blocs résiduels, une tête de
-politique sur les $1225$ actions masquées et une tête de valeur. Elles partagent aussi le même PPO :
-rollouts de $32$ demi-coups sur les $512$ parties, $4$ époques, mini-lots de $2048$, taux d'apprentissage
-$3\cdot10^{-4}$, clip $\varepsilon=0{,}2$, coefficients d'entropie $0{,}01$ et de valeur $0{,}5$, norme de gradient
-$\le 0{,}5$, $\gamma=1$ et $\lambda=0{,}95$. L'objectif de chaque réseau, sur ses seuls coups, est
-\[
-  \mathcal L(\theta) = \mathbb E_t\!\left[\min\!\big(r_t\hat A_t,\ \operatorname{clip}(r_t,1-\varepsilon,1+\varepsilon)\hat A_t\big)
-  - 0{,}5\,\big(V_\theta(s_t)-\hat R_t\big)^2 + 0{,}01\,\mathcal H\big(\pi_\theta(\cdot\mid s_t)\big)\right],
-\]
-avec $r_t=\pi_\theta(a_t\mid s_t)/\pi_{\theta_\text{old}}(a_t\mid s_t)$, où l'avantage $\hat A_t$ est calculé par GAE du point de vue de chaque siège. Chaque version est entraînée sur
-$5$ graines jusqu'à $8$\,M demi-coups, avec des sauvegardes à $1$, $2$, $4$ et $8$\,M. Un run prend de $5$ à
-$15$ minutes sur un T4. Pendant l'entraînement, l'agent joue tous les $1$\,M demi-coups $128$ parties contre un
-joueur glouton (qui mate s'il le peut, sinon joue le coup qui maximise son bilan matériel après un demi-coup, au hasard entre égalités), avec la politique
-échantillonnée à température $0{,}5$. Une nulle compte pour $\tfrac12$ dans le score.
+\paragraph{Algorithmes.} Nous apprenons avec PPO~\cite{schulman2017}. Pour la recherche, nous utilisons
+Gumbel MuZero~\cite{danihelka2022}, une variante de la MCTS d'AlphaZero conçue
+pour fonctionner avec très peu de simulations. Pour classer les agents, nous
+utilisons le système Elo des échecs~\cite{elo1978}.
 
 % =====================================================================
-\section{Quelle distribution d'adversaires ?}\label{sec:versions}
+\section{Protocole}\label{sec:protocole}
 
-Nous avons procédé par étapes, chaque version répondant à l'échec ou à la limite de la précédente. Les courbes
-d'entraînement sont tracées à la figure~\ref{fig:courbes}, et les Elo finaux, mesurés par le tournoi de la
-section~\ref{sec:tournoi}, sont donnés au tableau~\ref{tab:elo}.
+\paragraph{PPO.} La majorité des travaux qui suivent utilisent l'algorithme
+PPO~\cite{schulman2017} pour entraîner les réseaux. Cet algorithme nous est
+paru comme étant un bon compromis entre simplicité, rapidité d'entrainement,
+stabilité et performance.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{fig/courbes.pdf}
-\caption{Score contre le glouton pendant l'entraînement (moyenne sur $5$ graines, bande $= \pm 1$ écart-type ;
-$128$ parties par point). (a)~Les quatre membres de la population \V{C}, en pointillés pour une graine, atteignent
-leur pic vers $1$\,M puis régressent. (b)~La population stabilisée \V{C\_STAB} rattrape presque \V{A}.
-(c)~Les versions à agent principal.}
-\label{fig:courbes}
-\end{figure}
+\paragraph{Réglages.} Toutes les versions utilisent le même petit réseau (qui propose un coup et
+estime l'issue de la partie) et les mêmes réglages de PPO, détaillés en
+annexe~\ref{sec:reglages}. Chaque version est entraînée sur $5$ graines
+aléatoires jusqu'à $8$\,M demi-coups. On effectue une sauvegarde des membres de
+la population après $1$, $2$, $4$ et $8$\,M de demi-coups. Faute de temps, nous
+nous sommes limités à $5$ graines par version. À posteriori, pour une majorité
+des types de populations, la variance entre graines est faible, et $5$ graines
+est donc suffisant pour comparer les versions.
 
-\subsection{Deux points de départ : self-play (\V{A}) et population (\V{C})}
+\paragraph{Autre algorithme} Après la réalisation des expériences avec PPO, nous avons fait une selection de
+populations intéressantes et avons essayé de les reproduire avec d'autres
+algorithmes d'apprentissage, notamment AlphaZero. Nous avons aussi testé
+l'ajout d'une recherche MCTS derrière les réseaux PPO déjà entraînés.
 
-\V{A} est le self-play d'AlphaZero : un seul réseau occupe les deux sièges des $16$ blocs. \V{C} est l'idée
-inverse : quatre réseaux qui ne jouent jamais contre eux-mêmes. À chaque itération, un dérangement aléatoire
-apparie chaque membre à un autre. On espère qu'affronter des adversaires variés évite de tourner en rond.
+\paragraph{Le grand tournoi.} Pendant l'entraînement, l'agent joue tous les $1$\,M demi-coups $128$ parties
+contre un joueur \emph{glouton}, ce qui donne les courbes d'apprentissage, mais
+ne permet pas d'attribuer une note à une population. En effet, nous avons
+observer qu'un agent peu jouer très bien contre une baseline mais être très
+mauvais contre une autre. Pour comparer les agents entre eux, nous avons
+organisé un grand tournoi décrit en section~\ref{sec:tournoi} dans lequel
+jouent le membre principale de chaque graine de chaque population. Ce tournoi
+reprend le principe du classement Elo des échecs. Nous avons également intégré
+dans ce tournoi 5 baselines. Le joueur aléatoire vaut $0$ Elo, le glouton $232$
+et le modèle AlphaZero de Pgx (sans recherche) $558$. Ce classement Elo permet
+cette fois-ci d'obtenir une comparaison objective des populations.
 
-C'est l'inverse qui se produit. \V{C} plafonne à $244\pm60$ Elo à $8$\,M, contre $551\pm34$ pour \V{A}
-($-307$ Elo, tableau~\ref{tab:elo}) : il ne gagne que $14\,\%$ de ses parties contre le glouton, qu'il perd à
-$48\,\%$ (tableau~\ref{tab:vnd}). La figure~\ref{fig:courbes}a montre le mécanisme. Chaque membre progresse
-pendant $1$\,M demi-coups, puis régresse : le membre~1 de la graine~0 passe d'un score de $0{,}80$ contre le
-glouton à $0{,}39$. Deux causes se cumulent. D'abord, chaque membre ne voit que $\rho=25\,\%$ des données.
-Ensuite, l'adversaire change à chaque itération et a lui-même appris contre d'autres membres : la cible de
-chacun bouge sans cesse, et la population peut s'enfermer dans des styles qui ne battent qu'eux-mêmes.
+% =====================================================================
+\section{Les populations}\label{sec:histoire}
 
-\subsection{Stabiliser la population (\V{C\_STAB})}
+\subsection{Self-play (\V{SP}) ou population à plusieurs membres (\V{POP}) ?}
 
-Nous avons d'abord testé séparément, sur CPU, quatre correctifs (annexe~\ref{sec:cpu}) :
+Nous sommes partis des deux idées les plus naturelles. \V{SP} est une
+population d'un seul membre qui joue un self-play (occupe les deux sièges des
+$16$ blocs). \V{POP} en est l'opposé, une population de quatre membres qui ne
+jouent jamais contre eux-mêmes, à chaque itération, chaque membre est apparié
+au hasard à un autre membre. On espère qu'affronter des adversaires variés
+évite de tourner en rond.
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=.68\linewidth]{fig/blocs_etape1.pdf}\\[-2pt]
+  {\small\textcolor{gris}{Composition des blocs d'une itération.}}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=\linewidth]{fig/etape1.pdf}
+  \captionof{figure}{Pourcentage de victoires contre le glouton de tout les membres de \V{POP} et de \V{SP} (graine~0).}
+  \label{fig:etape1}
+\end{minipage}\par\medskip
+
+\textbf{Résultat : POP s'effondre.} La figure~\ref{fig:etape1} montre que \V{SP} progresse régulièrement tout au long de l'entraînement (de $0$ à $551$ Elo), alors que les membres de \V{POP} ont des courbes de progression très irrégulières.
+
+\subsection{Stabiliser la population (\V{POP\_STAB})}
+
+Nous avons cherché à comprendre pourquoi la progression des membres de \V{POP}
+est si irrégulière. Nous avons posé deux hypothèses :
 \begin{itemize}
-  \item des mini-lots de $512$ pour que chaque membre fasse autant de mises à jour que \V{A} (\V{C\_MB}) ;
-  \item un PBT : tous les $1$\,M demi-coups, si le dernier du tournoi interne a plus de $10$ points de retard,
-        il recopie le premier (\V{C\_PBT}) ;
-  \item un appariement adaptatif : la moitié des blocs devient du self-play, attribué aux membres qui perdent
-        avec un poids $(1-\text{score})^2$, au plus $4$ blocs par membre (\V{C\_ADAPT}) ;
-  \item une moyenne douce : chaque membre se rapproche de $5\,\%$ de la moyenne des poids à chaque itération
-        (\V{C\_MOY}).
+  \item \textbf{Hypothèse 1 : manque de pas de gradient} : chaque membre ne reçoit qu'un quart des demi-coups. Pour ces premiers essais, nous avions fixé la taille des mini-batch à $2048$ demi-coups pour tous les membres de toutes les populations. cela permetait à \V{SP} de faire 32 pas de gradient par itération, mais seulement 8 pas pour chaque membre de \V{POP} (dont $\rho=25\,\%$). On s'est alors demandé si 8 pas de gradient était suffisant pour que la fonction de perte se stabilise.
+        \begin{itemize}
+          \item \textbf{MB} est alors une version de \V{POP}, qui utilise des mini-lots quatre fois plus petits ($512$ demi-coups), pour que chaque membre fasse autant de pas de gradient que \V{SP} ($32$ pas) malgré quatre fois moins de données.
+        \end{itemize}
+  \item \textbf{Hypothèse 2 : des écarts de niveau entre membres} : certains membres de \V{POP} peuvent progresser plus vite que d'autres. Une partie opposant un membre fort à un membre faible à surement moins d'intérêt pour les deux membres qu'une partie entre deux membres de niveau proche. Nous avons testé trois solutions pour limiter ces écarts de niveau :
+        \begin{itemize}
+          \item \textbf{PBT} : tous les $1$\,M demi-coups, si le dernier du tournoi interne est trop loin derrière le premier, il est remplacé par une copie du premier.
+          \item \textbf{ADAPT} : la moitié des blocs devient du self-play, donné en priorité aux membres qui perdent, pour qu'ils rattrapent leurs retards.
+          \item \textbf{MOY} : à chaque itération, chaque membre se rapproche de $5\,\%$ de la moyenne des poids de la population, pour que les membres ne s'éloignent pas trop les uns des autres.
+        \end{itemize}
 \end{itemize}
-Aucun ne suffit seul. Contre le modèle de Pgx, ils restent entre $0$ et $5\,\%$ de victoires, autant que \V{C}.
-Combinés, ils forment \V{C\_STAB}, qui ne s'effondre plus (figure~\ref{fig:courbes}b) : $519\pm28$ Elo à $8$\,M.
-\V{C\_STAB} reste néanmoins derrière \V{A} ($-32$ Elo, intervalle $[-68, 0]$), et sa courbe Elo est la plus
-pentue de toutes (figure~\ref{fig:elo}a). Il apprend plus lentement, mais n'a pas atteint son plafond. Le
-problème de fond demeure : le représentant n'a été entraîné que sur un quart des demi-coups.
 
-\subsection{Un seul agent principal}
+Testé seul lors d'essais plus courts, aucun ne suffit (voir
+figure~\ref{fig:etape2}a): contre le modèle de Pgx, ils restent entre $0$ et
+$5\,\%$ de victoires, comme \V{POP} (figure~\ref{fig:etape2}a).
 
-Puisque la part des données compte, nous gardons un seul réseau évalué et ne lui donnons des adversaires variés
-qu'à petite dose.
+On a essayé de combiner les quatre idées pour former \V{POP\_STAB}.
 
-\paragraph{Contre ses anciennes versions (\V{B}).} Tous les $250\,000$ demi-coups, un instantané gelé de
-l'agent rejoint un pool de $16$. Douze blocs restent en self-play, et quatre opposent l'agent à un instantané tiré
-uniformément. C'est la recette d'OpenAI Five, à $75/25$ au lieu de $80/20$. L'agent doit continuer de battre ses
-anciennes stratégies, donc ne pas les oublier, tout en gardant $\rho=88\,\%$ des données (les sièges des
-instantanés ne l'entraînent pas). \V{B} obtient la meilleure moyenne : $583\pm23$ Elo, soit $+32$ par rapport à
-\V{A}, avec un intervalle bootstrap sur les graines de $[-1,+63]$, à la limite de la significativité. Il se
-distingue surtout entre $4$ et $8$\,M, quand le pool contient des stratégies vraiment différentes.
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=.68\linewidth]{fig/blocs_etape2.pdf}\\[-2pt]
+  {\small\textcolor{gris}{Avec ADAPT, la moitié des blocs devient du self-play, donnée aux membres qui perdent.}}
+\end{minipage}\par\medskip
 
-\paragraph{Avec des aides (famille \V{PRINC}).} Inspirés des exploiteurs d'AlphaStar, nous adjoignons au principal
-des \emph{aides}, qui ne jouent que contre lui et apprennent à exploiter ses faiblesses. Le principal joue alors
-contre ces aides, en plus du self-play et, selon la version, d'un pool d'instantanés tiré en PFSP. Nous avons
-testé cinq déclinaisons :
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=\linewidth]{fig/etape2.pdf}
+  \captionof{figure}{Étape 2 : stabiliser la population. (a)~Pourcentage de victoires des correctifs de \V{POP}, chacun seul puis
+    tous ensemble (STAB), lors d'essais plus courts ($6$\,M demi-coups, $1$ à $3$ graines). (b)~Les membres de
+    \V{POP\_STAB} restent groupés et progressent ensemble, contrairement à ceux de \V{POP} (graine~0). (c)~Elo selon le
+    budget (moyenne $\pm$ écart-type sur $5$ graines).}
+  \label{fig:etape2}
+\end{minipage}\par\medskip
+
+\textbf{Résultat : \V{POP\_STAB} rattrape presque le self-play.} Le niveau des membres de \V{POP\_STAB} reste groupé (figure~\ref{fig:etape2}b) comme espéré et ils progressent d'avantage et de manière plus régulière. Ils finissent même à quelques points Elo de \V{SP}, est l'écart type entre graines est faible (figure~\ref{fig:etape2}c).
+
+\subsection{Une population avec un seul membre initial et des sauvegardes (\V{SP\_SAUV})}
+
+La section précédente reposait sur l'idée que les entrainements en self-play
+pouvait manquer de diversité. Cette partie va s'intéresser à un autre problème
+qu'un agent peut rencontrer au cours de son apprentissage : l'oubli des
+stratégies précédemment apprises. SP\_SAUV est une population avec initialement
+un seul membre. Tous les $250\,000$ demi-coups, une copie de l'agent est figée
+et ajoutée à un pool de sauvegardes. Le pool garde $16$ sauvegardes, lorsqu'une
+nouvelle sauvegarde est ajoutée, elle en remplace une tiré au hasard parmi les
+$16$. La population atteind donc $17$ membres, mais seulement un seul membre
+apprend. 12 blocs sur 16 restent en self-play, et les quatre autres opposent
+l'agent à une sauvegarde tirée au hasard. L'agent est ainsi obligé de continuer
+à battre ses anciennes stratégies, donc de s'en souvenir. Ici $\rho = (12 +
+  4\times\tfrac12)/16 \approx 88\,\%$.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=.68\linewidth]{fig/blocs_etape3.pdf}\\[-2pt]
+  {\small\textcolor{gris}{Une sauvegarde est une copie figée de l'agent : elle joue, mais n'apprend pas.}}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+  \begin{minipage}[c]{.5\linewidth}\includegraphics[width=\linewidth]{fig/elo_etape3.pdf}\end{minipage}\hfill
+  \begin{minipage}[c]{0.44\linewidth}
+    \captionof{figure}{Étape 3 : Elo selon le budget (moyenne $\pm$ écart-type sur $5$ graines). \V{SP\_SAUV} suit \V{SP}, puis le dépasse à $8$\,M.}
+    \label{fig:etape3}
+  \end{minipage}
+\end{minipage}\par\medskip
+
+\textbf{Résultat} \V{SP\_SAUV} obtient des scors Elo comparables voir légèrement supérieurs au self-play,
+rapport à \V{SP}.
+
+\subsection{Un agent principal et des aides (famille \V{AIDES})}
+
+\V{POP\_STAB}, nous l'avons vu, à un interet puisque les agents s'approchent du niveau de \V{SP} avec 4 fois moins de partie jouées. Mais \V{POP\_STAB} passe tout de même les 3/4 de son temps à entrainer des membres qui ne seront. pas évalués puisque l'on garde seulement le meilleur membre de chaque population. Nous avons essayé dans cette section de créer des populations avec un membre principal et des sous-membres dont le seul objectif est de faire progresser le principal. C'est sous-membres sont appelés \emph{aides}. Le principal joue contre ses aides, qui apprennent à exploiter ses faiblesses, et ainsi le font progresser. s
+
+Une aide apprend avec PPO comme n'importe quel membre, mais ne joue que contre
+le principal. Elle est régulièrement remplacée ; juste avant, elle rejoint le
+pool de sauvegardes, où le principal ajoute aussi une copie figée de lui-même
+tous les $500\,000$ demi-coups. Nous avons essayé cinq populations :
 \begin{itemize}
-  \item \V{PRINC} : trois aides recopiées du principal tous les $1$\,M, en décalé ;
-  \item \V{PRINCN} : trois aides repartant de poids aléatoires tous les $1{,}5$\,M ;
-  \item \V{PRINC2} : deux aides seulement, pour plus de self-play ;
-  \item \V{PRINC\_SP} : pas de pool, mais du self-play ;
-  \item \V{PRINC\_AIDES} : uniquement des parties contre les aides.
+  \item \V{AIDES\_SEULS} : le cas le plus simple. Quatre aides, recopiées du principal tous les $1$\,M demi-coups
+        (en décalé, pour qu'elles ne repartent pas toutes en même temps), occupent chacune $4$ blocs. Le principal ne
+        joue que contre ses aides : ni self-play, ni pool ($\rho=50\,\%$) ;
+  \item \V{AIDES} : on rend du self-play au principal. Trois aides recopiées comme ci-dessus ($2$ blocs chacune),
+        $2$ blocs contre le pool, où l'on tire en priorité les sauvegardes contre qui le principal perd, et $8$ blocs
+        de self-play ($\rho=75\,\%$) ;
+  \item \V{AIDES\_NEUFS} : comme \V{AIDES}, mais les aides repartent de poids aléatoires tous les $1{,}5$\,M au lieu
+        d'être recopiées du principal ($\rho=75\,\%$) ;
+  \item \V{AIDES\_2} : comme \V{AIDES}, avec deux aides seulement ; les $2$ blocs libérés passent en self-play
+        ($\rho=81\,\%$) ;
+  \item \V{AIDES\_SP} : comme \V{AIDES}, sans les blocs contre le pool ; ils passent eux aussi en self-play
+        ($\rho=81\,\%$).
 \end{itemize}
-Aucune ne dépasse \V{A}. \V{PRINC\_SP} l'égale ($+7$ Elo, intervalle $[-22,+34]$), avec l'écart-type le plus
-faible ($\pm10$). \V{PRINC\_AIDES}, privé de self-play, perd $157$ Elo. Les aides apportent un signal utile, mais
-elles consomment des demi-coups qui ne servent pas au principal.
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=.68\linewidth]{fig/blocs_etape4.pdf}\\[-2pt]
+  {\small\textcolor{gris}{Les aides apprennent aussi : les demi-coups qu'ils jouent ne servent pas au principal.}}
+\end{minipage}\par\medskip
 
-\paragraph{Ce que montrent les neuf versions.} Classées par $\rho$, les versions se rangent presque dans le même
-ordre que leur Elo à $8$\,M (tableau~\ref{tab:elo}). Seul \V{C\_STAB} fait mieux que sa part de données ne le
-laisse prévoir. À ce budget, le facteur dominant est donc la quantité de données que reçoit l'agent évalué. La
-diversité des adversaires ne paie que si elle coûte peu de données, comme dans \V{B}.
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+  \begin{minipage}[c]{.52\linewidth}\includegraphics[width=\linewidth]{fig/elo_etape4.pdf}\end{minipage}\hfill
+  \begin{minipage}[c]{0.42\linewidth}
+    \captionof{figure}{Étape 4 : Elo selon le budget des cinq déclinaisons (moyenne $\pm$ écart-type sur $5$ graines), avec \V{SP} en pointillés comme référence.}
+    \label{fig:etape4}
+  \end{minipage}
+\end{minipage}\par\medskip
 
-% =====================================================================
-\section{Tournoi et classement Elo}\label{sec:tournoi}
+\textbf{Résultat : les aides n'aident pas à ce budget.} Aucune déclinaison ne dépasse \V{SP}
+(figure~\ref{fig:etape4}). La meilleure, \V{AIDES\_SP}, l'égale ($+7$ Elo) avec la plus faible variance entre
+graines ($\pm10$).
+\V{AIDES\_SEULS}, privé de self-play, perd $157$ Elo. Les aides apportent un signal, mais chaque demi-coup joué
+par un aide est un demi-coup qui n'entraîne pas le principal.
 
-Un score contre un seul adversaire fixe ne permet pas de comparer des agents qui battent tous le glouton. Nous
-nous sommes donc inspirés des échecs : chaque agent reçoit une cote Elo, telle qu'un écart de $D$ points prédise
-un score moyen $1/(1+10^{-D/400})$. Ainsi, $+100$ Elo correspondent à $64\,\%$ des points et $+200$ à $76\,\%$.
+\subsection{Bilan des populations}
 
-\paragraph{Joueurs.} Le tournoi compte $266$ joueurs :
-\begin{itemize}
-  \item les $9$ versions $\times$ $5$ graines $\times$ $4$ sauvegardes ($1$, $2$, $4$ et $8$\,M), soit $180$
-        réseaux ;
-  \item $80$ joueurs « réseau $+$ recherche » (section~\ref{sec:mcts}) ;
-  \item $6$ références : aléatoire, glouton, minimax de profondeur $2$ sur le matériel, le modèle AlphaZero de
-        Pgx seul, puis avec une recherche Gumbel de $8$ et de $32$ simulations.
-\end{itemize}
-Les réseaux échantillonnent leur politique à température $0{,}5$ ; la couleur est tirée au hasard.
+La figure~\ref{fig:rho} place un certain nombre de populations selon la part
+des données $\rho$ de l'agent évalué. On remarqueque le score Elo a une
+corrélation positive avec $\rho$ (la part des demi-coups que l'agent a joués
+durant l'entraînement). Mais \V{POP\_STAB} ou \V{SP\_SAUV} montre que la
+diversité des adversaires peut tout de même avoir un réel intérêt.
 
-\paragraph{Appariement adaptatif.} La phase~1 est un tournoi toutes rondes, à $8$ parties par paire. En phase~2,
-les parties supplémentaires sont réparties au prorata de $p_{ij}(1-p_{ij})$, où $p_{ij}$ est le score prédit de
-$i$ contre $j$. C'est l'information de Fisher qu'apporte une partie sur $R_i-R_j$ : on joue beaucoup entre
-niveaux proches et presque jamais entre niveaux éloignés. Le tournoi compte au total $362\,896$ parties.
+\par\medskip\noindent\begin{minipage}[c]{.5\linewidth}\includegraphics[width=\linewidth]{fig/rho.pdf}\end{minipage}\hfill
+\begin{minipage}[c]{0.44\linewidth}
+  \captionof{figure}{Elo à $8$\,M de chaque population selon $\rho$, la part des demi-coups qui entraînent l'agent évalué (moyenne $\pm$ écart-type sur $5$ graines). Pointillés : le modèle de Pgx sans recherche. \V{POP\_STAB} et \V{SP\_SAUV} sont au-dessus de ce que leur $\rho$ laisserait attendre.}
+  \label{fig:rho}
+\end{minipage}
+\par\medskip
 
-\paragraph{Estimation.} Avec $\gamma_i = 10^{R_i/400}$, le modèle de Bradley-Terry s'écrit
-$P(i \succ j)=\gamma_i/(\gamma_i+\gamma_j)$. On maximise la vraisemblance par l'itération MM~\cite{hunter2004}
-\[
-  \gamma_i \leftarrow \frac{W_i}{\sum_{j\neq i} n_{ij}/(\gamma_i+\gamma_j)} ,
-\]
-où $W_i$ est le nombre de victoires de $i$ plus la moitié de ses nulles, et $n_{ij}$ le nombre de parties entre
-$i$ et $j$. Un a priori faible, $0{,}1$ partie nulle virtuelle par paire, évite les cotes infinies. L'échelle est
-fixée par $R_\text{aléatoire}=0$. Les intervalles à $95\,\%$ viennent d'un bootstrap paramétrique ($200$ tirages
-des résultats de chaque paire selon le modèle ajusté). Nous avions prévu BayesElo~\cite{bayeselo} : l'algorithme
-MM donne le même maximum de vraisemblance sans dépendance externe, mais ne modélise pas séparément l'avantage du
-trait ni les nulles.
-
-\paragraph{Échelle obtenue.} Le glouton est à $232$ Elo $[216,250]$, le modèle de Pgx seul à $558$ $[542,576]$,
-le minimax de profondeur~2 à $612$ $[595,631]$, Pgx avec $8$ simulations à $751$ et avec $32$ à $840$. Pour les
-versions, la largeur typique d'un intervalle est d'environ $\pm 20$ Elo, bien moins que l'écart entre graines
-d'une même version ($10$ à $70$ Elo). Les comparaisons entre versions se font donc sur les $5$ graines.
-
-\begin{table}[t]
-\centering\small
-\caption{Elo (moyenne \textcolor{gris}{$\pm$ écart-type} sur $5$ graines) selon le budget. Dernière colonne :
-écart avec \V{A} à $8$\,M et intervalle à $95\,\%$ par bootstrap sur les graines (en gras s'il exclut $0$).
-Références : glouton $232$, Pgx seul $558$, minimax~2 $612$.}
-\label{tab:elo}
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{lrrrrrl}
-\toprule
-Version & $\rho$ & 1\,M & 2\,M & 4\,M & 8\,M & $\Delta$ vs \V{A} à 8\,M \\
-\midrule
-\tabinput{tableau_elo}
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{fig/elo_budget.pdf}
-\caption{Elo selon le budget d'entraînement (moyenne $\pm$ écart-type sur $5$ graines). Les pointillés gris
-indiquent le glouton, le modèle de Pgx seul et le minimax de profondeur~2.}
-\label{fig:elo}
-\end{figure}
-
-\begin{table}[t]
-\centering\small
-\caption{Victoires / nulles / défaites (\%) des agents à $8$\,M, cumulées sur les $5$ graines, dans les parties du
-tournoi ($40$ à $120$ parties par case, d'où une incertitude d'environ $\pm10$ points). L'Elo, qui utilise toutes
-les parties, est plus précis.}
-\label{tab:vnd}
-\begin{tabular}{lccc}
-\toprule
-Version & contre le glouton & contre minimax 2 & contre Pgx (réseau seul) \\
-\midrule
-\tabinput{tableau_vnd}
-\bottomrule
-\end{tabular}
-\end{table}
+Pour la suite, nous retenons quatre populations, une par famille : \V{SP}, la
+référence ; \V{SP\_SAUV}, la meilleure ; \V{POP\_STAB}, la seule population à
+plusieurs membres qui ne s'effondre pas ; et \V{AIDES\_SP}, la meilleure des
+populations avec aides.
 
 % =====================================================================
-\section{La recherche au moment de jouer}\label{sec:mcts}
+\section{Les populations sur d'autres algorithmes}\label{sec:mcts}
 
-La proposition prévoyait de comparer les agents sans recherche ($N_\text{eval}=0$) et avec recherche. Nous
-reprenons cette idée avec Gumbel MuZero~\cite{danihelka2022} (mctx, échelle de Gumbel $1$, valeurs complétées par
-la valeur mixte) guidé par nos réseaux PPO à $8$\,M. Le réseau, entraîné sans recherche, sert à la fois de
-politique a priori et de fonction de valeur. Nous faisons varier deux paramètres : le nombre $n$ de simulations et
-le nombre $m$ de coups candidats retenus à la racine, que la recherche départage par élimination successive
-(\emph{sequential halving}). Les $5$ graines des $4$ meilleures versions, avec $4$ réglages chacune, donnent
-$80$ joueurs, intégrés au même tournoi (figure~\ref{fig:mcts}a, tableau~\ref{tab:mcts}).
+\subsection{AlphaZero}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=.49\linewidth]{fig/mcts.pdf}\hfill
-\includegraphics[width=.49\linewidth]{fig/az.pdf}
-\caption{(a)~Elo à $8$\,M selon la recherche au moment de jouer ($n$ simulations, $m$ coups candidats ; moyenne
-$\pm$ écart-type sur $5$ graines). Le gain dépend peu de la version ; à $n=32$, garder $8$ candidats plutôt que
-$16$ vaut environ $+30$ Elo. (b)~Elo selon le temps d'entraînement sur un T4 (moyenne sur $5$ graines, sauvegardes
-à $1$, $2$, $4$ et $8$\,M, second tournoi, section~\ref{sec:az}) : PPO en traits pleins, AlphaZero ($n=8$) en
-tirets. Le temps est le nombre de demi-coups multiplié par le coût mesuré d'un demi-coup.}
-\label{fig:mcts}
-\end{figure}
+\paragraph{Remplacer PPO par AlphaZero.} Nous avons remplacer l'algorithme d'apprentissage PPO par l'algorithme
+d'AlphaZero~\cite{silver2018}, qui est réputé pour les échecs. Tout le reste
+étant gardé (même réseau, même budget de $8$\,M demi-coups, mêmes types de
+populations). Les deux algorithmes diffèrent sur deux points. D'abord, la façon
+de jouer : avec PPO, l'agent tire son coup directement dans la politique du
+réseau ; avec AlphaZero, chaque coup est choisi par une petite recherche MCTS
+de $8$ simulations guidée par le réseau (décrite plus bas). Ensuite, la façon
+d'apprendre la politique, PPO rend plus probables les coups qui ont mené à un
+meilleur résultat que prévu, alors qu'AlphaZero entraîne la politique à
+reproduire les préférences de la recherche. La récompense ne sert alors qu'à
+entraîner la valeur, qui guide la recherche. Nous avons ainsi entraîné \V{SP},
+\V{SP\_SAUV}, \V{POP}, \V{POP\_STAB} et \V{AIDES\_SP}, sur $5$ graines chacune.
+La recherche ne sert que pendant l'entraînement : pour l'évaluation, chaque
+agent joue avec son réseau seul, sans recherche, exactement comme les agents
+PPO. Les notes de la figure~\ref{fig:az} mesurent donc ce que le réseau a
+appris de la recherche, pas l'apport de la recherche elle-même. \emph{Évaluer
+  le réseau seul a bien un sens avec AlphaZero : le réseau ne dépend pas de
+  l'arbre de recherche pour jouer, au contraire, il est entraîné à reproduire ce
+  que la recherche aurait proposé.}
 
-\begin{table}[t]
-\centering\small
-\caption{Elo à $8$\,M selon la recherche au moment de jouer, réglage $(n, m)$ (moyenne \textcolor{gris}{$\pm$
-écart-type} sur $5$ graines).}
-\label{tab:mcts}
-\begin{tabular}{lccccc}
-\toprule
-Version & réseau seul & (8, 8) & (16, 8) & (32, 16) & (32, 8) \\
-\midrule
-\tabinput{tableau_mcts}
-\bottomrule
-\end{tabular}
-\end{table}
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+  \begin{minipage}[c]{.5\linewidth}\includegraphics[width=\linewidth]{fig/az_seul.pdf}\end{minipage}\hfill
+  \begin{minipage}[c]{.44\linewidth}
+    \captionof{figure}{Entraînement avec l'algorithme AlphaZero au lieu de PPO : Elo selon le budget (moyenne $\pm$ écart-type sur $5$ graines). Ici, la
+      population stabilisée \V{POP\_STAB} devance nettement le self-play. Notes sur l'échelle commune de la section~\ref{sec:tournoi} ;
+      \V{POP} y a été placée après coup, avec moins de parties.}
+    \label{fig:az}
+  \end{minipage}
+\end{minipage}\par\medskip
 
-L'effet est bien plus grand que celui du choix des adversaires. Seize simulations ajoutent $+174$ Elo en moyenne,
-et $32$ simulations sur $8$ candidats ajoutent $+245$ Elo. Avec ce réglage, nos agents dépassent le modèle de Pgx
-muni de $8$ simulations ($751$). Le meilleur joueur du tournoi est \V{A}, graine~0, avec $(32,8)$ :
-$908$ Elo $[887,931]$, au-dessus de Pgx avec $32$ simulations ($840$). En parties, les cinq graines de \V{A} avec
-$(32,8)$ battent le modèle de Pgx sans recherche dans $48\,\%$ des parties et ne perdent que $17\,\%$. Les écarts entre
-versions sont conservés, mais pas amplifiés : la recherche ne compense pas un moins bon réseau.
+\textbf{Résultat} Le classement Elo c'est complètement inversé par rapport à PPO. \V{POP\_STAB} qui été la moins bonne population avec PPO, devient la meilleure avec AlphaZero. Le plus surprenant est \V{POP}, cette population était catastrophique avec PPO comme algorithme d'apprentissage, au point qu'une
+grande partie de la section précédente n'avait pour but que de stabiliser son
+entraînement, elle est stable d'emblée avec AlphaZero et fait presque jeu égal
+avec \V{SP} et \V{SP\_SAUV} ($329$ contre $352$ et $345$ Elo à $8$\,M), sans aucun correctif.
+
+\emph{Les classements Elo des populations de AlphaZero sont un peu plus faibles que ceux de PPO, mais l'objectif de notre rapport n'est pas de comparer les algorithmes entre eux, mais de comparer les populations entre elles pour un même algorithme.}
+
+\subsection{La comparaison avec \V{SP} est-elle juste ?}
+
+\V{POP\_STAB} utilise des mini-lots de $512$ demi-coups (correctif MB), alors
+que \V{SP} garde ceux de $2048$. Sous AlphaZero, \V{POP\_STAB} fait donc
+quatre fois plus de pas de gradient par demi-coup joué que \V{SP}. On peut se
+demander si son avance ne vient pas simplement de là, ce qui rendrait la
+comparaison injuste.
+
+Pour le vérifier, nous avons croisé les tailles de mini-lots : \V{SP} et
+\V{POP} (la population naïve, sans aucun correctif) ont été entraînées avec
+AlphaZero, chacune avec des mini-lots de $2048$ et de $512$, sur $5$ graines.
+Ces agents ont été placés après coup sur l'échelle commune des Elo de la
+section~\ref{sec:tournoi}.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=.65\linewidth]{fig/mb_az.pdf}
+  \captionof{figure}{AlphaZero, croisement des tailles de mini-lots : Elo du réseau seul selon le budget (moyenne $\pm$ écart-type sur $5$ graines) ; en pointillés, mini-lots de $2048$, en trait plein, mini-lots de $512$.}
+  \label{fig:mb_az}
+\end{minipage}\par\medskip
+
+\textbf{Résultat : à mini-lots égaux, \V{POP\_STAB} reste devant \V{SP}.} Les
+petits mini-lots aident les trois populations (figure~\ref{fig:mb_az}). Mais à
+taille égale ($512$), \V{POP\_STAB} ($478$) dépasse toujours \V{SP} ($393$). La taille des mini-lots explique donc une partie de l'avance de \V{POP\_STAB}, mais pas toute.
+
+Les autres correctifs (PBT, ADAPT et MOY) ne sont pas un avantage déloyal : ils
+n'ont de sens que parce qu'il y a plusieurs membres (remplacer le dernier par
+une copie du premier, donner du self-play aux membres qui perdent, rapprocher
+les poids de la moyenne de la population). Ils font partie de ce qu'est une
+population, et \V{SP} ne pourrait pas les utiliser.
+
+\subsection{Brancher un arbre de recherche derrière nos réseaux PPO}
+
+Suite aux résultats intéréssants obtendus avec AlphaZero, nous nous sommes
+alors demandé ce que donnerait une recherche MCTS ajoutée \emph{au moment de
+  jouer}, derrière nos réseaux PPO déjà entraînés, sans réentraînement. Le réseau
+sert à la fois de guide (sa politique propose les coups) et d'évaluateur (sa
+tête de valeur estime les positions).
+
+Nous utilisons la bibliothèque mctx de DeepMind, qui implémente Gumbel
+MuZero~\cite{danihelka2022}.Il a deux réglages : le nombre $n$ de simulations
+et le nombre $m$ de coups candidats. Plutôt que d'explorer tous les coups, la
+recherche en tire $m$ au hasard selon la politique du réseau. On simule ensuite
+chacun des candidats, on supprime la moitié la moins prometteuse, et on
+recommence avec les candidats restants jusqu'à épuiser les $n$ simulations. Le
+coup joué est le mieux classé des candidats restants. Nous avons testé quatre
+réglages $(n, m)$ : $(8, 8)$, $(16, 8)$, $(32, 16)$ et $(32, 8)$, sur les $5$
+graines des quatre populations ci-dessus. Le réglage $(0, 0)$ correspond au
+réseau seul, sans recherche : ce sont les notes de la
+section~\ref{sec:histoire}.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+  \begin{minipage}[c]{.5\linewidth}\includegraphics[width=\linewidth]{fig/mcts.pdf}\end{minipage}\hfill
+  \begin{minipage}[c]{.44\linewidth}
+    \captionof{figure}{Recherche Gumbel ajoutée au moment de jouer à nos réseaux PPO entraînés à $8$\,M : Elo selon le réglage
+      ($n$ simulations, $m$ candidats ; $(0, 0)$ : sans recherche ; moyenne $\pm$ écart-type sur $5$ graines). Pointillés : le modèle de Pgx sans
+      recherche, avec $8$ et avec $32$ simulations, et le minimax de profondeur~2.}
+    \label{fig:mcts}
+  \end{minipage}
+\end{minipage}\par\medskip
+
+\textbf{Résultat.} La recherche améliore toutes les populations, il est plus intéresant d'avoir un arbre profond qu'un arbre large ($(32, 8)$ meilleurs que $(32, 16)$). Cette apport augmente les écarts typiques d'une population mais ne perturbe pas pas spécialement le classement entre populations.
 
 % =====================================================================
-\section{Résultat négatif : la recherche pendant l'entraînement}\label{sec:az}
+\section{Le tournoi : des notes Elo comme aux échecs}\label{sec:tournoi}
 
-Nous avons enfin entraîné chaque version en mode AlphaZero, avec le même budget de $8$\,M demi-coups. Chaque coup
-est choisi par une recherche Gumbel de $8$ simulations, guidée par le réseau du joueur au trait. La politique est
-apprise par entropie croisée vers la politique améliorée $\pi'$ de la recherche, et la valeur vers le
-$\lambda$-retour. Ces agents ont été classés dans un second tournoi de $294$ joueurs, dont l'échelle diffère
-légèrement : le modèle de Pgx y vaut $520$ au lieu de $558$.
+Nous avons observé que si l'on classe les populations uniquement sur le
+pourcentage de victoire contre un adversaire fixe, alors le classement est
+fortement dépendant de l'adversaire choisi, voir figure \ref{fig:etape2}.
 
+Pour obtenir des notes parlantes, nous nous sommes inspirés des
+échecs~\cite{elo1978} : chaque agent reçoit une note Elo $E$, et l'écart entre
+les notes de deux agents $\Delta E$ a pour but d'estimer la probabilité de
+victoire du premier agent contre le second à l'aide de la formule $p =
+  1/(1+10^{-\Delta E/400})$. À notes égales, chacun remporte la moitié des
+parties, avec $200$ points d'écart, le plus fort en gagne environ $76\,\%$ ;
+avec $400$, environ $91\,\%$. Puisque seuls les écarts d'Elo sont utilisés dans
+le modèle, on fixe arbitrairement l'agent aléatoire à $0$.
 
+\paragraph{Joueurs.} Le tournoi réunit $266$ agents provenant des sections précédentes. Chaque type
+de population y est représenté par ses quatre membres sauvegardés à $1$, $2$,
+$4$ et $8$\,M demi-coups, et par ses cinq graines. On y ajoute des joueurs de
+référence : le joueur aléatoire, le glouton, le modèle de Pgx avec et sans
+recherche, ainsi que le minimax de profondeur~$2$.
 
-À nombre de demi-coups égal, AlphaZero est moins bon pour $3$ versions sur $4$ : \V{A} tombe de $530$ à $356$ Elo,
-\V{B} de $557$ à $349$ et \V{PRINC\_SP} de $541$ à $384$. Seule \V{C\_STAB} s'en approche ($481$ contre $499$).
-En ajoutant au moment de jouer la recherche avec laquelle ils ont été entraînés ($n=8$), seul \V{C\_STAB}
-dépasse son PPO \emph{sans} recherche ($551$ contre $499$) ; les trois autres restent derrière ($403$ à $449$
-contre $530$ à $557$), alors que la même recherche ajoute environ $+60$ Elo aux agents PPO
-(tableau~\ref{tab:mcts}). À temps égal, l'écart est encore plus net : un demi-coup
-coûte de $2{,}7\times$ (\V{C\_STAB}) à $4{,}9\times$ (\V{B}) plus cher, de $173$ à $264$\,µs contre $39$ à
-$99$\,µs (figure~\ref{fig:mcts}b). Avec seulement $8$ simulations, la cible $\pi'$ est proche de la politique du
-réseau et améliore peu l'apprentissage, alors que son coût est entier. Dans notre régime, il vaut mieux dépenser
-le calcul en parties PPO, puis chercher au moment de jouer.
+Les parties suivent les mêmes règles que nos évaluations : les réseaux tirent
+leur coup dans leur politique à température ${,}5$, la couleur est tirée au
+hasard et une nulle compte pour une demi-victoire. Les populations entraînées
+avec AlphaZero ont été classées dans un second tournoi, construit de la même
+façon.
+
+\paragraph{Qui joue contre qui.} Chaque paire de joueurs dispute d'abord $8$ parties. On ajoute ensuite des
+parties surtout entre joueurs de niveau proche pour affiner le classement. Au
+total, $362\,896$ parties sont jouées dans le tournoi.
+
+\paragraph{Échelle obtenue.} Les deux tournois ont $185$ joueurs en commun (les réseaux PPO et les
+références). Nous avons donc réuni toutes leurs parties ($589\,376$ au total)
+et recalculé une seule fois les notes des $375$ joueurs avec la même formule :
+chaque joueur se retrouve sur une échelle commune. C'est cette échelle
+qu'utilise la figure~\ref{fig:echelle}. Le glouton y vaut $216$ Elo, le modèle
+de Pgx seul $538$, le minimax de profondeur~$2$ $612$. Toutes les populations
+progressent avec le budget, sauf \V{POP} qui stagne. L'intervalle de confiance
+à $95\,\%$ d'un joueur est d'environ $\pm 13$ Elo, bien moins que l'écart entre
+deux graines d'une même population (écart-type de $8$ à $54$ Elo) : la
+principale source d'incertitude n'est pas le tournoi mais la graine. Pour
+donner un ordre d'idée, \V{SP} à $8$\,M ($533$ Elo en moyenne) fait jeu égal
+avec le modèle de Pgx ($31\,\%$ de victoires, $24\,\%$ de défaites, le reste en
+nulles) et gagne $83\,\%$ de ses parties contre le glouton, environ $320$ Elo
+plus bas.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=\linewidth]{fig/echelle_versions.pdf}
+  \captionof{figure}{L'échelle Elo commune aux deux tournois, qui contient les populations entraînées avec PPO et avec AlphaZero. Pour chaque population, les ronds sont les agents gardés à $1$, $2$, $4$ et $8$\,M demi-coups (moyenne $\pm$ écart-type sur $5$ graines) ; la note à $8$\,M est écrite à côté. L'étoile est le réseau à $8$\,M qui joue avec une recherche de $8$ simulations (moyenne $\pm$ écart-type sur $5$ graines ; $8$ candidats pour PPO, $16$ pour AlphaZero) ; \V{POP} entraînée avec PPO n'a pas été testée avec recherche ; \V{POP} entraînée avec AlphaZero a été placée après coup sur l'échelle, avec moins de parties. Parmi les populations avec aides, seule \V{AIDES\_SP} est montrée. En pointillés, les joueurs de référence.}
+  \label{fig:echelle}
+\end{minipage}\par\medskip
 
 % =====================================================================
 \section{Autres résultats négatifs et limites}\label{sec:negatifs}
 
-\paragraph{La campagne exploratoire.} Avant les runs GPU, nous avons testé $28$ variantes sur les CPU de Kaggle,
-à $6$\,M demi-coups, sur une à trois graines (annexe~\ref{sec:cpu}). La plupart des populations, avec hall of fame,
-PFSP, styles d'entropie, calendriers ou ligue à deux principaux, ne dépassent pas $10\,\%$ de victoires contre le
-modèle de Pgx, contre $20\,\%$ pour \V{A}. Doubler la part des anciennes versions (\V{B50}, $50\,\%$) fait chuter ce
-taux à $12\,\%$, et le PFSP (\V{BPFSP}) n'apporte rien par rapport au tirage uniforme.
+\paragraph{Beaucoup d'idées n'ont pas marché, ou n'apporté rien d'intéressant.} Avant les entraînements principaux, nous avons testé $28$ variantes de
+population lors d'essais plus courts (annexe~\ref{sec:cpu}) : populations avec
+un pool commun de sauvegardes, styles d'entropie différents par membre,
+calendriers passant du self-play à la population à plusieurs membres, ligue à
+deux principaux\ldots{}
 
-\paragraph{Tous les agents sont exploitables.} Pour chaque agent, nous avons entraîné pendant $2$\,M demi-coups un
-PPO neuf contre l'agent gelé. À $6$\,M, aucun agent ne gagne plus de $6\,\%$ de ses parties contre son exploiteur, et la plupart
-n'en gagnent aucune (tableau~\ref{tab:cpu}) ; le meilleur cas, \V{PRINCN} prolongé à $12$\,M, atteint
-$27\,\%$. Même les versions conçues pour la robustesse, comme \V{PRINC} et \V{C\_STAB},
-restent battues par un réseau minuscule entraîné quelques minutes : la diversité des adversaires n'a pas produit
-de robustesse mesurable.
+\paragraph{Sans le clip de PPO, ou avec A2C.} Nous avons volonterement essayé de dégradé l'algorithme PPO en lui retirant son
+clip, ou en le remplaçant par un de ses ancêtres, A2C. l'idée été de voir si
+sur ces algorithmes qui ont plus tendance à oublier ce qu'ils ont appris, les
+populations pouvaient, à l'aide de leurs diversité, limiter ce manque.
 
-\paragraph{Écarts à la proposition.} Le nombre de simulations pendant l'entraînement n'a pas été balayé, pour la
-raison de coût donnée plus haut ; il n'apparaît que dans la comparaison de la section~\ref{sec:az}, avec $n=8$.
-Fairy-Stockfish n'a pas été utilisé : le minimax de profondeur~2 et le modèle de Pgx, avec ou sans recherche,
-encadrent nos agents. BayesElo a été remplacé par Bradley-Terry MM. Nous n'avons pas eu besoin de nous replier
-sur un jeu plus simple.
+Nous avons donc réentraîné \V{SP}, \V{SP\_SAUV}, \V{POP\_STAB} et \V{AIDES\_SP}
+($5$ graines chacune) avec PPO sans clip, puis avec A2C (une seule époque par
+itération, bonus d'entropie de ${,}01$ ou de ${,}05$). Aucune de ces variantes
+n'atteint le niveau du glouton, et les courbes d'entrainement s'éfondre souvent
+et pour toute les populations. Nous avons donc abondonné ces variantes, pour
+nous concentrer sur PPO et AlphaZero.
 
-\paragraph{Limites.} Les conclusions valent pour un petit réseau ($32$ canaux) et un budget de $8$\,M demi-coups.
-Les pentes de la figure~\ref{fig:elo}, en particulier celle de \V{C\_STAB}, laissent ouverte la question de
-budgets plus grands. Cinq graines ne séparent que des écarts d'environ $30$ Elo ou plus. Enfin, les
-hyperparamètres de PPO, réglés pour \V{A}, ont été gardés pour toutes les versions.
+\paragraph{Limites.} Notre étude porte sur un unique jeu, les échecs Gardner. Les hyperparamètres
+ont été réglés pour PPO en self-play, puis gardés pour toutes les populations
+et pour AlphaZero. Ceci permet d'obtenir des comparaisons justes entre
+populations, mais peut avantager le self-play. Il reste à voir si nos
+conclusions tiennent pour d'autres jeux, d'autres algorithmes et d'autres
+hyperparamètres.
+
+Il serait aussi aussi intéressant avec encore plus de budget, d'entrainer les
+differentes populations jusqu'à la convergence des performances, pour voir si
+la diversité a un impact sur le niveau final atteint par les populations.
 
 % =====================================================================
 \section{Conclusions}
 
-Sous un budget qui compte les demi-coups de tous les joueurs, le self-play est une référence difficile à battre.
-Une population naïve s'effondre. Une fois stabilisée, elle fonctionne mais reste derrière, parce que chaque
-membre ne reçoit qu'une fraction des données. Garder un seul agent principal et lui opposer $25\,\%$ du temps ses
-anciennes versions donne la meilleure moyenne ($+32$ Elo), sans gain significatif à $5$ graines. Les aides de
-type AlphaStar n'aident pas à ce budget. Le levier le plus fort n'est pas l'adversaire mais la recherche au moment
-de jouer : $32$ simulations Gumbel ajoutent $+245$ Elo et dépassent le modèle AlphaZero de Pgx muni de $32$
-simulations. La même recherche pendant l'entraînement coûte $3$ à $5$ fois plus cher pour un agent moins bon.
-Pour un petit budget, nous recommandons donc : PPO en self-play, avec éventuellement un quart de parties contre
-d'anciennes versions, puis la recherche au moment de jouer.
+Nous avons cherché contre qui faire jouer un agent qui apprend en jouant, quand
+le budget compte les demi-coups de tous les joueurs. Une population naïve
+s'effondre ; stabilisée, elle fonctionne mais reste derrière le self-play,
+parce que chaque membre ne reçoit qu'une fraction des données. Garder un seul
+agent et lui faire affronter ses sauvegardes un quart du temps donne la
+meilleure moyenne ($+32$ Elo), sans gain significatif à cinq graines. Les aides
+inspirées d'AlphaStar n'aident pas à ce budget. La leçon principale est que, à
+petit budget, la quantité de données de l'agent évalué compte plus que la
+diversité de ses adversaires.
+
+Côté recherche, entraîner avec MCTS coûte $3$ à $5$ fois plus cher pour un
+agent moins bon, alors que $32$ simulations Gumbel ajoutées au moment de jouer
+rapportent $+245$ Elo. Pour un petit budget, nous recommandons donc : PPO en
+self-play, éventuellement un quart de parties contre ses sauvegardes, puis la
+recherche au moment de jouer. Il reste à voir si ces conclusions tiennent pour
+des budgets et des réseaux plus grands, et si une diversité mieux ciblée
+pourrait rendre les agents moins exploitables.
 
 \paragraph{Reproductibilité.} Le code, les journaux d'entraînement, les résultats bruts des tournois et les
 scripts des figures sont publics : \depot. Un run se lance par
-\begin{center}\small\texttt{python experiences/ligue.py train --var B --budget 8e6 --graine 0 \textbackslash}\\
-\texttt{\phantom{python }--points 1e6 2e6 4e6 --out runs/B\_s0}\end{center}
-Les tournois sont produits par \texttt{experiences/tournoi\_elo.py}, et les figures et tableaux de ce rapport par
-\texttt{rapport/figures.py}. On peut jouer contre nos agents, avec ou sans recherche, sur
-\url{https://mathisborie.github.io/AlphaZero_Gardner_MCTS_parameters/}. Ce site, en JavaScript, a été vérifié coup
-par coup contre Pgx, JAX et mctx.
-
-% =====================================================================
-\section*{Contributions individuelles}
-\noindent\textcolor{red}{[À compléter par l'équipe.]}
-\begin{itemize}
-  \item \textbf{Mathis Borie} : \textcolor{red}{[\dots]}
-  \item \textbf{Thomas Chanu} : \textcolor{red}{[\dots]}
-  \item \textbf{Zakariya Boumenad} : \textcolor{red}{[\dots]}
-  \item \textbf{Rahim Ouedraogo} : \textcolor{red}{[\dots]}
-\end{itemize}
+\begin{center}\small\texttt{python experiences/ligue.py train --var B --budget 8e6 --graine 0 --out runs/B\_s0}\end{center}
+les tournois par \texttt{experiences/tournoi\_elo.py}, et les figures par \texttt{rapport/figures.py}. On peut
+jouer contre nos agents, avec ou sans recherche, sur
+\url{https://mathisborie.github.io/Gardner_Chess_RL_Population_Study/}.
 
 % =====================================================================
 \small
-\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
-\bibitem{silver2018} D. Silver et al., « A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play », \emph{Science}, 362(6419), 2018 (arXiv:1712.01815).
-\bibitem{gardner1969} M. Gardner, « Mathematical Games: Minichess », \emph{Scientific American}, 1969.
-\bibitem{mhalla2013} M. Mhalla et F. Prost, « Gardner's minichess variant is solved », \emph{ICGA Journal}, 36(4), 2013.
-\bibitem{pgx} S. Koyamada et al., « Pgx: Hardware-accelerated parallel game simulators for reinforcement learning », \emph{NeurIPS}, 2023.
-\bibitem{balduzzi2019} D. Balduzzi et al., « Open-ended learning in symmetric zero-sum games », \emph{ICML}, 2019.
-\bibitem{bansal2018} T. Bansal et al., « Emergent complexity via multi-agent competition », \emph{ICLR}, 2018.
-\bibitem{openaifive} C. Berner et al., « Dota 2 with large scale deep reinforcement learning », arXiv:1912.06680, 2019.
-\bibitem{heinrich2015} J. Heinrich, M. Lanctot et D. Silver, « Fictitious self-play in extensive-form games », \emph{ICML}, 2015.
-\bibitem{alphastar} O. Vinyals et al., « Grandmaster level in StarCraft II using multi-agent reinforcement learning », \emph{Nature}, 575, 2019.
-\bibitem{jaderberg2017} M. Jaderberg et al., « Population based training of neural networks », arXiv:1711.09846, 2017.
-\bibitem{lanctot2017} M. Lanctot et al., « A unified game-theoretic approach to multiagent reinforcement learning », \emph{NeurIPS}, 2017.
-\bibitem{schulman2017} J. Schulman et al., « Proximal policy optimization algorithms », arXiv:1707.06347, 2017.
-\bibitem{schulman2016} J. Schulman et al., « High-dimensional continuous control using generalized advantage estimation », \emph{ICLR}, 2016.
-\bibitem{jax} J. Bradbury et al., « JAX: composable transformations of Python+NumPy programs », 2018, \url{https://github.com/google/jax}.
-\bibitem{danihelka2022} I. Danihelka, A. Guez, J. Schrittwieser et D. Silver, « Policy improvement by planning with Gumbel », \emph{ICLR}, 2022.
-\bibitem{mctx} DeepMind, « mctx: Monte Carlo tree search in JAX », 2022, \url{https://github.com/google-deepmind/mctx}.
-\bibitem{elo1978} A. Elo, \emph{The Rating of Chessplayers, Past and Present}, Arco, 1978.
-\bibitem{bradley1952} R. A. Bradley et M. E. Terry, « Rank analysis of incomplete block designs: I », \emph{Biometrika}, 39, 1952.
-\bibitem{hunter2004} D. R. Hunter, « MM algorithms for generalized Bradley-Terry models », \emph{Annals of Statistics}, 32(1), 2004.
-\bibitem{bayeselo} R. Coulom, « Bayesian Elo rating », 2008, \url{https://www.remi-coulom.fr/Bayesian-Elo}.
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+  \bibitem{silver2018} D. Silver et al., « A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play », \emph{Science}, 362(6419), 2018.
+  \bibitem{pgx} S. Koyamada et al., « Pgx: Hardware-accelerated parallel game simulators for reinforcement learning », \emph{NeurIPS}, 2023.
+  \bibitem{mhalla2013} M. Mhalla et F. Prost, « Gardner's minichess variant is solved », \emph{ICGA Journal}, 36(4), 2013.
+  \bibitem{openaifive} C. Berner et al., « Dota 2 with large scale deep reinforcement learning », arXiv:1912.06680, 2019.
+  \bibitem{alphastar} O. Vinyals et al., « Grandmaster level in StarCraft II using multi-agent reinforcement learning », \emph{Nature}, 575, 2019.
+  \bibitem{jaderberg2017} M. Jaderberg et al., « Population based training of neural networks », arXiv:1711.09846, 2017.
+  \bibitem{schulman2017} J. Schulman et al., « Proximal policy optimization algorithms », arXiv:1707.06347, 2017.
+  \bibitem{danihelka2022} I. Danihelka, A. Guez, J. Schrittwieser et D. Silver, « Policy improvement by planning with Gumbel », \emph{ICLR}, 2022.
+  \bibitem{elo1978} A. Elo, \emph{The Rating of Chessplayers, Past and Present}, Arco, 1978.
 \end{thebibliography}
 \normalsize
 
 % =====================================================================
 \appendix
-\section{Campagne exploratoire sur CPU}\label{sec:cpu}
+\section{Réglages}\label{sec:reglages}
 
-\begin{table}[h]
-\centering\footnotesize
-\caption{Campagne CPU (Kaggle) : $6$\,M demi-coups, taux de \emph{victoire} (\%) du représentant (température
-$0{,}5$) contre l'aléatoire, le glouton, le modèle de Pgx et un exploiteur entraîné $2$\,M demi-coups contre lui ;
-moyenne sur $n$ graines, triée par victoires contre Pgx. $^\dagger$Ces variantes s'entraînent contre le modèle de
-Pgx, qui sert aussi d'adversaire de test : leur score contre lui est biaisé.}
-\label{tab:cpu}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{llrrrrr}
-\toprule
-Variante & Principe & $n$ & aléatoire & glouton & Pgx & exploiteur \\
-\midrule
-\tabinput{tableau_cpu}
-\bottomrule
-\end{tabular}
+\begin{table}[H]
+  \centering\footnotesize
+  \caption{Réseau et réglages d'entraînement. Les lignes du haut sont communes aux deux algorithmes.}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lll}
+    \toprule
+                                           & PPO                                                                                       & AlphaZero                                  \\
+    \midrule
+    Réseau                                 & \multicolumn{2}{l}{acteur-critique, $32$ canaux, $2$ blocs résiduels ; tête de politique}                                              \\
+                                           & \multicolumn{2}{l}{($1225$ actions, coups illégaux masqués) et tête de valeur}                                                         \\
+    Parties en parallèle                   & \multicolumn{2}{l}{$512$ ($16$ blocs de $32$)}                                                                                         \\
+    Demi-coups par itération et par partie & \multicolumn{2}{l}{$32$}                                                                                                               \\
+    Époques par itération                  & \multicolumn{2}{l}{$4$}                                                                                                                \\
+    Taille des mini-lots                   & \multicolumn{2}{l}{$2048$ ($512$ pour MB)}                                                                                             \\
+    Optimiseur                             & \multicolumn{2}{l}{Adam, taux $3\cdot10^{-4}$, norme du gradient $\le 0{,}5$}                                                          \\
+    $\gamma$ / $\lambda$                   & \multicolumn{2}{l}{$1$ / ${,}95$, du point de vue de chaque joueur}                                                                    \\
+    Budget                                 & \multicolumn{2}{l}{$8$\,M demi-coups, $5$ graines, agents gardés à $1$, $2$, $4$, $8$\,M}                                              \\
+    \midrule
+    Choix du coup                          & tirage dans la politique                                                                  & recherche Gumbel MuZero (mctx) :           \\
+                                           &                                                                                           & $n=8$ simulations, $m=16$ candidats,       \\
+                                           &                                                                                           & échelle de Gumbel $1$                      \\
+    Cible de la politique                  & avantages GAE, clip $\varepsilon=0{,}2$                                                   & politique améliorée $\pi'$ de la recherche \\
+                                           &                                                                                           & (entropie croisée)                         \\
+    Cible de la valeur                     & $\lambda$-retour, coefficient ${,}5$                                                      & $\lambda$-retour, coefficient ${,}5$       \\
+    Bonus d'entropie                       & ${,}01$                                                                                   & aucun                                      \\
+    \bottomrule
+  \end{tabular}
 \end{table}
+
+\noindent Pendant l'entraînement, l'agent joue tous les $1$\,M demi-coups $128$ parties contre le glouton, en tirant
+ses coups dans sa politique à température ${,}5$.
+
+\noindent Le joueur \emph{glouton} mate s'il le peut ; sinon, il joue le coup qui maximise son bilan matériel après un
+demi-coup (au hasard entre égalités).
+
+\section{Essais préliminaires}\label{sec:cpu}
+
+\begin{table}[H]
+  \centering\footnotesize
+  \caption{Essais préliminaires : $6$\,M demi-coups, pourcentage de \emph{victoires} de l'agent évalué contre
+    l'aléatoire, le glouton, le modèle de Pgx et un exploiteur entraîné $2$\,M demi-coups contre lui ; moyenne sur $n$
+    graines, triée par victoires contre Pgx. $^\dagger$Ces variantes s'entraînent contre le modèle de Pgx, qui sert
+    aussi d'adversaire de test : leur score contre lui est biaisé.}
+  \label{tab:cpu}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{llrrrrr}
+    \toprule
+    Variante & Principe & $n$ & aléatoire & glouton & Pgx & exploiteur \\
+    \midrule
+    \tabinput{tableau_cpu}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Utilisation de l'IA et moyens de calcul}\label{sec:ia}
+
+Un assistant d'IA de programmation nous a aidés à implémenter nos idées
+(populations, règles d'appariement, AlphaZero, tournoi) et à répartir les
+calculs sur les machines mises à disposition par Kaggle et Modal, en CPU et en
+GPU. Cela nous a permis de mener des expériences totalisant environ $2{,}7$
+milliards de demi-coups. Pour donner un ordre de grandeur, l'entraînement de
+\V{SP} simule environ $5$\,M demi-coups par heure sur un CPU et $70$\,M sur un
+GPU, soit environ quinze fois plus.
 
 \end{document}

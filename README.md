@@ -5,9 +5,9 @@ Projet du cours INF8250AE (Reinforcement Learning, Polytechnique Montréal).
 
 ## ▶ Jouer contre nos IA dans le navigateur
 
-[![Jouer contre nos IA](docs/capture.png)](https://mathisborie.github.io/AlphaZero_Gardner_MCTS_parameters/)
+[![Jouer contre nos IA](docs/capture.png)](https://mathisborie.github.io/Gardner_Chess_RL_Population_Study/)
 
-**[mathisborie.github.io/AlphaZero_Gardner_MCTS_parameters](https://mathisborie.github.io/AlphaZero_Gardner_MCTS_parameters/)**
+**[mathisborie.github.io/Gardner_Chess_RL_Population_Study](https://mathisborie.github.io/Gardner_Chess_RL_Population_Study/)**
 : joue contre nos agents PPO, avec ou sans réflexion (recherche Gumbel MuZero, n simulations / m coups candidats),
 ou contre le modèle AlphaZero de Pgx. Rien à installer : règles, réseaux et recherche tournent en JavaScript dans le
 navigateur, vérifiés coup par coup contre pgx, jax et mctx (voir [`experiences/web`](experiences/web/LISEZMOI.md)).
