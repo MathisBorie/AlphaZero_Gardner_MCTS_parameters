@@ -60,7 +60,8 @@ for run in C["runs_ancres"]:
 for run in C["runs_nouveaux"]:
     var, g = run.split("_b")[0], run.split("_s")[-1].split("_")[0]
     for x in C["points"]:
-        src = sorted(glob.glob(f"/kaggle/input/**/{run}/pt_{x}M/final.pkl", recursive=True))
+        src = sorted(glob.glob(f"/kaggle/input/**/{run}/pt_{x}M/final.pkl", recursive=True)
+                     + glob.glob(f"/kaggle/working/{run}/pt_{x}M/final.pkl"))
         if not src:
             print("POINT INTROUVABLE", run, x, flush=True); continue
         relier(os.path.dirname(src[0]), f"{var}X{x}M_b8M_s{g}_gpu")

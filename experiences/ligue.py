@@ -625,6 +625,8 @@ VARIANTES["C_MB_AZ"] = dict(VARIANTES["C_MB"], mcts=8,
                             desc="C_AZ + mini-lots de 512 (autant de mises à jour par membre que A_AZ)")
 VARIANTES["C_STAB_SM_AZ"] = dict(VARIANTES["C_STAB_SM"], mcts=8,
                                  desc="C_STAB_AZ sans la moyenne douce des poids (mini-lots 512 + PBT + appariement adaptatif)")
+VARIANTES["C_STAB_AZ_2048"] = dict(VARIANTES["C_STAB_AZ"], taille_mb=2048,
+                                   desc="C_STAB_AZ avec les mini-lots de 2048 de A_AZ (PBT + appariement adaptatif + moyenne des poids seuls)")
 
 
 @jax.jit

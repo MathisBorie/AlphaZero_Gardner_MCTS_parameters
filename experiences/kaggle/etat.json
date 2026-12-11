@@ -3767,7 +3767,7 @@
    "budget": 64000000.0,
    "budget_x": 0,
    "prio": 0,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "gpu",
    "points": [
     48000000.0,
@@ -3787,7 +3787,7 @@
    "budget": 64000000.0,
    "budget_x": 0,
    "prio": 1,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "gpu",
    "points": [
     48000000.0,
@@ -3827,7 +3827,7 @@
    "budget": 64000000.0,
    "budget_x": 0,
    "prio": 0,
-   "statut": "lancee",
+   "statut": "faite",
    "acc": "gpu",
    "points": [
     48000000.0,
@@ -4641,9 +4641,10 @@
     "C_STAB_AZ_b64M_s0_gpu",
     "A_AZ_b64M_s1_gpu"
    ],
-   "statut": "pousse",
+   "statut": "fini",
    "pousse": 1796996409.7884336,
-   "acc": "gpu"
+   "acc": "gpu",
+   "fin": 1797017027.2726438
   },
   "ligue-074": {
    "taches": [
@@ -4653,7 +4654,8 @@
    ],
    "statut": "pousse",
    "pousse": 1796996412.356866,
-   "acc": "gpu"
+   "acc": "gpu",
+   "dernier": "running"
   }
  },
  "compteur": 74
