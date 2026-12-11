@@ -57,6 +57,7 @@ def main():
     ppo = elo_par_run(json.loads(ELO.read_text()), "")
     e_a2c = json.load(open(a.elo))
     a2c = elo_par_run(e_a2c, "_A2C")
+    ent = elo_par_run(e_a2c, "_A2C_ENT")
     bas = {n: (b, h) for n, b, h in zip(e_a2c["noms"], e_a2c["bas"], e_a2c["haut"])}
     ref = dict(zip(json.loads(ELO.read_text())["noms"], json.loads(ELO.read_text())["elo"]))
 
@@ -66,7 +67,7 @@ def main():
     L += ["## Elo selon le budget (moyenne ± écart-type sur les graines)", "",
           "| Version | méthode | graines | 1M | 2M | 4M | 8M |", "|---|---|---|---|---|---|---|"]
     for v in VERSIONS:
-        for nom, D in (("PPO", ppo), ("A2C", a2c)):
+        for nom, D in (("PPO", ppo), ("A2C", a2c), ("A2C entropie 0,05", ent)):
             gr = sorted({g for (vv, g, b) in D if vv == v})
             cel = []
             for b in BUDGETS:
@@ -77,13 +78,14 @@ def main():
           f"Pgx seul {ref['pgx']:.0f}.", ""]
     L += ["## Chaque run A2C (Elo, IC 95 % du bootstrap, références fixées)", "",
           "| Run | 1M | 2M | 4M | 8M |", "|---|---|---|---|---|"]
-    for v in VERSIONS:
-        for g in sorted({g for (vv, g, b) in a2c if vv == v}):
-            cel = []
-            for b in BUDGETS:
-                n = f"{v}_A2C_s{g}@{b}"
-                cel.append(f"{a2c[(v, g, b)]:.0f} [{bas[n][0]:.0f}, {bas[n][1]:.0f}]" if (v, g, b) in a2c else "-")
-            L.append(f"| {v}_A2C s{g} | " + " | ".join(cel) + " |")
+    for suf, D in (("_A2C", a2c), ("_A2C_ENT", ent)):
+        for v in VERSIONS:
+            for g in sorted({g for (vv, g, b) in D if vv == v}):
+                cel = []
+                for b in BUDGETS:
+                    n = f"{v}{suf}_s{g}@{b}"
+                    cel.append(f"{D[(v, g, b)]:.0f} [{bas[n][0]:.0f}, {bas[n][1]:.0f}]" if (v, g, b) in D else "-")
+                L.append(f"| {v}{suf} s{g} | " + " | ".join(cel) + " |")
 
     # mesures contre les ancres (256 parties, T = 0,5) et exploiteur (PPO, 2 M), représentant à 8 M
     L += ["", "## Ancres et exploitabilité (représentant à 8 M ; moyenne ± écart-type, n = runs mesurés)", "",
@@ -133,15 +135,15 @@ def main():
         h, l = ax[k].get_legend_handles_labels(); u = dict(zip(l, h)); ax[k].legend(u.values(), u.keys(), fontsize=8)
     fig.tight_layout(); fig.savefig(os.path.join(a.fig, "a2c_entropie_glouton.png"), dpi=130); plt.close(fig)
 
-    fig, ax = plt.subplots(figsize=(6.5, 4))
+    fig, ax = plt.subplots(figsize=(7, 4.3))
     x = np.arange(len(BUDGETS))
     for k, v in enumerate(VERSIONS):
-        for D, coul, ls in ((ppo, BLEU, "-"), (a2c, ROUGE, "--")):
+        for D, coul, ls, meth in ((ppo, BLEU, "-", "PPO"), (a2c, ROUGE, "--", "A2C"), (ent, "#e08e0b", ":", "A2C ent. 0,05")):
             m = [np.mean([D[(v, g, b)] for (vv, g, bb) in D if vv == v and bb == b]) if any(vv == v and bb == b for (vv, g, bb) in D) else np.nan for b in BUDGETS]
-            ax.plot(x, m, ls, color=coul, marker="o", ms=3, alpha=0.4 + 0.15 * k, label=f"{v} {'PPO' if D is ppo else 'A2C'}")
+            ax.plot(x, m, ls, color=coul, marker="o", ms=3, alpha=0.4 + 0.15 * k, label=f"{v} {meth}")
     ax.axhline(ref["glouton"], color="gray", lw=0.8, ls=":"); ax.text(3.05, ref["glouton"], "glouton", fontsize=8, va="center")
     ax.set_xticks(x, BUDGETS); ax.set_ylabel("Elo (aléatoire = 0)"); ax.set_xlabel("budget")
-    ax.legend(fontsize=7, ncol=2); fig.tight_layout(); fig.savefig(os.path.join(a.fig, "a2c_elo_budget.png"), dpi=130)
+    ax.legend(fontsize=6.5, ncol=3); fig.tight_layout(); fig.savefig(os.path.join(a.fig, "a2c_elo_budget.png"), dpi=130)
     open(a.md, "w").write("\n".join(L) + "\n")
     print("\n".join(L))
 

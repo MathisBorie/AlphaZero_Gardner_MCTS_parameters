@@ -5,7 +5,7 @@
 # Bradley-Terry est recalculé. À lancer depuis la racine du dépôt (branche a2c), avec le compte Modal qui possède
 # le volume « gardner-runs ».
 #
-#   bash 8_a2c/complement_modal.sh <dossier runs_a2c décompressé (resultats_a2c.zip + poids_a2c.zip)>
+#   bash 8_a2c/complement_modal.sh <dossier runs_a2c décompressé de poids_a2c_tournoi.zip (40 runs, poids allégés)>
 set -euo pipefail
 SRC=${1:?dossier runs_a2c}
 VOL=gardner-runs
