@@ -66,7 +66,7 @@ Références (même tournoi) : aléatoire 0, glouton 247, Pgx seul 471, minimax2
 * **A2C reste à peine au-dessus de l'aléatoire.** Les 40 représentants A2C à 8 M sont tous sous le glouton
   (−2 à 141 Elo pour A2C, 60 à 200 avec l'entropie 0,05 ; meilleur point, tous budgets : 203). PPO avec les mêmes
   appariements : 456 à 510 en moyenne. A2C ne progresse plus après 1 M, PPO gagne 200 à 265 Elo entre 1 et 8 M.
-* **Cause : effondrement de la politique.** Avec le coefficient d'entropie de PPO (0,01), l'entropie A2C tombe à 0 avant
+* **Cause : effondrement de la politique** (démonstration détaillée : `effondrement.md`, `effondrement.py`). Avec le coefficient d'entropie de PPO (0,01), l'entropie A2C tombe à 0 avant
   0,5 M coups en self-play (A, B), avant 2 M en population (C_STAB, PRINC_SP). La politique devient déterministe :
   en self-play, les 512 parties en cours sont identiques (toutes décisives, ou toutes nulles), la GAE n'apporte plus
   de signal et l'apprentissage s'arrête. PPO garde une entropie de 0,3 à 0,5 jusqu'à 8 M : l'écrêtage du ratio borne
