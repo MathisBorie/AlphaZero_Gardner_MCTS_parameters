@@ -49,21 +49,22 @@ def journal(d):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", required=True)
-    ap.add_argument("--elo", required=True)
+    ap.add_argument("--elo", required=True, help="classement contenant les A2C")
+    ap.add_argument("--ppo", default=str(ELO), help="classement d'où lire PPO et les bases (par défaut le tournoi principal)")
     ap.add_argument("--md", required=True)
     ap.add_argument("--fig", required=True)
     a = ap.parse_args()
     os.makedirs(a.fig, exist_ok=True)
-    ppo = elo_par_run(json.loads(ELO.read_text()), "")
+    E_ppo = json.load(open(a.ppo))
+    ppo = elo_par_run(E_ppo, "")
     e_a2c = json.load(open(a.elo))
     a2c = elo_par_run(e_a2c, "_A2C")
     ent = elo_par_run(e_a2c, "_A2C_ENT")
     bas = {n: (b, h) for n, b, h in zip(e_a2c["noms"], e_a2c["bas"], e_a2c["haut"])}
-    ref = dict(zip(json.loads(ELO.read_text())["noms"], json.loads(ELO.read_text())["elo"]))
+    ref = dict(zip(E_ppo["noms"], E_ppo["elo"]))
 
     L = ["# A2C contre PPO (mêmes appariements, même budget, même réseau)", ""]
-    L += ["Elo sur l'échelle du tournoi principal (aléatoire = 0). PPO : tournoi principal. A2C : placement contre "
-          "16 agents PPO publiés + aléatoire + glouton, Elo de référence fixés (8_a2c/tournoi_a2c.py).", ""]
+    L += [f"Elo (aléatoire = 0). A2C : {os.path.basename(a.elo)} ; PPO et bases : {os.path.basename(a.ppo)}.", ""]
     L += ["## Elo selon le budget (moyenne ± écart-type sur les graines)", "",
           "| Version | méthode | graines | 1M | 2M | 4M | 8M |", "|---|---|---|---|---|---|---|"]
     for v in VERSIONS:
@@ -75,8 +76,8 @@ def main():
                 cel.append(f"{np.mean(xs):.0f} ± {np.std(xs):.0f}" if len(xs) > 1 else (f"{xs[0]:.0f}" if xs else "-"))
             L.append(f"| {v} | {nom} | {len(gr)} | " + " | ".join(cel) + " |")
     L += ["", f"Références : aléatoire 0, glouton {ref['glouton']:.0f}, minimax2 {ref['minimax2']:.0f}, "
-          f"Pgx seul {ref['pgx']:.0f}.", ""]
-    L += ["## Chaque run A2C (Elo, IC 95 % du bootstrap, références fixées)", "",
+          f"Pgx seul {ref['pgx']:.0f}, Pgx + MCTS 8 {ref['pgx_mcts8']:.0f}.", ""]
+    L += ["## Chaque run A2C (Elo, IC 95 % du bootstrap)", "",
           "| Run | 1M | 2M | 4M | 8M |", "|---|---|---|---|---|"]
     for suf, D in (("_A2C", a2c), ("_A2C_ENT", ent)):
         for v in VERSIONS:

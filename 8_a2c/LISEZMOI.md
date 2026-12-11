@@ -46,44 +46,70 @@ les agents A2C sur la même échelle Elo que les agents PPO.
 
 ## Résultats (40 runs : 4 versions × 5 graines, A2C et A2C entropie 0,05)
 
-Tableaux complets : `analyse_a2c.md` ; figures : `fig/a2c_elo_budget.png`, `fig/a2c_entropie_glouton.png` ;
-classement : `resultats/elo_a2c.json` ; journaux et mesures des runs : `resultats/runs/`.
-(`PYTHONPATH=. python3 8_a2c/analyse_a2c.py --runs <runs> --elo 8_a2c/resultats/elo_a2c.json --md 8_a2c/analyse_a2c.md --fig 8_a2c/fig`)
+Classement de référence : **`resultats/elo_final.json`**, tournoi complet sur Modal (`tournoi_complement`, phase
+« fini+complement », 634 joueurs) : les A2C y jouent contre tous les joueurs, PPO compris, avec le même moteur et les
+mêmes règles que PPO. Tableaux : `analyse_a2c.md` ; figures : `fig/a2c_elo_budget.png`, `fig/a2c_entropie_glouton.png` ;
+journaux et mesures des runs : `resultats/runs/`.
+(`PYTHONPATH=. python3 8_a2c/analyse_a2c.py --runs <runs> --elo 8_a2c/resultats/elo_final.json --ppo 8_a2c/resultats/elo_final.json --md 8_a2c/analyse_a2c.md --fig 8_a2c/fig`)
 
-Elo moyen à 8 M (5 graines) :
+Elo moyen à 8 M (5 graines), tournoi complet :
 
 | Version | PPO | A2C | A2C entropie 0,05 |
 |---|---|---|---|
-| A | 551 ± 31 | 160 ± 32 | 170 ± 27 |
-| B | 583 ± 21 | 136 ± 31 | 148 ± 37 |
-| C_STAB | 519 ± 25 | 147 ± 51 | 164 ± 42 |
-| PRINC_SP | 558 ± 9 | 136 ± 17 | 202 ± 17 |
+| A | 482 ± 22 | 69 ± 23 | 84 ± 14 |
+| B | 510 ± 19 | 55 ± 30 | 82 ± 20 |
+| C_STAB | 456 ± 23 | 68 ± 46 | 90 ± 18 |
+| PRINC_SP | 494 ± 6 | 67 ± 36 | 131 ± 37 |
 
-Références : aléatoire 0, glouton 232, Pgx seul 558, minimax2 612.
+Références (même tournoi) : aléatoire 0, glouton 247, Pgx seul 471, minimax2 577, Pgx + MCTS 8 674.
 
-* **A2C plafonne sous le glouton.** À 8 M, les 20 représentants A2C valent 71 à 231 Elo, contre 519 à 583 en moyenne
-  pour PPO avec les mêmes appariements. A2C ne progresse plus après 1 M (149 à 157 Elo de moyenne à 1 M, 136 à 160 à 8 M),
-  alors que PPO double son Elo entre 1 et 8 M.
+* **A2C reste à peine au-dessus de l'aléatoire.** Les 40 représentants A2C à 8 M sont tous sous le glouton
+  (−2 à 141 Elo pour A2C, 60 à 200 avec l'entropie 0,05 ; meilleur point, tous budgets : 203). PPO avec les mêmes
+  appariements : 456 à 510 en moyenne. A2C ne progresse plus après 1 M, PPO gagne 200 à 265 Elo entre 1 et 8 M.
 * **Cause : effondrement de la politique.** Avec le coefficient d'entropie de PPO (0,01), l'entropie A2C tombe à 0 avant
   0,5 M coups en self-play (A, B), avant 2 M en population (C_STAB, PRINC_SP). La politique devient déterministe :
   en self-play, les 512 parties en cours sont identiques (toutes décisives, ou toutes nulles), la GAE n'apporte plus
   de signal et l'apprentissage s'arrête. PPO garde une entropie de 0,3 à 0,5 jusqu'à 8 M : l'écrêtage du ratio borne
   chaque mise à jour (KL ≈ 0,02 par itération, contre 0,1 à 0,4 pour A2C juste avant l'effondrement).
 * **Régler l'entropie ne suffit pas.** Avec un coefficient de 0,05, l'entropie reste ≈ 1 jusqu'à 2 M puis retombe à 0
-  à 8 M dans 19 runs sur 20 ; le gain est faible (+10 à +66 Elo à 8 M) et aucune version ne dépasse le glouton en
-  moyenne (meilleur point isolé : 328 Elo, B_A2C_ENT s4 à 4 M, retombé à 8 M). PRINC_SP (aides-exploiteurs) est la
-  version qui en profite le plus.
+  à 8 M dans 19 runs sur 20 ; gain de +15 à +64 Elo à 8 M, sans approcher le glouton. PRINC_SP (aides-exploiteurs)
+  en profite le plus.
 * **Exploitabilité.** L'exploiteur PPO de 2 M bat tous les agents A2C, réglés ou non, à 100 % ; contre PPO il fait 80 à 92 %.
-* **Les appariements ne sauvent pas A2C.** Les variantes de ligue qui séparent les versions PPO ne changent presque rien
-  avec A2C : la stabilité de l'algorithme d'apprentissage passe avant le choix des adversaires.
+* **Les appariements ne sauvent pas A2C** : les variantes de ligue qui séparent les versions PPO ne changent presque
+  rien avec A2C. La stabilité de l'algorithme d'apprentissage passe avant le choix des adversaires.
 * Essais courts sur CPU (A_A2C, 0,65 M) : un seul pas de gradient par itération ou un lr de 3e-5 retardent aussi
   l'effondrement sans l'empêcher.
+
+## Placement à références fixées contre tournoi complet
+
+Avant le tournoi complet, `tournoi_a2c.py` avait placé les A2C contre 18 références à Elo fixé (16 agents PPO publiés,
+aléatoire, glouton ; `resultats/elo_a2c_placement.json`). Il les surestimait d'environ 76 Elo (écart moyen sur les
+160 joueurs A2C, corrélation 0,68 seulement) : 160 contre 69 pour A_A2C à 8 M, par exemple. Raison : les parties ne
+sont pas transitives. Contre les PPO, les A2C font beaucoup de nulles (29 %, score 0,16), ce qui les place vers
+190 Elo ; contre l'aléatoire ils ne font que 0,65 (≈ 110 Elo). Le placement, dominé par les parties contre PPO
+(41 384 sur 46 584), tirait donc les A2C vers le haut. Le tournoi complet, où les A2C rencontrent aussi beaucoup de
+joueurs faibles, est cohérent avec leurs scores contre l'aléatoire ; c'est lui qu'il faut citer. La conclusion
+(A2C sous le glouton, très loin de PPO) est la même dans les deux.
 
 ## Ce qui diffère de la comparaison PPO
 
 * Entraînement et mesures contre les ancres : identiques (même commande `outils.ligue`, mêmes réglages).
-* Tournoi : le tournoi principal (266 joueurs) n'est pas rejoué. Les A2C sont placés contre 18 références à Elo fixé
-  (16 agents PPO publiés, en float16, + aléatoire + glouton), avec les mêmes règles de partie et le même modèle
-  Bradley-Terry ; 56 536 parties (sans parties A2C contre A2C pour les 29 derniers runs : inutiles avec des références fixées). Les IC ignorent l'incertitude (≈ ±15) des Elo de référence.
-  Version strictement identique : `complement_modal.sh` (tournoi_complement sur Modal, volume `gardner-runs`), avec les
-  poids allégés des 40 runs (représentant seul, float16, comme les agents PPO publiés).
+* Tournoi : même moteur (`outils/tournoi_elo.py`, `tournoi_complement`). Les poids A2C envoyés au tournoi sont le
+  représentant seul de chaque point, en float16 (`poids_a2c_tournoi.zip`), comme les agents PPO publiés.
+* Attention : `elo_final.json` n'est pas sur la même échelle que `4_tournoi_elo/resultats/elo.json` utilisé par le
+  rapport actuel (voir ci-dessous).
+
+## Points à régler avant de citer ces chiffres dans le rapport
+
+* **Deux échelles Elo différentes.** `elo_final.json` est `elo_az2.json` + complément (les 344 joueurs d'`elo_az2` y
+  sont, écart moyen −2 Elo), et non `4_tournoi_elo/resultats/elo.json` + complément. 81 joueurs d'`elo.json` n'y sont
+  plus (les réseaux + MCTS M8x8, M16x8, M32x16, M32x8 et `pgx_mcts32`), remplacés par des joueurs +MCTS8. Sur les 185
+  joueurs communs, l'échelle a bougé : PPO à 8 M −50 Elo en moyenne (jusqu'à −91), Pgx 558 → 471, minimax2 612 → 577,
+  Pgx + MCTS 8 751 → 674, glouton 232 → 247. Les tableaux du rapport (tirés d'`elo.json`) et ceux-ci ne doivent pas
+  être mélangés : il faut choisir un classement et refaire tous les tableaux avec lui (`elo_final.json` contient tout).
+* **`placement_caz.json` fait double emploi.** Il place C_AZ et C_MB_AZ contre 25 ancres fixées sur l'échelle
+  d'`elo_az2.json` (≈ 199 parties par joueur), mais ces 50 joueurs sont aussi dans `elo_final.json` avec un tournoi
+  complet. Les deux sont cohérents (écart moyen −7 Elo, écart-type 31) ; mieux vaut citer `elo_final.json`.
+* **Familles non documentées ici** : `*_NC` (A, B, C_STAB, PRINC_SP), `A_AZ_MB`, `C_AZ`, `C_MB_AZ`, `C_STAB_SM_AZ`
+  sont dans `elo_final.json` mais pas dans cette branche. Les `*_NC` finissent très bas (22 à 106 Elo à 8 M) ; si ce
+  sont des PPO sans écrêtage, ils confirment le diagnostic ci-dessus.
